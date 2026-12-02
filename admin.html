@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='4ce4341232';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='22777c951c';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -92,7 +92,9 @@ main{padding:10px 16px}
 .nechk{display:flex;gap:8px;margin-top:6px}.nechk button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid #d9d2c3;border-radius:12px;background:#fff;font-weight:900;font-size:14px}.nechk button.on{background:#e3f6ec;border-color:#0b7a4b;color:#0b7a4b}
 .nechk .cb{width:20px;height:20px;border:2px solid #8a849c;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#fff}.nechk button.on .cb{background:#0b7a4b;border-color:#0b7a4b}.niday{margin:10px 0 4px;font-weight:900;font-size:15px;color:var(--pk)}.nirow{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}@media(max-width:600px){.nirow{flex-wrap:wrap}.nirow .niact{flex-basis:100%;max-width:none;flex-direction:row;justify-content:space-between;align-items:center;padding-left:74px}}.nipic{flex:none;width:64px;height:64px;border-radius:10px;background:#ece4d2 center/cover no-repeat;display:block}.nib{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.nib b{font-size:15px;line-height:1.35}.nib .ps{font-size:13px}.nip{font-size:14px}.nib .fl{align-self:flex-start}
 .pohd{margin-bottom:10px}.pohd .ps{margin:0 0 8px;font-size:14px;color:var(--sub)}.pochips{display:flex;gap:6px;margin-bottom:8px}.pochips button{flex:1;min-height:40px;border:2px solid var(--line);border-radius:999px;background:#fff;font-weight:800;font-size:15px}.pochips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.pocard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}.pobtm{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:14px}.pobtm .lnk{background:none;border:0;color:#1d4ed8;font-weight:800;padding:6px 0}.poprev img{width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line)}
+.pocard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+/* 취소 주문은 빨갛게 (12/02 정훈 대표님 '취소 건이 주문 건이랑 헷갈려') */
+.card.cx,.pocard.cx{border-color:#e0453a;background:#fff1f0}.cxtag{display:block;background:#e0453a;color:#fff;font-weight:900;font-size:15px;padding:5px 12px;border-radius:8px;margin:0 0 6px;text-align:left}.chip.cxc{border-color:#e0453a;color:#c62a1f}.chip.cxc.on{background:#e0453a;color:#fff}.pobtm{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:14px}.pobtm .lnk{background:none;border:0;color:#1d4ed8;font-weight:800;padding:6px 0}.poprev img{width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line)}
 .imgbtns{display:flex;gap:8px;margin-top:10px}.imgbtns .btn{flex:1;min-width:0;min-height:52px;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px}.imgbtns small{font-size:12px;font-weight:700;color:var(--sub)}
 .next .nmain{flex:11;min-width:0}
 .next button.ntc{flex:4;min-width:0;padding:2px 4px;letter-spacing:-.3px;background:#fff;color:#5d5872;border:1.5px solid #d9d2c3;font-size:14px;line-height:1.2;font-weight:800;white-space:normal;word-break:keep-all}
@@ -353,8 +355,8 @@ function statOk(o,k){const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth()
 const shipB=o=>{const t=o.shipNow||o.shipType||'';return /혼합/.test(t)?'<span class="fl mix">🔀 혼합</span>':/예약/.test(t)?'<span class="fl pre">🗓️ 예약대기</span>':t?'<span class="fl now">⚡ 바로발송</span>':''};
 const itemTag=t=>t.fast==null?'':`<span class="stg ${t.fast?'now':'pre'}">${t.fast?'바로발송':'예약'+(t.eta?'·'+esc(String(t.eta).replace(/\s+/g,'')):'')}</span>`;
 const TASK_WS='안내 미완료',needWs=o=>o.status!==CANCEL&&(o.workStep||0)<3,TASK_CHAT='방개설 미완료',TASK_PO='발주서 미전송',needChat=o=>o.status!==CANCEL&&!o.chatOpened,needPo=o=>o.status!==CANCEL&&!o.poSent;   /* 아직 안 한 일만 (2026-11-25) */
-function chips(){const L=['전체',TASK_WS,TASK_CHAT,TASK_PO].concat(STAGES,CANCEL);const nNow=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]&&/^바로/.test(o.shipNow||'')).length;
-  $('chips').innerHTML=L.map(s=>`<button type="button" class="chip${s===F?' on':''}${s===TASK_CHAT||s===TASK_PO||s===TASK_WS?' task':''}" data-f="${esc(s)}">${s===TASK_WS?'📝 ':s===TASK_CHAT?'💬 ':s===TASK_PO?'📄 ':''}${esc(s)}<b>${s===TASK_WS?S.orders.filter(needWs).length:s===TASK_CHAT?S.orders.filter(needChat).length:s===TASK_PO?S.orders.filter(needPo).length:(S.counts[s]||0)}</b></button>`).join('')+
+function chips(){const L=['전체',CANCEL,TASK_WS,TASK_CHAT,TASK_PO].concat(STAGES);const nNow=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]&&/^바로/.test(o.shipNow||'')).length;
+  $('chips').innerHTML=L.map(s=>`<button type="button" class="chip${s===F?' on':''}${s===TASK_CHAT||s===TASK_PO||s===TASK_WS?' task':''}${s===CANCEL?' cxc':''}" data-f="${esc(s)}">${s===TASK_WS?'📝 ':s===TASK_CHAT?'💬 ':s===TASK_PO?'📄 ':''}${s===CANCEL?'❌ ':''}${esc(s)}<b>${s===TASK_WS?S.orders.filter(needWs).length:s===TASK_CHAT?S.orders.filter(needChat).length:s===TASK_PO?S.orders.filter(needPo).length:(S.counts[s]||0)}</b></button>`).join('')+
   `<button type="button" class="chip shipf${SHIPF==='now'?' on':''}" data-shipf="now">⚡ 바로발송만<b>${nNow}</b></button>`}
 function match(o){if(F===TASK_WS){if(!needWs(o))return false}else if(F===TASK_CHAT){if(!needChat(o))return false}else if(F===TASK_PO){if(!needPo(o))return false}else if(F!=='전체'&&o.status!==F)return false;if(STATF&&!statOk(o,STATF))return false;if(SHIPF==='now'&&!/^바로/.test(o.shipNow||''))return false;if(!Q)return true;const q=Q.replace(/\s/g,'').toLowerCase();return [o.shop,o.who,o.po,o.tel.replace(/\D/g,'').slice(-4),o.tel.replace(/\D/g,'')].some(x=>String(x).replace(/\s/g,'').toLowerCase().includes(q))}
 /* 주문일로부터 며칠 지났는지 (한국 날짜 기준) */
@@ -366,8 +368,9 @@ function card(o){
   const mainBtn=i>=0&&i<5?`<button type="button" class="n${i} nmain" data-next="${esc(o.po)}">${NEXT_LABEL[i]}</button>`:'';
   const ntcBtn=wsBtn(o);   /* 취소 주문도 진행 스텝 체크 가능 (2026-11-25 요청자 '백경도 똑같이') */   /* 오른쪽 = 진행 스텝 버튼 (카톡방 개설 → 주문 체크(안내) → 발주서 전달) */
   const nextBtn=mainBtn||ntcBtn?`<div class="next">${mainBtn}${ntcBtn}</div>`:'';
-  return `<article class="card" id="c-${esc(o.po)}">
+  return `<article class="card${o.status===CANCEL?' cx':''}" id="c-${esc(o.po)}">
     <button type="button" class="hd" data-open="${esc(o.po)}" aria-label="${esc(o.shop)} 주문 자세히 보기">
+      ${o.status===CANCEL?'<span class="cxtag">❌ 취소된 주문</span>':''}
       ${flags?`<div class="flags">${flags}</div>`:''}
       <div class="row1"><div class="who">${esc(o.shop||'-')} <small>(${esc(o.who||'-')})</small></div><span class="badge ${bCls(o.status)}">${esc(o.status)}</span></div>
       <div class="po">${esc(o.po)} · <b class="dt">${esc(o.date)}</b>${o.changedAt?` · 변경 <b class="dt chg">${esc(o.changedAt)}</b>`:''}</div>
@@ -487,6 +490,7 @@ async function oiDraw(o,doc){
     x.font=`600 18px ${F}`;x.fillStyle='#4a4560';x.fillText(wrap(`입금자명: ${(o.who||o.shop||'')}${String(o.tel||'').replace(/\D/g,'').slice(-4)} (성함+연락처 뒤 4자리) · 입금 확인 후 발주 진행`,W-PAD*2-32,`600 18px ${F}`)[0],PAD+16,y+80);y+=130}
   if(memo){x.fillStyle='#fff3c4';x.fillRect(PAD,y,W-PAD*2,46);x.fillStyle='#1d1a2b';x.font=`700 19px ${F}`;x.fillText(wrap('요청사항: '+memo,W-PAD*2-24,`700 19px ${F}`)[0],PAD+12,y+12);y+=60}
   x.fillStyle='#8a849c';x.font=`600 16px ${F}`;x.fillText('주문·배송 조회: playbridge.io.kr',PAD,H-40);
+  if(o.status===CANCEL){x.save();x.translate(W/2,H/2);x.rotate(-0.35);x.globalAlpha=.85;x.strokeStyle='#e0453a';x.lineWidth=8;x.strokeRect(-230,-62,460,124);x.fillStyle='#e0453a';x.font=`900 72px ${F}`;x.textAlign='center';x.textBaseline='middle';x.fillText('취소된 주문',0,4);x.restore()}   // 취소 주문 발주서엔 빨간 도장
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
 /* 📄 발주서 PDF (2026-11-25 요청자 '지금 있는 거 좋으니 PDF로도'): 발주서 그림을 JPEG로 바꿔 A4 한 장 PDF에 넣음(외부 라이브러리 없이 직접 만듦)
@@ -531,12 +535,12 @@ async function oiSave(o,doc){
    → PC는 복사 후 카톡 Ctrl+V, 폰은 공유·저장 + 입금 안내문 글 복사 + 미리보기 */
 let POF='진행',POQ='';
 function renderPo(){
-  const L=S.orders.filter(o=>POF==='전체'?true:POF==='입금대기'?o.status===STAGES[0]:o.status!==CANCEL&&o.status!==STAGES[5])
+  const L=S.orders.filter(o=>POF==='전체'?true:POF==='입금대기'?o.status===STAGES[0]:POF==='취소'?o.status===CANCEL:o.status!==CANCEL&&o.status!==STAGES[5])
     .filter(o=>{if(!POQ)return true;const q=POQ.replace(/\s/g,'').toLowerCase();return [o.shop,o.who,o.po,String(o.tel||'').replace(/\D/g,'').slice(-4)].some(v=>String(v||'').replace(/\s/g,'').toLowerCase().includes(q))});
   $('main').innerHTML=`<div class="pohd"><p class="ps">주문을 고르고 <b>발주서 이미지</b>를 카톡으로 보내세요. 입금대기 주문엔 입금 계좌가 함께 들어가요.</p>
-    <div class="pochips">${['진행','입금대기','전체'].map(k=>`<button type="button" data-pof="${k}" class="${POF===k?'on':''}">${k==='진행'?'진행 중':k}</button>`).join('')}</div>
+    <div class="pochips">${['진행','입금대기','취소','전체'].map(k=>`<button type="button" data-pof="${k}" class="${POF===k?'on':''}">${k==='진행'?'진행 중':k==='취소'?'❌ 취소':k}</button>`).join('')}</div>
     <input class="f" id="poQ" type="search" placeholder="가게·주문자·뒷자리·발주번호" value="${esc(POQ)}" autocomplete="off" aria-label="발주서 주문 찾기"></div>
-    ${L.length?L.map(o=>`<article class="pocard" data-po="${esc(o.po)}"><div class="row1"><div class="who">${esc(o.shop||'-')} <small>(${esc(o.who||'-')})</small></div><span class="badge ${bCls(o.status)}">${esc(o.status)}</span></div>
+    ${L.length?L.map(o=>`<article class="pocard${o.status===CANCEL?' cx':''}" data-po="${esc(o.po)}">${o.status===CANCEL?'<span class="cxtag">❌ 취소된 주문 — 보내지 마세요</span>':''}<div class="row1"><div class="who">${esc(o.shop||'-')} <small>(${esc(o.who||'-')})</small></div><span class="badge ${bCls(o.status)}">${esc(o.status)}</span></div>
       <div class="po">${esc(o.po)} · ${esc(o.date)} <span class="fl pos${o.poSent?' on':''}">📄 ${o.poSent?'발주서 전송됨':'미전송'}</span></div><div class="sum">${esc(nm((o.items[0]||{}).n).short)}${o.items.length>1?` 외 ${o.items.length-1}종`:''} · 총 ${nq(o.packs)}팩 · <b>${won(o.total)}</b></div>
       <div class="imgbtns"><button class="btn ghost" type="button" data-pocp="${esc(o.po)}">🖼 발주서 복사<small>PC 카톡에 Ctrl+V</small></button><button class="btn ghost" type="button" data-posv="${esc(o.po)}">💾 저장·공유<small>폰 카톡에 보내기</small></button></div>
       <div class="pobtm"><button type="button" class="lnk" data-popv="${esc(o.po)}">👁 미리보기</button><button type="button" class="lnk" data-popdf="${esc(o.po)}">📄 발주서 PDF 다운로드</button><button type="button" class="lnk" data-porep="${esc(o.po)}">📋 입금 안내문 글 복사</button></div><div class="poprev"></div></article>`).join(''):`<div class="empty">해당 주문이 없습니다</div>`}`;
