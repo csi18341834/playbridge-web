@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='c47b437984';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='45733aa7dd';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -96,7 +96,7 @@ main{padding:10px 16px}
 /* 취소 주문은 빨갛게 (12/02 정훈 대표님 '취소 건이 주문 건이랑 헷갈려') */
 .cxstamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-18deg);border:6px solid #e0453a;color:#e0453a;font-size:44px;font-weight:900;padding:6px 22px;border-radius:10px;opacity:.82;pointer-events:none;white-space:nowrap;z-index:2;background:rgba(255,241,240,.35)}
 .latetag{display:block;background:#1d4ed8;color:#fff;font-weight:900;font-size:16px;padding:7px 12px;border-radius:8px;margin:0 0 6px;text-align:left}.card.late{border-color:#1d4ed8}
-.latebar{display:block;width:100%;background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:19px;font-weight:900;text-align:left;cursor:pointer}.latebar b{color:#ffe14a}.latebar small{display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:2px}.chip.latec{border-color:#1d4ed8;color:#1d4ed8}.chip.latec.on{background:#1d4ed8;color:#fff}
+.latebar{display:block;width:100%;background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:19px;font-weight:900;text-align:left;cursor:pointer}.latebar b{color:#ffe14a}.latebar small{display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:2px}#lateTop{width:calc(100% - 24px);margin:10px 12px 0}.chip.latec{border-color:#1d4ed8;color:#1d4ed8}.chip.latec.on{background:#1d4ed8;color:#fff}
 .card.cx,.pocard.cx{border-color:#e0453a;background:#fff1f0}.cxtag{display:block;background:#e0453a;color:#fff;font-weight:900;font-size:15px;padding:5px 12px;border-radius:8px;margin:0 0 6px;text-align:left}.chip.cxc{border-color:#e0453a;color:#c62a1f}.chip.cxc.on{background:#e0453a;color:#fff}.pobtm{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:14px}.pobtm .lnk{background:none;border:0;color:#1d4ed8;font-weight:800;padding:6px 0}.poprev img{width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line)}
 .imgbtns{display:flex;gap:8px;margin-top:10px}.imgbtns .btn{flex:1;min-width:0;min-height:52px;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px}.imgbtns small{font-size:12px;font-weight:700;color:var(--sub)}
 .next .nmain{flex:11;min-width:0}
@@ -272,6 +272,7 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
   <div class="warnpin" id="weak" hidden>관리자 비밀번호가 짧습니다. 시트 '설정' 탭의 '관리자비밀번호'를 8자리 이상으로 바꿔 주세요.</div>
   <div class="tb3" id="ordTools"><button class="btn pk" type="button" id="kmOpen">＋ 카톡 주문</button><button class="btn" type="button" id="dpOpen">📸 캡처 매칭</button><button class="btn" type="button" id="xlOpen">📊 엑셀 확인</button></div>
   <section id="adminStats" aria-label="주문 요약" hidden></section>
+  <button type="button" id="lateTop" class="latebar" hidden></button>
   <main id="main"><div class="spin">불러오는 중…</div></main>
 </div>
 
@@ -335,7 +336,7 @@ function start(r){$('login').hidden=true;$('app').hidden=false;if(r&&r.orders)sh
 const PICS={};
 function picOf(t){return t.pic||PICS[t.c+'|'+t.n]||''}
 function picH(t){const u=picOf(t);return u?`<a class="pic" href="${esc(u.replace(/=w\d+$/,'=w1200'))}" target="_blank" rel="noopener" style="background-image:url('${esc(u)}')" aria-label="사진 크게 보기"></a>`:'<span class="pic"></span>'}
-function show(r){S=r;(r.orders||[]).forEach(o=>o.items.forEach(t=>{if(t.pic)PICS[t.c+'|'+t.n]=t.pic}));$('upd').textContent=r.at+' 기준';render();if(openPo)detail(openPo);keep.set('pb_sum',r);prefetch()}
+function show(r){S=r;(r.orders||[]).forEach(o=>o.items.forEach(t=>{if(t.pic)PICS[t.c+'|'+t.n]=t.pic}));$('upd').textContent=r.at+' 기준';render();if(openPo)detail(openPo);else latePop();keep.set('pb_sum',r);prefetch()}
 
 /* ---------- 데이터 ---------- */
 async function load(){
@@ -372,6 +373,12 @@ function late(o){if(o.status===CANCEL||o.status===STAGES[5]||!o.ts)return null;c
   if(o.pay==='입금대기')L.push(`${o.card?'카드 결제':'입금'} ${d}일째 안 됨`);
   if(sIdx(o.status)<=1&&o.pre!=='선발주완료'&&o.items.some(i=>i.fast!==true))L.push(`1688 주문 ${d}일째 안 함${o.pre==='선발주'?' (결제 확인)':''}`);
   return L.length?L:null}
+/* 관리자 화면을 열면 하루 한 번 지연 주문 창 (12/02 요청자) */
+function latePop(){const L=S.orders.filter(late);if(!L.length||!$('pane').hidden)return;const k='pb_latepop',day=new Date().toDateString();try{if(localStorage.getItem(k)===day)return;localStorage.setItem(k,day)}catch(e){}
+  $('pT').innerHTML=`⏰ 2일 넘게 처리 안 된 주문 <span style="color:#1d4ed8">${L.length}건</span>`;
+  $('pB').innerHTML=`<div class="sec">${L.map(o=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(o.shop)}</b> <small style="color:var(--sub)">${esc(o.po)}</small><div style="color:#1d4ed8;font-weight:900">${late(o).map(esc).join(' · ')}</div></div>`).join('')}</div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn w" id="lateGo" style="flex:1;background:#1d4ed8;color:#fff">지연 주문 보기</button><button type="button" class="btn ghost" id="lateOk" style="flex:1">확인</button></div>`;
+  openPane();$('lateGo').onclick=()=>{closePane();TAB='ord';F=TASK_LATE;render();scrollTo(0,0)};$('lateOk').onclick=closePane}
 function unpaidDays(o){return o.status===STAGES[0]&&o.ts?kday(Date.now())-kday(o.ts):0}
 function card(o){
   const i=sIdx(o.status),first=nm((o.items[0]||{}).n),dn=unpaidDays(o);
@@ -881,6 +888,7 @@ function render(){
   $('adminStats').hidden=!SHOW_STATS||TAB!=='ord';if(SHOW_STATS&&TAB==='ord')renderAdminStats(S.orders);
   {const t=document.querySelector('[data-tab="sta"]');if(t)t.hidden=!SHOW_STATS;document.querySelector('.sub').style.gridTemplateColumns=`repeat(${SHOW_STATS?6:5},minmax(0,1fr))`}
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB));
+  {const n=S.orders.filter(late).length,b=$('lateTop');b.hidden=!(n&&TAB!=='ord');if(n)b.innerHTML=`⏰ 2일 넘게 처리 안 된 주문 <b>${n}건</b><small>눌러서 지연 주문 보기</small>`}   // 다른 탭에서도 파란 띠 (12/02)
   if(TAB==='ord')renderOrders();else if(TAB==='agg')renderAgg();else if(TAB==='sta')renderSta();else if(TAB==='cpn')renderCpn();else if(TAB==='po')renderPo();else if(TAB==='tax')renderTax();else renderStk();
 }
 
@@ -1425,7 +1433,7 @@ $('mcBtn').addEventListener('click',()=>mcOpen());
 /* 다른 기기에서 바꾼 체크(카톡방 개설 등)도 보이게: 화면으로 돌아오면 30초 넘었을 때 주문 다시 받기 (2026-11-25) */
 let LASTVIS=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden){LASTVIS=Date.now();return}if(PIN&&!$('app').hidden&&Date.now()-LASTVIS>30000&&!document.querySelector('#pane:not([hidden]) textarea:focus'))load()});
 $('cpnBtn').hidden=!SHOW_CPN_BTN;$('cpnBtn').addEventListener('click',()=>{TAB='cpn';scrollTo(0,0);render()});   /* 할인 코드 = 위쪽 버튼 (지금 숨김) */   /* 탭 데이터는 prefetch가 뒤에서 새로 받음 */
-$('pX').addEventListener('click',closePane);
+$('pX').addEventListener('click',closePane);$('lateTop').addEventListener('click',()=>{TAB='ord';F=TASK_LATE;render();scrollTo(0,0)});
 $('kmOpen').addEventListener('click',kmPane);$('dpOpen').addEventListener('click',dpPane);$('xlOpen').addEventListener('click',xlPane);$('pane').addEventListener('click',e=>{if(e.target===$('pane'))closePane()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePane()});
 document.addEventListener('change',e=>{const st=e.target.closest('[data-st]');if(st){const i=st.closest('.shipset').querySelector('[data-eta]');i.hidden=st.value==='바로발송'}});
