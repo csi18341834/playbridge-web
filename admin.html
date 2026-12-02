@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='45733aa7dd';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='397e3208f6';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -70,6 +70,8 @@ main{padding:10px 16px}
 .sum b{font-size:17px;font-weight:900}
 .req{margin-top:6px;padding:5px 8px;border-radius:8px;background:#fff3c4;border:1px solid #f1d36b;font-size:13px;font-weight:700;line-height:1.35}
 .card .req{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}   /* 목록에선 요청사항 2줄까지 (상세 창엔 전체) */
+.pnote{margin-top:6px;padding:6px 9px;border-radius:8px;background:#fff7d6;border:2px solid #f0b400;font-size:14px;font-weight:900;color:#7a4b00;line-height:1.35;white-space:pre-line}.card .pnote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lg{padding:10px 0;border-bottom:1px solid var(--line)}.lg .t{display:flex;justify-content:space-between;gap:8px;font-weight:900;font-size:16px}.lg .t b{white-space:nowrap}.lg .s{font-size:13px;color:var(--sub);font-weight:700;margin-top:2px;overflow-wrap:anywhere}.lg .due{font-size:14px;font-weight:900;margin-top:4px}.lg .due.over{color:#1d4ed8}.lg .btn{min-height:40px;font-size:14px;margin-top:6px}.lgf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.lgf .f{min-width:0;width:100%}.lgf .full{grid-column:1/-1}
 .amemo{margin-top:4px;font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .amemo::before{content:'📝 '}
 .inv{margin-top:4px;font-size:14px;font-weight:700;color:var(--ok)}
@@ -96,7 +98,7 @@ main{padding:10px 16px}
 /* 취소 주문은 빨갛게 (12/02 정훈 대표님 '취소 건이 주문 건이랑 헷갈려') */
 .cxstamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-18deg);border:6px solid #e0453a;color:#e0453a;font-size:44px;font-weight:900;padding:6px 22px;border-radius:10px;opacity:.82;pointer-events:none;white-space:nowrap;z-index:2;background:rgba(255,241,240,.35)}
 .latetag{display:block;background:#1d4ed8;color:#fff;font-weight:900;font-size:16px;padding:7px 12px;border-radius:8px;margin:0 0 6px;text-align:left}.card.late{border-color:#1d4ed8}
-.latebar{display:block;width:100%;background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:19px;font-weight:900;text-align:left;cursor:pointer}.latebar b{color:#ffe14a}.latebar small{display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:2px}#lateTop{width:calc(100% - 24px);margin:10px 12px 0}.chip.latec{border-color:#1d4ed8;color:#1d4ed8}.chip.latec.on{background:#1d4ed8;color:#fff}
+.latebar{display:block;width:100%;background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:19px;font-weight:900;text-align:left;cursor:pointer}.latebar b{color:#ffe14a}.latebar small{display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:2px}#lateTop,#lgTop{width:calc(100% - 24px);margin:10px 12px 0}.lgbar{display:block;background:#eef3ff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:900;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lgbar[hidden]{display:none}.chip.latec{border-color:#1d4ed8;color:#1d4ed8}.chip.latec.on{background:#1d4ed8;color:#fff}
 .card.cx,.pocard.cx{border-color:#e0453a;background:#fff1f0}.cxtag{display:block;background:#e0453a;color:#fff;font-weight:900;font-size:15px;padding:5px 12px;border-radius:8px;margin:0 0 6px;text-align:left}.chip.cxc{border-color:#e0453a;color:#c62a1f}.chip.cxc.on{background:#e0453a;color:#fff}.pobtm{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:14px}.pobtm .lnk{background:none;border:0;color:#1d4ed8;font-weight:800;padding:6px 0}.poprev img{width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line)}
 .imgbtns{display:flex;gap:8px;margin-top:10px}.imgbtns .btn{flex:1;min-width:0;min-height:52px;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px}.imgbtns small{font-size:12px;font-weight:700;color:var(--sub)}
 .next .nmain{flex:11;min-width:0}
@@ -215,7 +217,7 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 .cpc .tg{flex:none;min-height:40px;border:0;border-radius:99px;padding:0 14px;font-weight:900;background:#eee}.cpc .tg.on{background:#13723a;color:#fff}
 .lnk{border:0;background:none;color:#1f4fbf;font-weight:800;text-decoration:underline;padding:4px 0;font-size:14px;min-height:32px}
 .sec.master{border:2px solid var(--line)}.sec.master h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 16px 0}.tb3[hidden]{display:none}.tb3 .btn{min-height:40px;font-size:14px;padding:0 4px;border-radius:10px;white-space:nowrap}
+.tb3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 16px 0}.tb3[hidden]{display:none}.tb3 .btn{min-height:40px;font-size:14px;padding:0 4px;border-radius:10px;white-space:nowrap}
 .tb2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tb2 .xlopen{grid-column:1/-1}.tb2 .kmopen{font-size:15px;padding:0 6px}
 .dp .dpt{display:grid;gap:6px}.dp .dpr{display:grid;grid-template-columns:92px 1fr 88px 36px;gap:4px}.dp .dpr input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:0 6px;font-size:15px;min-width:0;background:#fff}.dp .dpr button{border:0;border-radius:10px;background:#eee;font-weight:900}
 .dp .dpm{border:2px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:#fff}.dp .dpm.EXACT{border-color:#1a9b4b}.dp .dpm.AMOUNT_ONLY,.dp .dpm.MULTI{border-color:#e0a000}.dp .dpm.UNMATCHED{opacity:.7;border-color:#e57373}
@@ -270,9 +272,9 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
     </div>
   </header>
   <div class="warnpin" id="weak" hidden>관리자 비밀번호가 짧습니다. 시트 '설정' 탭의 '관리자비밀번호'를 8자리 이상으로 바꿔 주세요.</div>
-  <div class="tb3" id="ordTools"><button class="btn pk" type="button" id="kmOpen">＋ 카톡 주문</button><button class="btn" type="button" id="dpOpen">📸 캡처 매칭</button><button class="btn" type="button" id="xlOpen">📊 엑셀 확인</button></div>
+  <div class="tb3" id="ordTools"><button class="btn pk" type="button" id="kmOpen">＋카톡주문</button><button class="btn" type="button" id="dpOpen">📸캡처</button><button class="btn" type="button" id="xlOpen">📊엑셀</button><button class="btn" type="button" id="lgOpen">💰미수금</button></div>
   <section id="adminStats" aria-label="주문 요약" hidden></section>
-  <button type="button" id="lateTop" class="latebar" hidden></button>
+  <button type="button" id="lateTop" class="latebar" hidden></button><button type="button" id="lgTop" class="lgbar" hidden></button>
   <main id="main"><div class="spin">불러오는 중…</div></main>
 </div>
 
@@ -379,6 +381,33 @@ function latePop(){const L=S.orders.filter(late);if(!L.length||!$('pane').hidden
   $('pB').innerHTML=`<div class="sec">${L.map(o=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(o.shop)}</b> <small style="color:var(--sub)">${esc(o.po)}</small><div style="color:#1d4ed8;font-weight:900">${late(o).map(esc).join(' · ')}</div></div>`).join('')}</div>
   <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn w" id="lateGo" style="flex:1;background:#1d4ed8;color:#fff">지연 주문 보기</button><button type="button" class="btn ghost" id="lateOk" style="flex:1">확인</button></div>`;
   openPane();$('lateGo').onclick=()=>{closePane();TAB='ord';F=TASK_LATE;render();scrollTo(0,0)};$('lateOk').onclick=closePane}
+/* 미수금 장부 (12/02 요청자: 카톡에만 남던 외상·입금 약속일) — 시트 '미수금_장부' 탭. 약속일 지나면 모든 탭에 파란 띠 */
+let LG=[];
+function lgToday(){return kstNow().slice(0,10)}
+function lgLate(){const t=lgToday();return (LG||[]).filter(x=>x.status!=='입금완료'&&x.due&&x.due<t)}
+function lgDays(d){return Math.round((Date.parse(lgToday())-Date.parse(d))/864e5)}
+function lgPane(){openPo='';const fresh=$('pane').hidden;
+  const W={};S.orders.filter(o=>o.status!==CANCEL&&o.pay==='입금대기').forEach(o=>{const g=W[o.shop]||(W[o.shop]={shop:o.shop,sum:0,n:0,d:0});g.sum+=o.total;g.n++;g.d=Math.max(g.d,unpaidDays(o)||(o.ts?kday(Date.now())-kday(o.ts):0))});
+  const ws=Object.values(W).sort((a,b)=>b.sum-a.sum),open=(LG||[]).filter(x=>x.status!=='입금완료').sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1),done=(LG||[]).filter(x=>x.status==='입금완료').reverse();
+  const row=x=>{const d=x.due&&x.status!=='입금완료'?lgDays(x.due):null;return `<div class="lg"><div class="t"><span>${esc(x.shop)}</span><b>${won(x.amount)}</b></div>
+    <div class="s">${[x.note,x.po,'등록 '+x.date,x.memo].filter(Boolean).map(esc).join(' · ')}</div>
+    ${x.status==='입금완료'?'<div class="due" style="color:var(--sub)">✅ 입금완료</div>':x.due?`<div class="due${d>0?' over':''}">${d>0?`⏰ 약속일 ${esc(x.due)} — ${d}일 지남`:d===0?`오늘 입금 약속 (${esc(x.due)})`:`입금 약속일 ${esc(x.due)} (${-d}일 남음)`}</div>`:'<div class="due">약속일 없음</div>'}
+    <button type="button" class="btn ghost w" data-lgst="${x.id}" data-to="${x.status==='입금완료'?'미수':'입금완료'}">${x.status==='입금완료'?'미수로 되돌리기':'입금 받음 ✓'}</button></div>`};
+  const tot=open.reduce((a,x)=>a+x.amount,0)+ws.reduce((a,g)=>a+g.sum,0);
+  $('pT').innerHTML=`💰 미수금 장부 <span style="color:#1d4ed8">${won(tot)}</span>`;
+  $('pB').innerHTML=`<div class="sec"><h3>외상·약속 (장부) ${open.length}건</h3>${open.length?open.map(row).join(''):'<div class="ps">받을 돈 기록이 없습니다</div>'}
+    ${done.length?`<details><summary class="lnk" style="text-decoration:none">입금완료 ${done.length}건 보기</summary>${done.map(row).join('')}</details>`:''}</div>
+  <div class="sec"><h3>＋ 장부에 적기</h3><div class="lgf">
+    <input class="f full" id="lgShop" list="lgShops" placeholder="거래처 (예: 구리점)" autocomplete="off"><datalist id="lgShops">${[...new Set(S.orders.map(o=>o.shop).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
+    <span class="ps">금액</span><span class="ps">입금 약속일</span><input class="f" id="lgAmt" inputmode="numeric" placeholder="금액 (원)"><input class="f" id="lgDue" type="date" aria-label="입금 약속일">
+    <input class="f full" id="lgNote" placeholder="내용 (예: 계산서분, 12월 외상)"><input class="f" id="lgPo" placeholder="발주번호 (있으면)"><input class="f" id="lgMemo" placeholder="메모">
+    <button class="btn w pk full" type="button" id="lgAdd">장부에 추가</button></div><div class="ps" style="margin-top:6px">입금 약속일이 지나면 관리자 모든 화면 위에 파란 띠로 알려요.</div></div>
+  <div class="sec"><h3>쇼핑몰 주문 입금대기 (가게별) ${won(ws.reduce((a,g)=>a+g.sum,0))}</h3>${ws.length?ws.map(g=>`<div class="lg"><div class="t"><span>${esc(g.shop)}</span><b>${won(g.sum)}</b></div><div class="s">주문 ${g.n}건${g.d?` · 가장 오래된 주문 ${g.d}일째`:''}</div></div>`).join(''):'<div class="ps">입금대기 주문이 없습니다</div>'}</div>`;
+  openPane();if(fresh)$('pB').scrollTop=0;
+  $('lgAdd').onclick=async e=>{const b=e.target,v=id=>$(id).value.trim();b.disabled=true;b.textContent='저장 중…';
+    try{const r=await call('adminLedgerSave',{shop:v('lgShop'),amount:v('lgAmt'),due:v('lgDue'),note:v('lgNote'),po:v('lgPo'),memo:v('lgMemo')});LG.push(r.row);keep.set('pb_lg',LG);render();toast('장부에 적었습니다');lgPane()}catch(x){toast(x.message);b.disabled=false;b.textContent='장부에 추가'}};
+  $('pB').querySelectorAll('[data-lgst]').forEach(b=>b.onclick=async()=>{b.disabled=true;
+    try{const r=await call('adminLedgerSave',{id:Number(b.dataset.lgst),status:b.dataset.to});LG=LG.map(x=>x.id===r.row.id?r.row:x);keep.set('pb_lg',LG);render();toast(r.row.status==='입금완료'?'입금완료로 바꿨습니다':'미수로 되돌렸습니다');lgPane()}catch(x){toast(x.message);b.disabled=false}})}
 function unpaidDays(o){return o.status===STAGES[0]&&o.ts?kday(Date.now())-kday(o.ts):0}
 function card(o){
   const i=sIdx(o.status),first=nm((o.items[0]||{}).n),dn=unpaidDays(o);
@@ -393,6 +422,7 @@ function card(o){
       <div class="row1"><div class="who">${esc(o.shop||'-')} <small>(${esc(o.who||'-')})</small></div><span class="badge ${bCls(o.status)}">${esc(stLab(o,o.status))}</span></div>
       <div class="po">${esc(o.po)} · <b class="dt">${esc(o.date)}</b>${o.changedAt?` · 변경 <b class="dt chg">${esc(o.changedAt)}</b>`:''}</div>
       <div class="sum">${esc(first.short)}${o.items.length>1?` 외 ${o.items.length-1}종`:''} · 총 ${nq(o.packs)}팩 · <b>${won(o.total)}</b></div>
+      ${o.clientNote&&o.status!==CANCEL?`<div class="pnote">📌 ${esc(o.clientNote)}</div>`:''}
       ${o.memo?`<div class="req">${esc(o.memo)}</div>`:''}
       ${o.adminMemo?`<div class="amemo">${esc(o.adminMemo.split('\n').filter(Boolean).pop())}</div>`:''}
       ${o.invoice?`<div class="inv">🚚 ${esc(o.courier)} ${esc(o.invoice)}</div>`:''}
@@ -664,6 +694,9 @@ function detail(po,focusInv){
     <button class="btn w ghost" type="button" id="ntfGo" style="margin-top:8px">📧 주문 알림 메일 다시 보내기</button>
     ${o.proof?`<div class="proof"><a href="${esc(o.proof)}" target="_blank" rel="noopener">${(m=>m?`<img src="https:\/\/lh3.googleusercontent.com/d/${m[1]}=w600" alt="카톡 증빙 사진" onerror="this.remove()">`:'')(o.proof.match(/\/d\/([\w-]{20,})/))}<span>📎 카톡 증빙 사진 열기</span></a></div>`:''}
   </div>
+  <div class="sec" style="border:2px solid #f0b400"><h3>📌 거래처 약속·특가 메모 <small style="font-weight:700;color:var(--sub);font-size:13px">이 가게 다음 주문에도 계속 보임</small></h3>
+    <textarea id="cn" placeholder="예) 다음 주문 우사기 키링 6,900원 약속 (12/02 현우 대표님)">${esc(o.clientNote||'')}</textarea>
+    <button class="btn w" type="button" id="cnGo" style="margin-top:8px">약속 메모 저장</button></div>
   <div class="sec"><h3>관리메모 <small style="font-weight:700;color:var(--sub);font-size:13px">1688 주문번호·배대지 등</small></h3>
     <div class="qchips">${['1688 주문번호: ','배대지 입고완료','배대지 송장: ','일부 품목 내일 출고'].map(q=>`<button type="button" data-q="${esc(q)}">${esc(q.replace(/: $/,''))}</button>`).join('')}</div>
     <textarea id="am" placeholder="메모를 적고 저장을 누르세요">${esc(o.adminMemo)}</textarea>
@@ -688,6 +721,8 @@ function detail(po,focusInv){
   const cx=$('cx')||$('unCx');cx.addEventListener('click',()=>{$('cxBox').hidden=!$('cxBox').hidden});
   $('cxGo').addEventListener('click',e=>setStage(po,o.status===CANCEL?STAGES[0]:CANCEL,{restoreStock:$('rst').checked},e.target));
   B.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const a=$('am');a.value=(a.value.trim()?a.value.replace(/\s+$/,'')+'\n':'')+b.dataset.q;a.focus();a.setSelectionRange(a.value.length,a.value.length)}));
+  $('cnGo').addEventListener('click',async e=>{const b=e.target;b.disabled=true;b.textContent='저장 중…';
+    try{const r=await call('adminClientNote',{shop:o.shop,tel:o.tel,note:$('cn').value});S.orders.forEach(x=>{if(x.shop===o.shop)x.clientNote=r.note});keep.set('pb_sum',S);render();toast(r.note?'약속 메모를 저장했습니다 (이 가게 주문마다 보임)':'약속 메모를 지웠습니다');detail(po)}catch(x){toast(x.message);b.disabled=false;b.textContent='약속 메모 저장'}});
   $('amGo').addEventListener('click',async e=>{const b=e.target;b.disabled=true;b.textContent='저장 중…';
     try{const r=await call('adminUpdateStatus',{po,adminMemo:$('am').value});putOrder(r.order);render();toast('메모를 저장했습니다');detail(po)}catch(x){toast(x.message);b.disabled=false;b.textContent='메모 저장'}});
   B.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{cour=b.dataset.c;B.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))}));
@@ -889,6 +924,7 @@ function render(){
   {const t=document.querySelector('[data-tab="sta"]');if(t)t.hidden=!SHOW_STATS;document.querySelector('.sub').style.gridTemplateColumns=`repeat(${SHOW_STATS?6:5},minmax(0,1fr))`}
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB));
   {const n=S.orders.filter(late).length,b=$('lateTop');b.hidden=!(n&&TAB!=='ord');if(n)b.innerHTML=`⏰ 2일 넘게 처리 안 된 주문 <b>${n}건</b><small>눌러서 지연 주문 보기</small>`}   // 다른 탭에서도 파란 띠 (12/02)
+  {const n=lgLate().length,b=$('lgTop');b.hidden=!n;if(n)b.textContent=`💰 약속일 지난 미수금 ${n}건 · ${won(lgLate().reduce((a,x)=>a+x.amount,0))} ›`}
   if(TAB==='ord')renderOrders();else if(TAB==='agg')renderAgg();else if(TAB==='sta')renderSta();else if(TAB==='cpn')renderCpn();else if(TAB==='po')renderPo();else if(TAB==='tax')renderTax();else renderStk();
 }
 
@@ -1434,7 +1470,7 @@ $('mcBtn').addEventListener('click',()=>mcOpen());
 let LASTVIS=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden){LASTVIS=Date.now();return}if(PIN&&!$('app').hidden&&Date.now()-LASTVIS>30000&&!document.querySelector('#pane:not([hidden]) textarea:focus'))load()});
 $('cpnBtn').hidden=!SHOW_CPN_BTN;$('cpnBtn').addEventListener('click',()=>{TAB='cpn';scrollTo(0,0);render()});   /* 할인 코드 = 위쪽 버튼 (지금 숨김) */   /* 탭 데이터는 prefetch가 뒤에서 새로 받음 */
 $('pX').addEventListener('click',closePane);$('lateTop').addEventListener('click',()=>{TAB='ord';F=TASK_LATE;render();scrollTo(0,0)});
-$('kmOpen').addEventListener('click',kmPane);$('dpOpen').addEventListener('click',dpPane);$('xlOpen').addEventListener('click',xlPane);$('pane').addEventListener('click',e=>{if(e.target===$('pane'))closePane()});
+$('kmOpen').addEventListener('click',kmPane);$('lgOpen').addEventListener('click',lgPane);$('lgTop').addEventListener('click',lgPane);$('dpOpen').addEventListener('click',dpPane);$('xlOpen').addEventListener('click',xlPane);$('pane').addEventListener('click',e=>{if(e.target===$('pane'))closePane()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePane()});
 document.addEventListener('change',e=>{const st=e.target.closest('[data-st]');if(st){const i=st.closest('.shipset').querySelector('[data-eta]');i.hidden=st.value==='바로발송'}});
 $('q').addEventListener('input',e=>{Q=e.target.value.trim();renderOrders()});
@@ -1468,11 +1504,12 @@ function prefetch(){PFAT=Date.now();
   call('get1688OrderDashboard',{}).then(r=>{BUY=r;keep.set('pb_buy',r);upd(()=>TAB==='agg'&&(AGG==='buy'||AGG==='kr'),render)}).catch(()=>{});
   call('adminStock',{}).then(r=>{STK=r;keep.set('pb_stk',r);upd(()=>TAB==='stk',render)}).catch(()=>{});
   call('adminCoupons',{}).then(r=>{CPN=r.coupons;CPON=r.featureOn===true;keep.set('pb_cpn',r);upd(()=>TAB==='cpn',render)}).catch(()=>{});
+  call('adminLedger',{}).then(r=>{LG=r.rows;keep.set('pb_lg',LG);upd(()=>true,render)}).catch(()=>{});
   const ym=TAXYM||kstNow().slice(0,7);
   call('adminTaxMonth',{ym}).then(r=>{if(TAXYM&&TAXYM!==r.ym)return;TAXD=r;TAXYM=r.ym;keep.set('pb_tax',r);upd(()=>TAB==='tax',render)}).catch(()=>{});
 }
 {const b=keep.get('pb_buy');if(b)BUY=b;const s=keep.get('pb_stk');if(s)STK=s;const c=keep.get('pb_cpn');if(c){CPN=c.coupons;CPON=c.featureOn===true}
- const t=keep.get('pb_tax');if(t&&t.ym===kstNow().slice(0,7)){TAXD=t;TAXYM=t.ym}}
+ LG=keep.get('pb_lg')||[];const t=keep.get('pb_tax');if(t&&t.ym===kstNow().slice(0,7)){TAXD=t;TAXYM=t.ym}}
 if(PIN){const c=keep.get('pb_sum');
   if(c&&c.orders){$('login').hidden=true;$('app').hidden=false;S=c;$('upd').textContent=c.at+' 기준 (새로 불러오는 중…)';render()}
   call('adminSummary',{}).then(start,e=>/비밀번호/.test(e.message)?logout(''):c?toast(e.message):logout(''))}
