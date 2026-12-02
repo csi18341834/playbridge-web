@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='c763778710';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='60751d2333';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -278,6 +278,8 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbwyEpDKKX4pif4FgYtxrepxrqzmCJDM4NmHcb29SrzkMXCPEHMVAwYxdtpEuCwtFCGxyw/exec';
 const STAGES=['입금대기','입금확인(발주전)','1688발주완료','중국배송출발','한국도착(통관)','국내발송완료'],CANCEL='취소';
+// 카드 결제 주문은 1·2단계 이름을 카드로 보여 줌 (12/02 요청자) — 저장 값은 그대로
+const stLab=(o,s)=>o&&o.card&&s===STAGES[0]?'카드결제대기':o&&o.card&&s===STAGES[1]?'카드결제완료(발주전)':s;
 const NEXT_LABEL=['입금 확인 완료','1688 발주 체크','중국배송 출발 체크','한국 도착 체크','국내 송장 입력'];
 const COURIERS=['로젠','한진','CJ대한통운','우체국'];
 const $=id=>document.getElementById(id);
@@ -365,14 +367,14 @@ function unpaidDays(o){return o.status===STAGES[0]&&o.ts?kday(Date.now())-kday(o
 function card(o){
   const i=sIdx(o.status),first=nm((o.items[0]||{}).n),dn=unpaidDays(o);
   const flags=shipB(o)+(o.status!==CANCEL?`<span class="fl pos${o.poSent?' on':''}" data-posent="${esc(o.po)}" role="button" tabindex="0" title="누르면 발주서 전송 체크/해제">📄 발주서 ${o.poSent?'전송됨':'미전송'}</span>`:'')+(o.card?`<span class="fl card">💳 법인카드 요청${o.payLink?' · 링크 저장됨':''}</span>`:'')+(o.route==='카톡'?'<span class="fl kk">💬 카톡</span>':'')+(o.coupon?`<span class="fl cp">🎟 ${esc(o.coupon)}</span>`:'')+(o.pgType==='PG_CARD'?`<span class="fl card">카드PG · ${esc(o.pgStatus||'')}</span>`:'')+(o.partial?'<span class="fl red">부분발송</span>':'')+(dn>=2&&!o.card?`<span class="fl warn">미입금 D+${dn}일</span>`:'');
-  const mainBtn=i>=0&&i<5?`<button type="button" class="n${i} nmain" data-next="${esc(o.po)}">${NEXT_LABEL[i]}</button>`:'';
+  const mainBtn=i>=0&&i<5?`<button type="button" class="n${i} nmain" data-next="${esc(o.po)}">${o.card&&i===0?'카드 결제 완료':NEXT_LABEL[i]}</button>`:'';
   const ntcBtn=wsBtn(o);   /* 취소 주문도 진행 스텝 체크 가능 (2026-11-25 요청자 '백경도 똑같이') */   /* 오른쪽 = 진행 스텝 버튼 (카톡방 개설 → 주문 체크(안내) → 발주서 전달) */
   const nextBtn=mainBtn||ntcBtn?`<div class="next">${mainBtn}${ntcBtn}</div>`:'';
   return `<article class="card${o.status===CANCEL?' cx':''}" id="c-${esc(o.po)}">
     <button type="button" class="hd" data-open="${esc(o.po)}" aria-label="${esc(o.shop)} 주문 자세히 보기">
       ${o.status===CANCEL?'<span class="cxtag">❌ 취소된 주문</span>':''}
       ${flags?`<div class="flags">${flags}</div>`:''}
-      <div class="row1"><div class="who">${esc(o.shop||'-')} <small>(${esc(o.who||'-')})</small></div><span class="badge ${bCls(o.status)}">${esc(o.status)}</span></div>
+      <div class="row1"><div class="who">${esc(o.shop||'-')} <small>(${esc(o.who||'-')})</small></div><span class="badge ${bCls(o.status)}">${esc(stLab(o,o.status))}</span></div>
       <div class="po">${esc(o.po)} · <b class="dt">${esc(o.date)}</b>${o.changedAt?` · 변경 <b class="dt chg">${esc(o.changedAt)}</b>`:''}</div>
       <div class="sum">${esc(first.short)}${o.items.length>1?` 외 ${o.items.length-1}종`:''} · 총 ${nq(o.packs)}팩 · <b>${won(o.total)}</b></div>
       ${o.memo?`<div class="req">${esc(o.memo)}</div>`:''}
@@ -457,7 +459,7 @@ async function oiDraw(o,doc){
   const kv=[['상품',won(o.sub)]].concat(o.disc?[['할인 '+(o.coupon||''),'-'+won(o.disc)]]:[]).concat([['배송비',o.ship?won(o.ship):'무료']]);
   /* 발주서(doc): 받는 분·공급자 정보 + 입금 계좌 상자 + 진행 단계 */
   const SI=S.shopInfo||{},vW=W-PAD*2-130;
-  const info=doc?[['받는 분',[o.shop,o.who&&o.who!==o.shop?o.who:''].filter(Boolean).join(' · ')+' 대표님'],['연락처',o.tel||'-'],['배송지',o.addr||'-'],['진행 단계',o.status]].map(([a,b])=>[a,wrap(b,vW,`600 20px ${F}`)]):[];
+  const info=doc?[['받는 분',[o.shop,o.who&&o.who!==o.shop?o.who:''].filter(Boolean).join(' · ')+' 대표님'],['연락처',o.tel||'-'],['배송지',o.addr||'-'],['진행 단계',stLab(o,o.status)]].map(([a,b])=>[a,wrap(b,vW,`600 20px ${F}`)]):[];
   const sup=doc?[SI.biz,SI.ceo?'대표 '+SI.ceo:'',SI.bizNo?'사업자 '+SI.bizNo:''].filter(Boolean).join(' · '):'';
   const bank=o.status===STAGES[0]&&!o.card&&SI.acct;
   const infoH=doc?info.reduce((a,r)=>a+r[1].length*30+8,0)+(sup?40:0)+28:0;
@@ -541,7 +543,7 @@ function renderPo(){
   $('main').innerHTML=`<div class="pohd"><p class="ps">주문을 고르고 <b>발주서 이미지</b>를 카톡으로 보내세요. 입금대기 주문엔 입금 계좌가 함께 들어가요.</p>
     <div class="pochips">${['진행','입금대기','취소','전체'].map(k=>`<button type="button" data-pof="${k}" class="${POF===k?'on':''}">${k==='진행'?'진행 중':k==='취소'?'❌ 취소':k}</button>`).join('')}</div>
     <input class="f" id="poQ" type="search" placeholder="가게·주문자·뒷자리·발주번호" value="${esc(POQ)}" autocomplete="off" aria-label="발주서 주문 찾기"></div>
-    ${L.length?L.map(o=>`<article class="pocard${o.status===CANCEL?' cx':''}" data-po="${esc(o.po)}">${o.status===CANCEL?'<span class="cxtag">❌ 취소된 주문 — 보내지 마세요</span>':''}<div class="row1"><div class="who">${esc(o.shop||'-')} <small>(${esc(o.who||'-')})</small></div><span class="badge ${bCls(o.status)}">${esc(o.status)}</span></div>
+    ${L.length?L.map(o=>`<article class="pocard${o.status===CANCEL?' cx':''}" data-po="${esc(o.po)}">${o.status===CANCEL?'<span class="cxtag">❌ 취소된 주문 — 보내지 마세요</span>':''}<div class="row1"><div class="who">${esc(o.shop||'-')} <small>(${esc(o.who||'-')})</small></div><span class="badge ${bCls(o.status)}">${esc(stLab(o,o.status))}</span></div>
       <div class="po">${esc(o.po)} · ${esc(o.date)} <span class="fl pos${o.poSent?' on':''}">📄 ${o.poSent?'발주서 전송됨':'미전송'}</span></div><div class="sum">${esc(nm((o.items[0]||{}).n).short)}${o.items.length>1?` 외 ${o.items.length-1}종`:''} · 총 ${nq(o.packs)}팩 · <b>${won(o.total)}</b></div>
       <div class="imgbtns"><button class="btn ghost" type="button" data-pocp="${esc(o.po)}">🖼 발주서 복사<small>PC 카톡에 Ctrl+V</small></button><button class="btn ghost" type="button" data-posv="${esc(o.po)}">💾 저장·공유<small>폰 카톡에 보내기</small></button></div>
       <div class="pobtm"><button type="button" class="lnk" data-popv="${esc(o.po)}">👁 미리보기</button><button type="button" class="lnk" data-popdf="${esc(o.po)}">📄 발주서 PDF 다운로드</button><button type="button" class="lnk" data-porep="${esc(o.po)}">📋 입금 안내문 글 복사</button></div><div class="poprev"></div></article>`).join(''):`<div class="empty">해당 주문이 없습니다</div>`}`;
@@ -627,10 +629,10 @@ function mcOpen(){
 function detail(po,focusInv){
   const o=S.orders.find(x=>x.po===po);if(!o)return closePane();
   openPo=po;const i=sIdx(o.status);let cour=o.courier||'';
-  $('pT').innerHTML=`${esc(o.shop)} <small style="font-size:15px;color:var(--sub)">(${esc(o.who)})</small><div class="po">${esc(o.po)} · ${esc(o.date)} <span class="badge ${bCls(o.status)}">${esc(o.status)}</span></div>`;
+  $('pT').innerHTML=`${esc(o.shop)} <small style="font-size:15px;color:var(--sub)">(${esc(o.who)})</small><div class="po">${esc(o.po)} · ${esc(o.date)} <span class="badge ${bCls(o.status)}">${esc(stLab(o,o.status))}</span></div>`;
   $('pB').innerHTML=`${o.status===CANCEL?'<div class="cxtag" style="font-size:17px;padding:10px 14px;margin:0 0 10px">❌ 취소된 주문입니다 — 발주·발송하지 마세요</div>':''}
   <div class="sec"><h3>진행 단계 <small style="font-weight:700;color:var(--sub);font-size:13px">눌러서 바로 변경</small></h3>
-    <div class="stepper">${STAGES.map((s,k)=>`<button type="button" data-st="${k}" class="${k===i?'cur':k<i?'done':''}">${k+1}. ${esc(s.replace('(','​('))}<small>${k===i?'현재':k<i?'완료':''}</small></button>`).join('')}</div>
+    <div class="stepper">${STAGES.map((s,k)=>`<button type="button" data-st="${k}" class="${k===i?'cur':k<i?'done':''}">${k+1}. ${esc(stLab(o,s).replace('(','​('))}<small>${k===i?'현재':k<i?'완료':''}</small></button>`).join('')}</div>
     <div class="cxrow">${o.status===CANCEL?`<button class="btn ghost" type="button" id="unCx">취소 되돌리기 (입금대기로)</button>`:`<button class="cxbtn" type="button" id="cx">주문 취소</button>`}</div>
     <div class="cxbox" id="cxBox" hidden><label><input type="checkbox" id="rst" checked> 재고 칸(숫자)도 ${o.status===CANCEL?'다시 차감':'되돌리기'}</label><button class="btn w" type="button" id="cxGo" style="margin-top:8px;background:#c00">${o.status===CANCEL?'되돌리기 확정':'취소 확정'}</button></div>
   </div>
