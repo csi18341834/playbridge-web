@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='397e3208f6';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='2f72e26cd2';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -97,7 +97,7 @@ main{padding:10px 16px}
 .pocard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
 /* 취소 주문은 빨갛게 (12/02 정훈 대표님 '취소 건이 주문 건이랑 헷갈려') */
 .cxstamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-18deg);border:6px solid #e0453a;color:#e0453a;font-size:44px;font-weight:900;padding:6px 22px;border-radius:10px;opacity:.82;pointer-events:none;white-space:nowrap;z-index:2;background:rgba(255,241,240,.35)}
-.latetag{display:block;background:#1d4ed8;color:#fff;font-weight:900;font-size:16px;padding:7px 12px;border-radius:8px;margin:0 0 6px;text-align:left}.card.late{border-color:#1d4ed8}
+.latetag{display:block;background:#1d4ed8;color:#fff;font-weight:900;font-size:13px;padding:4px 8px;border-radius:8px;margin:0 0 6px;text-align:left}.card.late{border-color:#1d4ed8}
 .latebar{display:block;width:100%;background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:19px;font-weight:900;text-align:left;cursor:pointer}.latebar b{color:#ffe14a}.latebar small{display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:2px}#lateTop,#lgTop{width:calc(100% - 24px);margin:10px 12px 0}.lgbar{display:block;background:#eef3ff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:900;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lgbar[hidden]{display:none}.chip.latec{border-color:#1d4ed8;color:#1d4ed8}.chip.latec.on{background:#1d4ed8;color:#fff}
 .card.cx,.pocard.cx{border-color:#e0453a;background:#fff1f0}.cxtag{display:block;background:#e0453a;color:#fff;font-weight:900;font-size:15px;padding:5px 12px;border-radius:8px;margin:0 0 6px;text-align:left}.chip.cxc{border-color:#e0453a;color:#c62a1f}.chip.cxc.on{background:#e0453a;color:#fff}.pobtm{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:14px}.pobtm .lnk{background:none;border:0;color:#1d4ed8;font-weight:800;padding:6px 0}.poprev img{width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line)}
 .imgbtns{display:flex;gap:8px;margin-top:10px}.imgbtns .btn{flex:1;min-width:0;min-height:52px;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px}.imgbtns small{font-size:12px;font-weight:700;color:var(--sub)}
@@ -274,7 +274,7 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
   <div class="warnpin" id="weak" hidden>관리자 비밀번호가 짧습니다. 시트 '설정' 탭의 '관리자비밀번호'를 8자리 이상으로 바꿔 주세요.</div>
   <div class="tb3" id="ordTools"><button class="btn pk" type="button" id="kmOpen">＋카톡주문</button><button class="btn" type="button" id="dpOpen">📸캡처</button><button class="btn" type="button" id="xlOpen">📊엑셀</button><button class="btn" type="button" id="lgOpen">💰미수금</button></div>
   <section id="adminStats" aria-label="주문 요약" hidden></section>
-  <button type="button" id="lateTop" class="latebar" hidden></button><button type="button" id="lgTop" class="lgbar" hidden></button>
+  <button type="button" id="lateTop" class="lgbar" hidden></button><button type="button" id="lgTop" class="lgbar" hidden></button>
   <main id="main"><div class="spin">불러오는 중…</div></main>
 </div>
 
@@ -432,7 +432,7 @@ function renderOrders(){
   chips();
   const L=S.orders.filter(match);
   const nL=S.orders.filter(late).length;
-  $('main').innerHTML=(F==='전체'&&nL?`<button type="button" class="latebar" data-f="${TASK_LATE}">⏰ 2일 넘게 처리 안 된 주문 <b>${nL}건</b><small>입금·카드결제 안 됨 / 1688 주문 안 함 — 눌러서 보기</small></button>`:'')+(L.length?L.map(card).join(''):`<div class="empty">${Q?'검색 결과가 없습니다':esc(STATF?STAT_LAB[STATF]:F)+' 주문이 없습니다'}</div>`);
+  $('main').innerHTML=(F==='전체'&&nL?`<button type="button" class="lgbar" data-f="${TASK_LATE}" style="width:100%;margin:0 0 8px">⏰ 2일 넘게 처리 안 된 주문 ${nL}건 ›</button>`:'')+(L.length?L.map(card).join(''):`<div class="empty">${Q?'검색 결과가 없습니다':esc(STATF?STAT_LAB[STATF]:F)+' 주문이 없습니다'}</div>`);
 }
 
 /* 체크박스 모양 (2026-11-25 요청자 '체크하는 건지 모르겠다'): 빈 네모 + '카톡방 개설' ↔ 초록 네모 ✓ + '카톡방 개설완료' */
@@ -923,7 +923,7 @@ function render(){
   $('adminStats').hidden=!SHOW_STATS||TAB!=='ord';if(SHOW_STATS&&TAB==='ord')renderAdminStats(S.orders);
   {const t=document.querySelector('[data-tab="sta"]');if(t)t.hidden=!SHOW_STATS;document.querySelector('.sub').style.gridTemplateColumns=`repeat(${SHOW_STATS?6:5},minmax(0,1fr))`}
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB));
-  {const n=S.orders.filter(late).length,b=$('lateTop');b.hidden=!(n&&TAB!=='ord');if(n)b.innerHTML=`⏰ 2일 넘게 처리 안 된 주문 <b>${n}건</b><small>눌러서 지연 주문 보기</small>`}   // 다른 탭에서도 파란 띠 (12/02)
+  {const n=S.orders.filter(late).length,b=$('lateTop');b.hidden=!(n&&TAB!=='ord');if(n)b.textContent=`⏰ 2일 넘게 처리 안 된 주문 ${n}건 ›`}   // 다른 탭에서도 파란 띠 (12/02)
   {const n=lgLate().length,b=$('lgTop');b.hidden=!n;if(n)b.textContent=`💰 약속일 지난 미수금 ${n}건 · ${won(lgLate().reduce((a,x)=>a+x.amount,0))} ›`}
   if(TAB==='ord')renderOrders();else if(TAB==='agg')renderAgg();else if(TAB==='sta')renderSta();else if(TAB==='cpn')renderCpn();else if(TAB==='po')renderPo();else if(TAB==='tax')renderTax();else renderStk();
 }
