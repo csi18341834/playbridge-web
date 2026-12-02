@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='ce75779495';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='4ce4341232';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -433,8 +433,11 @@ async function setStage(po,status,extra,btn){
 
 /* ---------- 상세 창 ---------- */
 let scrollY0=0;
-function openPane(){if($('pane').hidden){scrollY0=scrollY;document.body.classList.add('lock')}$('pane').hidden=false}
-function closePane(){if($('pane').hidden)return;$('pane').hidden=true;openPo='';document.body.classList.remove('lock');scrollTo(0,scrollY0)}
+// 창이 열리면 기록을 한 칸 쌓아 둠 → 폰 왼쪽 밀기(뒤로 가기)가 사이트를 떠나지 않고 창만 닫음 (12/02 요청자)
+function openPane(){if($('pane').hidden){scrollY0=scrollY;document.body.classList.add('lock');history.pushState({pane:1},'')}$('pane').hidden=false}
+function shutPane(){if($('pane').hidden)return;$('pane').hidden=true;openPo='';document.body.classList.remove('lock');scrollTo(0,scrollY0)}
+function closePane(){if($('pane').hidden)return;if(history.state&&history.state.pane)history.back();else shutPane()}
+addEventListener('popstate',e=>{if(!(e.state&&e.state.pane))shutPane()});
 /* 주문내역 이미지 (2026-11-25 요청자 'PC에서는 캡처가 애매'): 상세 창 품목·합계를 그림 한 장(PNG)으로 만들어
    PC는 클립보드 복사 → 카톡 PC 창에 Ctrl+V, 폰은 공유(카톡으로 보내기)·저장. 사진은 lh3(CORS 허용)에서 받아 그림 */
 function oiLoad(u){return new Promise(r=>{if(!u)return r(null);const im=new Image();im.crossOrigin='anonymous';const t=setTimeout(()=>r(null),5000);
