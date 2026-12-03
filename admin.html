@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='9244a25d1e';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='245b428e40';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -204,7 +204,7 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 .km .kmtot{display:flex;justify-content:space-between;font-weight:900;font-size:17px;margin:10px 0}.km .dup{border:2px solid #c00;border-radius:12px;padding:10px;margin:10px 0;background:#fff3f3;font-size:14px;line-height:1.5}
 .km .dup.warn{border-color:#e08a00;background:#fff8ec}.km .dup b{display:block;font-size:15px;margin-bottom:4px}.km .prev{max-width:100%;max-height:220px;border-radius:10px;margin-top:6px;display:block}
 .km textarea.rep{min-height:260px;font-size:14px;line-height:1.5}
-.fl.card{background:#e8f0ff;color:#1f4fbf}.fl.kk{background:#fff7c2;color:#5c4a00}.fl.cp{background:#ffe8f0;color:#b0124b}
+.fl.cardp{background:#e8f0ff;color:#1f4fbf}.fl.kk{background:#fff7c2;color:#5c4a00}.fl.cp{background:#ffe8f0;color:#b0124b}
 .sub button{font-size:13px}
 .km .drop{border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center;font-size:14px;line-height:1.5;background:#fff}.km .drop.on{border-color:var(--pk);background:#fff0f5}.km .drop input{margin-top:8px;max-width:100%}
 .km .kmchk,.kmchk{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-weight:700;font-size:15px;line-height:1.4}.kmchk input{width:22px;height:22px;flex:none}
@@ -416,7 +416,7 @@ function lgPane(){openPo='';const fresh=$('pane').hidden;
 function unpaidDays(o){return o.pay==='입금대기'&&o.status!==CANCEL&&o.ts?kday(Date.now())-kday(o.ts):0}
 function card(o){
   const i=sIdx(o.status),first=nm((o.items[0]||{}).n),dn=unpaidDays(o);
-  const flags=shipB(o)+(o.status!==CANCEL?`<span class="fl pos${o.poSent?' on':''}" data-posent="${esc(o.po)}" role="button" tabindex="0" title="누르면 발주서 전송 체크/해제">📄 발주서 ${o.poSent?'전송됨':'미전송'}</span>`:'')+(o.card?`<span class="fl card">💳 법인카드 요청${o.payLink?' · 링크 저장됨':''}</span>`:'')+(o.route==='카톡'?'<span class="fl kk">💬 카톡</span>':'')+(o.coupon?`<span class="fl cp">🎟 ${esc(o.coupon)}</span>`:'')+(o.pgType==='PG_CARD'?`<span class="fl card">카드PG · ${esc(o.pgStatus||'')}</span>`:'')+(o.partial?'<span class="fl red">부분발송</span>':'')+(!o.card&&o.pay==='입금대기'&&(dn>=2||i>0)?`<span class="fl warn">💸 미입금${dn?' D+'+dn+'일':''}${i>0?' · 선발주':''}</span>`:'');
+  const flags=shipB(o)+(o.status!==CANCEL?`<span class="fl pos${o.poSent?' on':''}" data-posent="${esc(o.po)}" role="button" tabindex="0" title="누르면 발주서 전송 체크/해제">📄 발주서 ${o.poSent?'전송됨':'미전송'}</span>`:'')+(o.card?`<span class="fl cardp">💳 법인카드 요청${o.payLink?' · 링크 저장됨':''}</span>`:'')+(o.route==='카톡'?'<span class="fl kk">💬 카톡</span>':'')+(o.coupon?`<span class="fl cp">🎟 ${esc(o.coupon)}</span>`:'')+(o.pgType==='PG_CARD'?`<span class="fl cardp">카드PG · ${esc(o.pgStatus||'')}</span>`:'')+(o.partial?'<span class="fl red">부분발송</span>':'')+(!o.card&&o.pay==='입금대기'&&(dn>=2||i>0)?`<span class="fl warn">💸 미입금${dn?' D+'+dn+'일':''}${i>0?' · 선발주':''}</span>`:'');
   const mainBtn=i>=0&&i<5?`<button type="button" class="n${i} nmain" data-next="${esc(o.po)}">${o.card&&i===0?'카드 결제 완료':NEXT_LABEL[i]}</button>`:'';
   const ntcBtn=wsBtn(o);   /* 취소 주문도 진행 스텝 체크 가능 (2026-11-25 요청자 '백경도 똑같이') */   /* 오른쪽 = 진행 스텝 버튼 (카톡방 개설 → 주문 체크(안내) → 발주서 전달) */
   const nextBtn=mainBtn||ntcBtn?`<div class="next">${mainBtn}${ntcBtn}</div>`:'';
