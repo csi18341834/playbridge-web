@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='b42a376ebd';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='9244a25d1e';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -342,7 +342,7 @@ function start(r){$('login').hidden=true;$('app').hidden=false;if(r&&r.orders)sh
 const PICS={};
 function picOf(t){return t.pic||PICS[t.c+'|'+t.n]||''}
 function picH(t){const u=picOf(t);return u?`<a class="pic" href="${esc(u.replace(/=w\d+$/,'=w1200'))}" target="_blank" rel="noopener" style="background-image:url('${esc(u)}')" aria-label="사진 크게 보기"></a>`:'<span class="pic"></span>'}
-function show(r){S=r;(r.orders||[]).forEach(o=>o.items.forEach(t=>{if(t.pic)PICS[t.c+'|'+t.n]=t.pic}));$('upd').textContent=r.at+' 기준';render();if(openPo)detail(openPo);else latePop();keep.set('pb_sum',r);prefetch()}
+function show(r){S=r;(r.orders||[]).forEach(o=>o.items.forEach(t=>{if(t.pic)PICS[t.c+'|'+t.n]=t.pic}));$('upd').textContent=r.at+' 기준';render();if(openPo)detail(openPo);keep.set('pb_sum',r);prefetch()}
 
 /* ---------- 데이터 ---------- */
 async function load(){
@@ -380,7 +380,8 @@ function late(o){if(o.status===CANCEL||o.status===STAGES[5]||!o.ts)return null;c
   if(sIdx(o.status)<=1&&o.pre!=='선발주완료'&&o.items.some(i=>i.fast!==true))L.push(`1688 주문 ${d}일째 안 함${o.pre==='선발주'?' (결제 확인)':''}`);
   return L.length?L:null}
 /* 관리자 화면을 열면 하루 한 번 지연 주문 창 (12/02 요청자) */
-function latePop(){const L=S.orders.filter(late);if(!L.length||!$('pane').hidden)return;const k='pb_latepop',day=new Date().toDateString();try{if(localStorage.getItem(k)===day)return;localStorage.setItem(k,day)}catch(e){}
+/* 지연 주문 창: 열 때 자동으로 안 뜨고 파란 ⏰ 띠를 누르면 뜸 (12/03 요청자) */
+function latePop(){const L=S.orders.filter(late);if(!L.length)return;
   $('pT').innerHTML=`⏰ 2일 넘게 처리 안 된 주문 <span style="color:#1d4ed8">${L.length}건</span>`;
   $('pB').innerHTML=`<div class="sec">${L.map(o=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(o.shop)}</b> <small style="color:var(--sub)">${esc(o.po)}</small><div style="color:#1d4ed8;font-weight:900">${late(o).map(esc).join(' · ')}</div></div>`).join('')}</div>
   <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn w" id="lateGo" style="flex:1;background:#1d4ed8;color:#fff">지연 주문 보기</button><button type="button" class="btn ghost" id="lateOk" style="flex:1">확인</button></div>`;
@@ -436,7 +437,7 @@ function renderOrders(){
   chips();
   const L=S.orders.filter(match);
   const nL=S.orders.filter(late).length;
-  $('main').innerHTML=(F==='전체'&&nL?`<button type="button" class="lgbar" data-f="${TASK_LATE}" style="width:100%;margin:0 0 8px">⏰ 2일 넘게 처리 안 된 주문 ${nL}건 ›</button>`:'')+(L.length?L.map(card).join(''):`<div class="empty">${Q?'검색 결과가 없습니다':esc(STATF?STAT_LAB[STATF]:F)+' 주문이 없습니다'}</div>`);
+  $('main').innerHTML=(F==='전체'&&nL?`<button type="button" class="lgbar" id="lateIn" style="width:100%;margin:0 0 8px">⏰ 2일 넘게 처리 안 된 주문 ${nL}건 ›</button>`:'')+(L.length?L.map(card).join(''):`<div class="empty">${Q?'검색 결과가 없습니다':esc(STATF?STAT_LAB[STATF]:F)+' 주문이 없습니다'}</div>`);
 }
 
 /* 체크박스 모양 (2026-11-25 요청자 '체크하는 건지 모르겠다'): 빈 네모 + '카톡방 개설' ↔ 초록 네모 ✓ + '카톡방 개설완료' */
@@ -1473,12 +1474,13 @@ $('mcBtn').addEventListener('click',()=>mcOpen());
 /* 다른 기기에서 바꾼 체크(카톡방 개설 등)도 보이게: 화면으로 돌아오면 30초 넘었을 때 주문 다시 받기 (2026-11-25) */
 let LASTVIS=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden){LASTVIS=Date.now();return}if(PIN&&!$('app').hidden&&Date.now()-LASTVIS>30000&&!document.querySelector('#pane:not([hidden]) textarea:focus'))load()});
 $('cpnBtn').hidden=!SHOW_CPN_BTN;$('cpnBtn').addEventListener('click',()=>{TAB='cpn';scrollTo(0,0);render()});   /* 할인 코드 = 위쪽 버튼 (지금 숨김) */   /* 탭 데이터는 prefetch가 뒤에서 새로 받음 */
-$('pX').addEventListener('click',closePane);$('lateTop').addEventListener('click',()=>{TAB='ord';F=TASK_LATE;render();scrollTo(0,0)});
+$('pX').addEventListener('click',closePane);$('lateTop').addEventListener('click',latePop);
 $('kmOpen').addEventListener('click',kmPane);$('lgOpen').addEventListener('click',lgPane);$('lgTop').addEventListener('click',lgPane);$('dpOpen').addEventListener('click',dpPane);$('xlOpen').addEventListener('click',xlPane);$('pane').addEventListener('click',e=>{if(e.target===$('pane'))closePane()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePane()});
 document.addEventListener('change',e=>{const st=e.target.closest('[data-st]');if(st){const i=st.closest('.shipset').querySelector('[data-eta]');i.hidden=st.value==='바로발송'}});
 $('q').addEventListener('input',e=>{Q=e.target.value.trim();renderOrders()});
 document.addEventListener('click',e=>{
+  if(e.target.closest('#lateIn')){latePop();return}
   const sp=e.target.closest('[data-stp]');if(sp){STP=sp.dataset.stp;renderSta();return}
   const sa=e.target.closest('[data-statf]');if(sa){STATF=STATF===sa.dataset.statf?'':sa.dataset.statf;F='전체';render();scrollTo(0,0);return}
   const sf=e.target.closest('[data-shipf]');if(sf){SHIPF=SHIPF===sf.dataset.shipf?'':sf.dataset.shipf;renderOrders();scrollTo(0,0);return}
