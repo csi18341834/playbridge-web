@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='a9473bc08f';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='67c84ce989';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -507,7 +507,9 @@ async function oiDraw(o,doc){
   const W=720,SC=2,F="'Noto Sans KR',system-ui,sans-serif",PAD=28,TH=96;
   const ims=await Promise.all(o.items.map(t=>oiLoad(picOf(t))));
   const c=document.createElement('canvas'),x=c.getContext('2d');
-  const wrap=(txt,w,font)=>{x.font=font;const out=[];let line='';for(const ch of String(txt)){if(x.measureText(line+ch).width>w&&line){out.push(line);line=ch.trim()?ch:''}else line+=ch}if(line)out.push(line);return out};
+  const wrap=(txt,w,font)=>{x.font=font;const out=[];let line='';const M=t=>x.measureText(t).width;   // 단어 단위 줄바꿈(keep-all), 한 단어가 너무 길 때만 글자 단위
+    String(txt).split(/(\s+)/).filter(Boolean).forEach(tk=>{if(!line.trim()||M(line+tk)<=w)line+=tk;else{out.push(line.trimEnd());line=tk.trimStart()}
+      if(M(line)>w){const long=line;line='';for(const ch of long){if(M(line+ch)>w&&line){out.push(line);line=ch}else line+=ch}}});if(line.trim())out.push(line.trimEnd());return out};
   const nameW=W-PAD*2-TH-16-150;
   const rows=o.items.map(t=>{const n=nm(t.n),L1=wrap(n.main,nameW,`700 24px ${F}`),L2=wrap([n.op,n.pa,t.unit].filter(Boolean).join(' · '),nameW,`500 19px ${F}`);return {t,L1,L2,h:Math.max(TH,L1.length*34+L2.length*27+(t.fast==null?0:34))+24}});
   const memo=/^\[카톡주문\]/.test(o.memo||'')?'':String(o.memo||'').trim();   // 카톡 등록 메모는 내부용이라 고객용 그림에서 뺌
