@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='79a980cae4';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='20f96f105a';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -566,44 +566,61 @@ function pdfFromJpeg(jpg,w,h){
 }
 /* 📄 표 양식 발주서 (2026-12-03 요청자 '예전 발주서 양식처럼'): 공식 엑셀 발주서(9월 지지 발주서)와 같은 칸 — 공급자 상자·합계금액·품명/규격/단가(개당 VAT별도)/수량(개)/공급가액/세액/출고 정보 */
 function poDocDraw(o){
-  const W=1050,SC=2,F="'Noto Sans KR',system-ui,sans-serif",SI=S.shopInfo||{},c=document.createElement('canvas'),x=c.getContext('2d');
-  const wrap=(t,w,f)=>{x.font=f;const out=[];let l='';for(const ch of String(t)){if(x.measureText(l+ch).width>w&&l){out.push(l);l=ch.trim()?ch:''}else l+=ch}if(l)out.push(l);return out.length?out:['']};
+  // 발주서 PDF: 바깥 여백 32, 줄간격 1.5, 자간 -0.02em, 단어 단위 줄바꿈, 숫자 고정폭 정렬
+  const P=32,W=986,SC=2,F="'Pretendard','Noto Sans KR',-apple-system,sans-serif",SI=S.shopInfo||{};
+  const c=document.createElement('canvas'),x=c.getContext('2d');c.width=(W+2*P)*SC;c.height=4000*SC;x.scale(SC,SC);x.fillStyle='#fff';x.fillRect(0,0,W+2*P,4000);x.translate(P,P);x.textBaseline='middle';
+  const px=f=>+(f.match(/(\d+)px/)||[0,16])[1],LH=f=>Math.round(px(f)*1.5);
+  const setF=f=>{x.font=f;if('letterSpacing' in x)x.letterSpacing=(-0.02*px(f)).toFixed(2)+'px'};
+  const wrap=(t,w,f)=>{setF(f);const out=[];let l='';const put=tk=>{if(!l.trim()||x.measureText(l+tk).width<=w)l+=tk;else{out.push(l.trimEnd());l=tk.trimStart()}};
+    String(t).split(/(\s+)/).filter(Boolean).forEach(tk=>{if(x.measureText(tk).width>w){for(const ch of tk){if(x.measureText(l+ch).width>w&&l){out.push(l.trimEnd());l=ch}else l+=ch}}else put(tk)});if(l.trim())out.push(l.trimEnd());return out.length?out:['']};
+  const T=(t,X,Y,f,al,col)=>{setF(f);x.fillStyle=col||'#111';x.textAlign=al||'left';x.fillText(t,X,Y);x.textAlign='left'};
+  const NUM=(t,X,Y,f,col)=>{setF(f);x.fillStyle=col||'#111';x.textAlign='left';const dw=Math.max(...'0123456789'.split('').map(d=>x.measureText(d).width));let cx=X;for(const ch of String(t).split('').reverse()){const isD=/\d/.test(ch),cw=isD?dw:x.measureText(ch).width;cx-=cw;x.fillText(ch,cx+(isD?(dw-x.measureText(ch).width)/2:0),Y)}};   // 숫자 칸 폭을 같게(tabular-nums)
+  const hl=(y,x1,x2,col,w)=>{x.fillStyle=col||'#999';x.fillRect(x1,y,x2-x1,w||1)};
+  const lines=(L,X,Yc,f,col)=>{const h=LH(f);L.forEach((l,k)=>T(l,X,Yc+(k-(L.length-1)/2)*h,f,col))};
   const size=n=>{const m=String(n).match(/(\d+(?:\.\d+)?\s*[×x]\s*\d+(?:\.\d+)?\s*cm|\d+(?:\.\d+)?\s*cm)/i);return m?m[1].replace(/\s+/g,''):'-'};
-  const C=[[0,300,'품명','l'],[300,420,'규격','c'],[420,520,'단가','r'],[520,620,'수량 (개)','r'],[620,780,'공급가액','r'],[780,880,'세액','r'],[880,1050,'출고 정보','l']];
+  // 품목 줄 + 합계 (큰 합계금액과 아래 합계가 항상 같은 값이 되게: 표 합계 = o.total, 차이가 있으면 조정 줄로 보여 줌)
   const R=o.items.map(t=>{const p=pcsN(t)||1,sup=t.sumEx||Math.round(t.sum/1.1);return [(nm(t.n).main+(nm(t.n).op?' · '+nm(t.n).op:'')).replace(/^\[([^\]]*)\]\s*/,'$1 '),size(t.n),Math.round(sup/p),p,sup,t.sum-sup,t.fast==null?'':t.fast?'바로발송':'예약발송 (입고 후 발송)']});
   if(o.disc){const d=Math.round(o.disc/1.1);R.push(['할인 '+(o.coupon||''),'','','',-d,-(o.disc-d),''])}
   if(o.ship){const d=Math.round(o.ship/1.1);R.push(['배송비','','','',d,o.ship-d,''])}
-  const rows=R.map(r=>({r,L:wrap(r[0],C[0][1]-C[0][0]-10,`500 19px ${F}`),h:0}));rows.forEach(z=>z.h=Math.max(76,z.L.length*26+28));
-  const bank=o.status===STAGES[0]&&!o.card&&SI.acct,etc=['입금 확인 후 발주가 진행됩니다'+(o.who||o.shop?` (입금자명: ${(o.who||o.shop||'')}${String(o.tel||'').replace(/\D/g,'').slice(-4)})`:''),bank?`${SI.bank||''} ${SI.acct} ${SI.holder||''}`:'','세금계산서가 필요하시면 사업자등록증과 이메일을 보내 주세요'].filter(Boolean);
-  const H=560+60+rows.reduce((a,z)=>a+z.h,0)+56+40+etc.length*30+40;
-  c.width=W*SC;c.height=H*SC;x.scale(SC,SC);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='middle';
-  const T=(t,X,Y,f,al,col)=>{x.font=f;x.fillStyle=col||'#111';x.textAlign=al||'left';x.fillText(t,X,Y);x.textAlign='left'},hl=(y,x1,x2,col,w)=>{x.fillStyle=col||'#999';x.fillRect(x1,y,x2-x1,w||1)};
-  T('발 주 서',0,40,`500 44px ${F}`);
-  const toL=wrap(`${o.who&&o.who!==o.shop?o.who+'('+o.shop+')':o.shop||'-'} 대표님 귀하 · ${o.po}`,500,`700 19px ${F}`);
-  toL.slice(0,2).forEach((l,i)=>T(l,0,100+i*28,`700 19px ${F}`));hl(140,0,520,'#bbb');
-  // 공급자 칸을 발주일 줄과 같은 높이에서 시작, 아래 끝선도 맞춤(짧은 쪽 마지막 줄을 늘림)
-  const L=[['발주일',o.date||'-'],['배송지',o.addr||'-'],['연락처',o.tel||'-']].map(([a,b])=>[a,wrap(b,390,`500 18px ${F}`).slice(0,2)]);
-  const sx=540,sp=[['상호',SI.biz||'',SI.ceo?'대표 '+SI.ceo:''],['등록번호',(SI.bizNo||'').replace(/-/g,' - ')],['주소',SI.addr||''],['전화',SI.tel||'010 8347 0607']].map(r=>[r[0],wrap(r[1],r[2]?250:410,`500 18px ${F}`).slice(0,2),r[2]]);
-  const lh=L.map(z=>Math.max(58,z[1].length*26+20)),rh=sp.map(z=>Math.max(52,z[1].length*26+18)),lt=lh.reduce((a,b)=>a+b,0),rt=34+rh.reduce((a,b)=>a+b,0);
-  if(lt<rt)lh[2]+=rt-lt;else rh[3]+=lt-rt;
-  let y=140;
-  L.forEach(([a,bl],i)=>{const h=lh[i];if(i===0){x.fillStyle='#f3f3f3';x.fillRect(0,y,520,h)}T(a,8,y+h/2,`${i?500:700} 19px ${F}`);bl.forEach((l,k)=>T(l,110,y+h/2+(k-(bl.length-1)/2)*26,`500 18px ${F}`));y+=h;hl(y,0,520,'#bbb')});
-  let sy=140;x.fillStyle='#ececec';x.fillRect(sx,sy,W-sx,34);T('공급자',sx+6,sy+17,`500 17px ${F}`);sy+=34;
-  sp.forEach((r,i)=>{const h=rh[i],bl=r[1];T(r[0],sx+6,sy+h/2,`500 18px ${F}`);bl.forEach((l,k)=>T(l,sx+90,sy+h/2+(k-(bl.length-1)/2)*26,`500 18px ${F}`));if(r[2])T(r[2],W-10,sy+h/2,`500 18px ${F}`,'right');sy+=h;hl(sy,sx,W,'#bbb')});
-  y=Math.max(y,sy)+56;x.fillStyle='#f1f1f1';x.fillRect(0,y-30,W,74);T('합계금액 (공급가액 + 세액, 배송비 포함)',0,y+14,`500 21px ${F}`);T('₩'+Number(o.total||0).toLocaleString('ko-KR'),W-6,y+10,`500 32px ${F}`,'right');y+=64;
-  hl(y,0,W,'#888',2);x.fillStyle='#e9e9e9';x.fillRect(0,y+2,W,48);C.forEach(k=>T(k[2],k[3]==='r'?k[1]-8:k[3]==='c'?(k[0]+k[1])/2:k[0]+4,y+26,`500 18px ${F}`,k[3]==='r'?'right':k[3]==='c'?'center':'left'));y+=50;hl(y,0,W,'#888');
-  const n=v=>typeof v==='number'?v.toLocaleString('ko-KR'):String(v);let ts=0,tv=0;
-  rows.forEach(z=>{const r=z.r;ts+=+r[4]||0;tv+=+r[5]||0;z.L.forEach((l,k)=>T(l,4,y+z.h/2+(k-(z.L.length-1)/2)*26,`500 19px ${F}`));
-    for(let i=1;i<7;i++){const k=C[i],v=n(r[i]);if(i===6){wrap(v,k[1]-k[0]-8,`500 16px ${F}`).forEach((l,j,a)=>T(l,k[0]+4,y+z.h/2+(j-(a.length-1)/2)*22,`500 16px ${F}`))}else T(v,k[3]==='r'?k[1]-8:(k[0]+k[1])/2,y+z.h/2,`500 18px ${F}`,k[3]==='r'?'right':'center')}
-    y+=z.h;x.setLineDash([2,3]);x.fillStyle='#aaa';hl(y,0,W,'#bbb');x.setLineDash([])});
-  x.fillStyle='#e9e9e9';x.fillRect(0,y,W,50);T('합계',4,y+25,`700 19px ${F}`);T(ts.toLocaleString('ko-KR'),C[4][1]-8,y+25,`700 19px ${F}`,'right');T(tv.toLocaleString('ko-KR'),C[5][1]-8,y+25,`700 19px ${F}`,'right');y+=56;hl(y,0,W,'#888',2);y+=26;
-  T('기타',0,y,`700 18px ${F}`);y+=30;etc.forEach(l=>{T('· '+wrap(l,W-30,`500 17px ${F}`)[0],10,y,`500 17px ${F}`);y+=30});
+  const sum0=R.reduce((a,r)=>a+(+r[4]||0)+(+r[5]||0),0),want=Number(o.total)||sum0;
+  if(want!==sum0){const d=want-sum0,s2=Math.round(d/1.1);R.push(['금액 조정 (반올림 등)','','','',s2,d-s2,''])}
+  const ts=R.reduce((a,r)=>a+(+r[4]||0),0),tv=R.reduce((a,r)=>a+(+r[5]||0),0),GT=ts+tv;
+  const won=v=>Number(v).toLocaleString('ko-KR');
+  // 머리
+  T('발 주 서',0,30,`700 40px ${F}`);
+  const who=`${o.who&&o.who!==o.shop?o.who+' ('+o.shop+')':o.shop||'-'} 대표님 귀하`;let y=86;
+  wrap(who,W,`700 20px ${F}`).slice(0,2).forEach(l=>{T(l,0,y,`700 20px ${F}`);y+=30});T('발주번호 '+o.po,0,y,`500 16px ${F}`,'left','#555');y+=34;
+  // 좌우 카드: 각자 제목 바 + 2열(항목/내용), 두 카드 아래 끝선 맞춤
+  const G=20,CW=(W-G)/2,LB=96,TB=40,f18=`500 18px ${F}`,fl=`500 17px ${F}`;
+  const mk=rows=>rows.map(([a,b])=>{const L=wrap(b||'-',CW-LB-24,f18).slice(0,3);return {a,L,h:Math.max(52,L.length*LH(f18)+22)}});
+  const LC=mk([['발주일',o.date||'-'],['배송지',o.addr||'-'],['연락처',o.tel||'-']]);
+  const RC=mk([['상호',SI.biz||''],['대표',SI.ceo||''],['등록번호',(SI.bizNo||'').replace(/-/g,' - ')],['주소',SI.addr||''],['전화',SI.tel||'010 8347 0607']]);
+  const sh=a=>a.reduce((s,z)=>s+z.h,0),dh=sh(RC)-sh(LC),sp=(A,d)=>A.forEach((z,i)=>z.h+=Math.floor(d/A.length)+(i<d%A.length?1:0));if(dh>0)sp(LC,dh);else sp(RC,-dh);   // 짧은 카드 줄들을 고르게 늘려 아래 끝선 맞춤
+  const card=(X,title,rows)=>{let cy=y;x.fillStyle='#f1f3f5';x.fillRect(X,cy,CW,TB);T(title,X+14,cy+TB/2,`700 17px ${F}`);cy+=TB;
+    rows.forEach((z,i)=>{T(z.a,X+14,cy+z.h/2,fl,'left','#555');lines(z.L,X+LB,cy+z.h/2,f18);cy+=z.h;if(i<rows.length-1)hl(cy,X+10,X+CW-10,'#e3e3e3')});
+    x.strokeStyle='#cfcfcf';x.lineWidth=1;x.strokeRect(X+.5,y+.5,CW-1,cy-y-1);return cy};
+  card(0,'발주 정보',LC);y=card(CW+G,'공급자 정보',RC)+28;
+  // 합계금액 바 (= 아래 표 합계)
+  x.fillStyle='#f1f3f5';x.fillRect(0,y,W,72);T('합계금액',18,y+36,`700 20px ${F}`);T('(공급가액 + 세액, 배송비 포함)',112,y+37,`500 16px ${F}`,'left','#555');NUM('₩'+won(GT),W-18,y+36,`700 30px ${F}`);y+=96;
+  // 품목 표
+  const C=[[0,290,'품명','l'],[290,385,'규격','c'],[385,475,'단가','r'],[475,565,'수량 (개)','r'],[565,700,'공급가액','r'],[700,790,'세액','r'],[790,W,'출고 정보','l']];
+  const fh=`700 16px ${F}`,fb=`500 17px ${F}`,fs=`500 15px ${F}`;
+  hl(y,0,W,'#555',2);x.fillStyle='#f1f3f5';x.fillRect(0,y+2,W,44);C.forEach(k=>T(k[2],k[3]==='r'?k[1]-10:k[3]==='c'?(k[0]+k[1])/2:k[0]+8,y+24,fh,k[3]==='r'?'right':k[3]==='c'?'center':'left'));y+=46;hl(y,0,W,'#999');
+  R.forEach(r=>{const NL=wrap(r[0],C[0][1]-16,fb),SL=wrap(r[6],C[6][1]-C[6][0]-12,fs),h=Math.max(60,NL.length*LH(fb)+22,SL.length*LH(fs)+22),m=y+h/2;
+    lines(NL,8,m,fb);T(r[1],(C[1][0]+C[1][1])/2,m,fb,'center');[2,3,4,5].forEach(i=>{if(r[i]!=='')NUM(won(r[i]),C[i][1]-10,m,fb)});lines(SL,C[6][0]+8,m,fs,'#333');
+    y+=h;hl(y,0,W,'#e3e3e3')});
+  x.fillStyle='#f1f3f5';x.fillRect(0,y,W,50);T('합계',8,y+25,`700 18px ${F}`);NUM(won(ts),C[4][1]-10,y+25,`700 18px ${F}`);NUM(won(tv),C[5][1]-10,y+25,`700 18px ${F}`);T('= ₩'+won(GT),C[6][0]+8,y+25,`700 16px ${F}`);y+=50;hl(y,0,W,'#555',2);y+=30;
+  // 기타
+  const bank=o.status===STAGES[0]&&!o.card&&SI.acct,etc=['입금 확인 후 발주가 진행됩니다'+(o.who||o.shop?` (입금자명: ${(o.who||o.shop||'')}${String(o.tel||'').replace(/\D/g,'').slice(-4)})`:''),bank?`입금 계좌: ${SI.bank||''} ${SI.acct} ${SI.holder||''}`:'','세금계산서가 필요하시면 사업자등록증과 이메일을 보내 주세요'].filter(Boolean);
+  T('기타',0,y,`700 18px ${F}`);y+=32;etc.forEach(l=>{wrap(l,W-24,fl).forEach(s=>{T(s,0,y,fl,'left','#333');y+=LH(fl)})});
+  const H=y+10;
   if(o.status===CANCEL){x.save();x.translate(W/2,H/2);x.rotate(-0.35);x.globalAlpha=.85;x.strokeStyle='#e0453a';x.lineWidth=8;x.strokeRect(-230,-62,460,124);x.fillStyle='#e0453a';x.font=`900 72px ${F}`;x.textAlign='center';x.fillText('취소된 주문',0,4);x.restore()}
-  return c;
+  const out=document.createElement('canvas');out.width=c.width;out.height=Math.ceil((H+2*P)*SC);const ox=out.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,out.width,out.height);ox.drawImage(c,0,0);
+  return out;
 }
 async function poPdf(o){
   toast('PDF 만드는 중…');
-  try{await document.fonts.load(`500 20px 'Noto Sans KR'`)}catch(e){}
+  try{await Promise.all(['500','700'].map(w=>document.fonts.load(`${w} 20px 'Noto Sans KR'`)))}catch(e){}
   const dc=poDocDraw(o),png=await new Promise(r=>dc.toBlob(r,'image/png'));if(!png){toast('PDF를 만들지 못했습니다');return false}
   const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(png)});
   const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);URL.revokeObjectURL(im.src);
