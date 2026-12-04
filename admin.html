@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='ed3b601b49';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='6054b08c9a';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -852,16 +852,18 @@ function renderAgg(){
 }
 
 /* ---------- 재고·입고알림 ---------- */
+let STKQ='';
 async function renderStk(){
   if(!STK){$('main').innerHTML='<div class="spin">불러오는 중…</div>';try{STK=await call('adminStock',{})}catch(e){$('main').innerHTML=`<div class="empty">${esc(e.message)}</div>`;return}}
   if(TAB!=='stk')return;
-  $('main').innerHTML=newItemsHtml()+`<div class="sec"><h3>상품 재고 (${STK.products.length}개)</h3>${STK.products.map(p=>`<div class="stk"><span>${esc(nm(p.n).main)}<span class="ps">${esc(p.c)} · ${p.pack}개입</span></span><b class="${p.out?'out':''}">${p.left==null?'원활':`${p.left}개 (${p.packs}팩)`}${p.out?' · 품절':''}</b></div>
-      <div class="shipset" data-sc="${esc(p.c)}"><select data-st aria-label="발송구분"><option value="바로발송"${p.fast?' selected':''}>⚡ 바로발송</option><option value="예약발송"${p.fast?'':' selected'}>🗓️ 예약발송</option></select><input data-eta placeholder="입고예정 (예: 12/03 예정)" value="${esc(p.eta||'')}" ${p.fast?'hidden':''} aria-label="입고예정일"><button type="button" class="btn" data-ss>저장</button></div>`).join('')}
+  $('main').innerHTML=newItemsHtml()+`<div class="sec"><h3>상품 재고 (${STK.products.length}개)</h3><div class="sbox" style="margin:0 0 8px"><input id="stkQ" type="search" placeholder="상품 이름·코드 검색 (품절 → 품절만)" aria-label="재고 검색" value="${esc(STKQ)}"></div>${STK.products.map(p=>`<div data-sk="${esc((p.n+' '+p.c+(p.out?' 품절':'')).toLowerCase())}"><div class="stk"><span>${esc(nm(p.n).main)}<span class="ps">${esc(p.c)} · ${p.pack}개입</span></span><b class="${p.out?'out':''}">${p.left==null?'원활':`${p.left}개 (${p.packs}팩)`}${p.out?' · 품절':''}</b></div>
+      <div class="shipset" data-sc="${esc(p.c)}"><select data-st aria-label="발송구분"><option value="바로발송"${p.fast?' selected':''}>⚡ 바로발송</option><option value="예약발송"${p.fast?'':' selected'}>🗓️ 예약발송</option></select><input data-eta placeholder="입고예정 (예: 12/03 예정)" value="${esc(p.eta||'')}" ${p.fast?'hidden':''} aria-label="입고예정일"><button type="button" class="btn" data-ss>저장</button></div></div>`).join('')}
     <p class="ps" style="margin-top:8px">재고 숫자는 시트 '품목_단가_마스터' 재고 칸에서 고칩니다. 예약발송 상품의 재고 숫자는 '예약 받을 수 있는 한도'로 쓰이고, 비워 두거나 '원활'이면 무제한 예약입니다. 예약 물량이 창고에 도착하면 '⚡ 바로발송'으로 바꿔 저장하세요.</p></div>
     ${(()=>{const due=STK.requests.filter(r=>!r.done&&r.st==='판매중'),g={};due.forEach(r=>{(g[r.c]=g[r.c]||{n:r.n,list:[]}).list.push(r)});
       return `<div class="sec rsdue"><h3>📣 지금 연락할 분 ${due.length}명 <span class="ps">(판매중으로 바뀐 상품)</span></h3>${due.length?Object.keys(g).map(c=>`<div class="rsg"><b>${esc(nm(g[c].n).main)}</b><span class="ps">${esc(c)} · ${g[c].list.length}명</span>${g[c].list.map(rsRow).join('')}</div>`).join(''):'<div class="ps">재입고된 상품의 대기자가 없습니다</div>'}
         <p class="ps" style="margin-top:8px">연락한 뒤 시트 '입고알림' 탭 '연락완료' 칸에 O를 적으면 목록에서 빠집니다.</p></div>`})()}
     <div class="sec"><h3>입고·오픈 알림 신청 전체 ${STK.requests.length}건</h3>${STK.requests.length?STK.requests.map(r=>`<div class="stk"><span>${esc(r.date)} · ${esc(nm(r.n).main)} <i class="rst ${r.st==='판매중'?'on':''}">${esc(r.st||'')}</i><span class="ps">${esc(r.who)}</span></span>${r.done?'<b>연락완료</b>':rsCall(r)}</div>`).join(''):'<div class="ps">신청이 없습니다</div>'}</div>`;
+  const sq=$('stkQ');if(sq){const f=()=>{STKQ=sq.value;const w=STKQ.trim().toLowerCase().split(/\s+/).filter(Boolean);$('main').querySelectorAll('[data-sk]').forEach(d=>d.hidden=!w.every(t=>d.dataset.sk.includes(t)))};sq.oninput=f;f()}
 }
 /* 🆕 신규 아이템(검토 필요) (2026-11-25 요청자): 새로 올린 상품을 등록일별로 — 사진·1팩 개수·개당/1팩/최소 주문 금액·1688 단가 → 대표님 확인용 */
 function niPrice(x){const per=x.pack?Math.round(x.ex/x.pack):x.ex,U=x.u||'팩';return {per,pack:x.inc,min:x.inc*(x.moq||3),U}}
