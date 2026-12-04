@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='20f96f105a';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='a9473bc08f';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -500,7 +500,10 @@ addEventListener('popstate',e=>{const st=e.state||{};if(!$('pane').hidden&&!st.p
    PC는 클립보드 복사 → 카톡 PC 창에 Ctrl+V, 폰은 공유(카톡으로 보내기)·저장. 사진은 lh3(CORS 허용)에서 받아 그림 */
 function oiLoad(u){return new Promise(r=>{if(!u)return r(null);const im=new Image();im.crossOrigin='anonymous';const t=setTimeout(()=>r(null),5000);
   im.onload=()=>{clearTimeout(t);r(im)};im.onerror=()=>{clearTimeout(t);r(null)};im.src=u.replace(/=w\d+$/,'=w300')})}
+// 웹폰트는 글자 묶음별로 나눠 받아서, 캔버스에 그릴 글자를 미리 받아 두지 않으면 일부 한글(급·훈·특·별 등)만 다른 폰트로 그려짐
+async function fontFor(t){try{await Promise.all(['500','700','900'].map(w=>document.fonts.load(`${w} 20px 'Noto Sans KR'`,t)))}catch(e){}}
 async function oiDraw(o,doc){
+  await fontFor(oiDraw.toString()+JSON.stringify(o)+JSON.stringify(S.shopInfo||{}));
   const W=720,SC=2,F="'Noto Sans KR',system-ui,sans-serif",PAD=28,TH=96;
   const ims=await Promise.all(o.items.map(t=>oiLoad(picOf(t))));
   const c=document.createElement('canvas'),x=c.getContext('2d');
@@ -620,7 +623,7 @@ function poDocDraw(o){
 }
 async function poPdf(o){
   toast('PDF 만드는 중…');
-  try{await Promise.all(['500','700'].map(w=>document.fonts.load(`${w} 20px 'Noto Sans KR'`)))}catch(e){}
+  await fontFor(poDocDraw.toString()+JSON.stringify(o)+JSON.stringify(S.shopInfo||{}));
   const dc=poDocDraw(o),png=await new Promise(r=>dc.toBlob(r,'image/png'));if(!png){toast('PDF를 만들지 못했습니다');return false}
   const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(png)});
   const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);URL.revokeObjectURL(im.src);
