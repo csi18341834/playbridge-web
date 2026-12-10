@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='6054b08c9a';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='eb7fbc63b1';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -430,7 +430,7 @@ function card(o){
       ${o.clientNote&&o.status!==CANCEL?`<div class="pnote">📌 ${nbp(o.clientNote)}</div>`:''}
       ${o.memo?`<div class="req">${nbp(o.memo)}</div>`:''}
       ${o.adminMemo?`<div class="amemo">${esc(o.adminMemo.split('\n').filter(Boolean).pop())}</div>`:''}
-      ${o.invoice?`<div class="inv">🚚 ${esc(o.courier)} ${esc(o.invoice)}</div>`:''}
+      ${o.invoice?`<div class="inv">🚚 ${esc(o.courier)} ${invList(o).length>1?`<b>운송장 ${invList(o).length}개</b> `:''}${esc(o.invoice)}</div>`:''}
     </button>${nextBtn}</article>`;
 }
 function renderOrders(){
@@ -769,7 +769,7 @@ function detail(po,focusInv){
   </div>
   <div class="sec"><h3>국내 발송 (택배사·송장)</h3>
     <div class="cour">${COURIERS.map(c=>`<button type="button" data-c="${esc(c)}" class="${c===cour?'on':''}">${esc(c)}</button>`).join('')}</div>
-    <input class="f" id="inv" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" placeholder="송장번호 (숫자)" value="${esc(o.invoice)}" aria-label="송장번호">
+    <input class="f" id="inv" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="송장번호 (2개 이상이면 . 이나 띄어쓰기로 구분)" value="${esc(o.invoice)}" aria-label="송장번호">
     <div class="gap"><button class="btn w pk" type="button" id="invGo">송장 저장 (국내발송완료)</button>
     ${o.invoice?`<button class="btn w ghost" type="button" id="kakao">대표님 발송안내 카톡 멘트 복사</button>`:''}</div>
     <label class="chk"><input type="checkbox" id="part" ${o.partial?'checked':''}> 부분 발송 (미발송 잔여 품목 있음)</label>
@@ -805,9 +805,10 @@ function detail(po,focusInv){
     try{const r=await call('adminUpdateStatus',{po,payLink:v});putOrder(r.order);render();toast(v?'결제링크를 저장했습니다':'결제링크를 지웠습니다');detail(po)}catch(x){toast(x.message);b.disabled=false}});
   if(focusInv){const f=$('inv');f.scrollIntoView({block:'center'});setTimeout(()=>f.focus(),150)}
 }
+const invList=o=>String(o.invoice||'').split(/[^0-9A-Za-z-]+/).filter(String);
 function shipMsg(o){
   return [`[플레이브릿지] ${o.shop} 대표님, 주문하신 상품이 발송되었습니다.`,'',`발주번호: ${o.po}`,...o.items.map(t=>`- ${nm(t.n).main}${nm(t.n).op?' ['+nm(t.n).op+']':''} ${qL(t)}`),'',
-    `택배사: ${o.courier}`,`송장번호: ${o.invoice}`,`배송조회: https://search.naver.com/search.naver?query=${encodeURIComponent(o.courier+' '+o.invoice)}`,'','이용해 주셔서 감사합니다.'].join('\n');
+    `택배사: ${o.courier}`,...invList(o).flatMap((v,i,w)=>[`송장번호${w.length>1?' ('+(i+1)+'번 박스)':''}: ${v}`,`배송조회: https://search.naver.com/search.naver?query=${encodeURIComponent(o.courier+' '+v)}`]),'','이용해 주셔서 감사합니다.'].join('\n');
 }
 
 /* ---------- 1688 발주·출고 품목합계 ---------- */
