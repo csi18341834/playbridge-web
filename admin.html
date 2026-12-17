@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='19c628f0ae';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='f3e025f490';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1032,7 +1032,7 @@ function kmPane(){
       <label class="kmchk" id="kmUpdRow"><input type="checkbox" id="kmUpd"> 이 연락처·주소를 거래처 기본값으로 저장</label>
       <h4>② 상품·수량 (팩)</h4><div id="kmItems"></div><button class="btn w ghost" type="button" id="kmAdd">＋ 상품 추가</button>
       <div id="kmCpRow" hidden><label class="l" for="kmCpIn">할인 코드 (선택 · 적용채널 ALL 코드만)</label><div class="kmcp"><input type="text" id="kmCpIn" placeholder="예: OPEN" autocomplete="off"><button class="btn" type="button" id="kmCpGo">적용</button></div><div class="ps" id="kmCpMsg"></div></div>
-      <label class="kmchk"><input type="checkbox" id="kmCard"> 💳 법인/신용카드 결제 요청 (결제링크로 받기)</label>
+      <label class="kmchk" style="display:none"><input type="checkbox" id="kmCard"> 💳 법인/신용카드 결제 요청 (결제링크로 받기)</label>   <!-- 12/17 요청자: 카드 결제 요청 숨김 (기존 카드 주문 처리는 그대로) -->
       <div class="kmtot" id="kmTot"></div>
       <label class="l" for="kmMemo">메모 (선택)</label><input type="text" id="kmMemo" placeholder="예: 입금은 내일 예정">
       <div id="kmDup"></div><div class="err" id="kmErr" style="color:#c00;font-weight:700;margin:8px 0"></div>
