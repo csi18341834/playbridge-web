@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='6ee021de2e';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='bee202e8d8';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -150,6 +150,7 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 .items{list-style:none;margin:0;padding:0}
 .items li{display:flex;gap:8px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .items li:last-child{border-bottom:0}
+.items li{flex-wrap:wrap}.items .lk88{flex-basis:100%;display:block;text-align:center;margin-top:6px;padding:9px;border-radius:10px;background:#fff3ea;border:1.5px solid #e8772e;color:#c25a14;font-weight:800;font-size:15px;text-decoration:none}   /* 품목별 1688 링크 (12/22) */
 .items li b{flex:none;width:140px;white-space:nowrap}   /* 수량 칸 폭 고정 → 품목마다 같은 줄에서 시작 (12/10) */
 .items li>span{flex:1;min-width:0}.items .pic{flex:none;width:56px;height:56px;border-radius:10px;border:1px solid var(--line);background:#f3f3f3 center/cover no-repeat;display:block;padding:0;cursor:zoom-in}
 .items.pick .pic{width:48px;height:48px}
@@ -751,7 +752,7 @@ function detail(po,focusInv){
     <div class="cxrow">${o.status===CANCEL?`<button class="btn ghost" type="button" id="unCx">취소 되돌리기 (입금대기로)</button>`:`<button class="cxbtn" type="button" id="cx">주문 취소</button>`}</div>
     <div class="cxbox" id="cxBox" hidden><label><input type="checkbox" id="rst" checked> 재고 칸(숫자)도 ${o.status===CANCEL?'다시 차감':'되돌리기'}</label><button class="btn w" type="button" id="cxGo" style="margin-top:8px;background:#c00">${o.status===CANCEL?'되돌리기 확정':'취소 확정'}</button></div>
   </div>
-  <div class="sec" style="position:relative">${o.status===CANCEL?'<div class="cxstamp">취소된 주문</div>':''}<h3>품목 ${o.items.length}종 · ${nq(o.packs)}팩 · 총 ${totPcs(o)}개</h3><ul class="items">${o.items.map(t=>{const x=nm(t.n);return `<li>${picH(t)}<span>${esc(x.main)}${itemTag(t)}${x.op?`<span class="op">${esc(x.op)}</span>`:''}${x.pa?`<span class="ps">${esc(x.pa)} · ${esc(t.unit)}</span>`:''}</span><b>${qL(t)}${pcsL(t)?`<br><small style="font-weight:700;color:#5d5872;white-space:nowrap">${pcsL(t)}</small>`:''}<br><small style="font-weight:700">${won(t.sum)}</small></b></li>`}).join('')}</ul>
+  <div class="sec" style="position:relative">${o.status===CANCEL?'<div class="cxstamp">취소된 주문</div>':''}<h3>품목 ${o.items.length}종 · ${nq(o.packs)}팩 · 총 ${totPcs(o)}개</h3><ul class="items">${o.items.map(t=>{const x=nm(t.n);return `<li>${picH(t)}<span>${esc(x.main)}${itemTag(t)}${x.op?`<span class="op">${esc(x.op)}</span>`:''}${x.pa?`<span class="ps">${esc(x.pa)} · ${esc(t.unit)}</span>`:''}</span><b>${qL(t)}${pcsL(t)?`<br><small style="font-weight:700;color:#5d5872;white-space:nowrap">${pcsL(t)}</small>`:''}<br><small style="font-weight:700">${won(t.sum)}</small></b>${t.link&&!t.fast?`<a class="lk88" href="${esc(t.link)}" target="_blank" rel="noopener">1688 링크 열기</a>`:''}</li>`}).join('')}</ul>
     <div class="kv"><span>상품</span><span>${won(o.sub)}</span></div>${o.depName||o.depAt?`<div class="kv"><span>입금확인</span><span>${esc(o.depName||'')}${o.depAt?' · '+esc(o.depAt):''}</span></div>`:''}${o.pgType==='PG_CARD'?`<div class="kv"><span>결제수단</span><span>카드PG · ${esc(o.pgStatus||'')}${o.receipt?` · <a href="${esc(o.receipt)}" target="_blank" rel="noopener">매출전표</a>`:''}</span></div>`:''}${o.disc?`<div class="kv" style="color:#c00"><span>할인 ${esc(o.coupon)}</span><span>-${won(o.disc)}</span></div>`:''}<div class="kv"><span>배송비</span><span>${o.ship?won(o.ship):'무료'}</span></div><div class="kv t"><span>합계</span><span>${won(o.total)}</span></div>
     <div class="imgbtns"><button class="btn ghost" type="button" id="oiCp">🖼 이미지 복사<small>PC 카톡에 Ctrl+V</small></button><button class="btn ghost" type="button" id="oiSv">💾 이미지 저장·공유<small>폰 카톡에 보내기</small></button></div></div>
   ${o.memo?`<div class="req" style="margin:0 0 12px">요청사항: ${esc(o.memo)}</div>`:''}
