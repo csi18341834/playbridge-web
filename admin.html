@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='80a84921b2';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='6478299719';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -365,7 +365,7 @@ let SHIPF='',STATF='';   /* STATF = 위 요약 4칸 중 누른 칸 (today/month/
 const STAT_LAB={today:'오늘 주문',month:'이번 달',doing:'진행 중',cxl:'취소'};
 function statOk(o,k){const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime(),live=o.status!==CANCEL;
   return k==='cxl'?!live:k==='doing'?live&&o.status!==STAGES[5]:k==='today'?live&&tsOf(o)>=d0:k==='month'?live&&tsOf(o)>=m0:true}
-const shipB=o=>{const t=o.shipNow||o.shipType||'';return /혼합/.test(t)?'<span class="fl mix">🔀 혼합</span>':/예약/.test(t)?'<span class="fl pre">🗓️ 예약대기</span>':t?'<span class="fl now">⚡ 바로발송</span>':''};
+const shipB=o=>{const t=o.shipNow||o.shipType||'';return /혼합/.test(t)?`<span class="fl mix">🔀 ${o.shipMode==='분할발송'?'분할발송'+(o.fastSt?' (바로분 발송완료)':' (바로분 먼저!)'):o.shipMode==='묶음발송'?'묶음발송':'혼합'}</span>`:/예약/.test(t)?'<span class="fl pre">🗓️ 예약대기</span>':t?'<span class="fl now">⚡ 바로발송</span>':''};
 const allFast=o=>!!(o.items||[]).length&&o.items.every(t=>t.fast===true);   /* 전부 바로발송(현물) 주문 → 1688 단계 없음 (12/22 요청자) */
 const itemTag=t=>t.fast==null?'':`<span class="stg ${t.fast?'now':'pre'}">${t.fast?'바로발송':'예약'+(t.eta?'·'+esc(String(t.eta).replace(/\s+/g,'')):'')}</span>`;
 const TASK_WS='안내 미완료',needWs=o=>o.status!==CANCEL&&(o.workStep||0)<3,TASK_CHAT='방개설 미완료',TASK_PO='발주서 미전송',needChat=o=>o.status!==CANCEL&&!o.chatOpened,needPo=o=>o.status!==CANCEL&&!o.poSent;   /* 아직 안 한 일만 (2026-11-25) */
@@ -772,7 +772,12 @@ function detail(po,focusInv){
     <textarea id="am" placeholder="메모를 적고 저장을 누르세요">${esc(o.adminMemo)}</textarea>
     <button class="btn w" type="button" id="amGo" style="margin-top:8px">메모 저장</button>
   </div>
-  <div class="sec"><h3>국내 발송 (택배사·송장)</h3>
+  ${o.shipMode==='분할발송'?`<div class="sec" style="border:2px solid #1f9d55"><h3>⚡ 바로발송 품목 먼저 발송 <small style="font-weight:700;color:var(--sub);font-size:13px">${o.fastSt?'발송완료 '+esc(o.fastAt||''):'미발송'}</small></h3>
+    <p class="ps" style="margin:0 2px 8px">${o.items.filter(t=>t.fast).map(t=>esc(nm(t.n).main)+' '+qL(t)).join(' · ')}</p>
+    <div class="cour">${COURIERS.map(c=>`<button type="button" data-fc="${esc(c)}" class="${c===(o.fastCourier||cour)?'on':''}">${esc(c)}</button>`).join('')}</div>
+    <input class="f" id="finv" type="text" inputmode="decimal" autocomplete="off" placeholder="바로발송분 송장번호" value="${esc(o.fastInvoice||'')}" aria-label="바로발송분 송장번호">
+    <div class="gap"><button class="btn w" type="button" id="finvGo" style="background:#1f9d55;color:#fff">바로발송분 송장 저장 (발송완료)</button>${o.fastSt?`<button class="btn w ghost" type="button" id="finvUndo">바로발송분 발송 취소(되돌리기)</button>`:''}</div></div>`:''}
+  <div class="sec"><h3>${o.shipMode==='분할발송'?'🗓️ 1688 품목 발송 (택배사·송장)':'국내 발송 (택배사·송장)'}</h3>
     <div class="cour">${COURIERS.map(c=>`<button type="button" data-c="${esc(c)}" class="${c===cour?'on':''}">${esc(c)}</button>`).join('')}</div>
     <input class="f" id="inv" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="송장번호 (2개 이상이면 . 이나 띄어쓰기로 구분)" value="${esc(o.invoice)}" aria-label="송장번호">
     <div class="gap"><button class="btn w pk" type="button" id="invGo">송장 저장 (국내발송완료)</button>
@@ -797,6 +802,10 @@ function detail(po,focusInv){
     try{const r=await call('adminUpdateStatus',{po,adminMemo:$('am').value});putOrder(r.order);render();toast('메모를 저장했습니다');detail(po)}catch(x){toast(x.message);b.disabled=false;b.textContent='메모 저장'}});
   B.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{cour=b.dataset.c;B.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))}));
   $('invGo').addEventListener('click',e=>{const v=$('inv').value.trim();if(!cour){toast('택배사를 골라 주세요');return}if(!v){toast('송장번호를 적어 주세요');$('inv').focus();return}setStage(po,STAGES[5],{courier:cour,invoice:v},e.target)});
+  if($('finvGo')){let fc=o.fastCourier||cour;B.querySelectorAll('[data-fc]').forEach(b=>b.addEventListener('click',()=>{fc=b.dataset.fc;B.querySelectorAll('[data-fc]').forEach(x=>x.classList.toggle('on',x===b))}));
+    const fGo=async(p,b)=>{b.disabled=true;try{const r=await call('adminUpdateStatus',Object.assign({po},p));putOrder(r.order);render();toast(p.fastUndo?'바로발송분 발송을 되돌렸습니다':'바로발송분 발송완료로 저장했습니다');detail(po)}catch(x){toast(x.message);b.disabled=false}};
+    $('finvGo').addEventListener('click',e=>{const v=$('finv').value.trim();if(!fc){toast('택배사를 골라 주세요');return}if(!v){toast('송장번호를 적어 주세요');$('finv').focus();return}fGo({fastCourier:fc,fastInvoice:v},e.target)});
+    if($('finvUndo'))$('finvUndo').addEventListener('click',e=>{if(confirm('바로발송분 발송완료를 되돌릴까요?'))fGo({fastUndo:true},e.target)})}
   $('part').addEventListener('change',async e=>{const c=e.target,v=c.checked;c.disabled=true;
     try{const r=await call('adminUpdateStatus',{po,partial:v});putOrder(r.order);render();toast(v?'부분발송으로 표시했습니다':'부분발송 표시를 껐습니다')}catch(x){c.checked=!v;toast(x.message)}finally{c.disabled=false}});
   if($('kakao'))$('kakao').addEventListener('click',()=>copy(shipMsg(o),'발송안내 멘트를 복사했습니다. 카톡에 붙여넣어 주세요'));
