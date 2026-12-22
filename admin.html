@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='bee202e8d8';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='80a84921b2';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -366,6 +366,7 @@ const STAT_LAB={today:'오늘 주문',month:'이번 달',doing:'진행 중',cxl:
 function statOk(o,k){const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime(),live=o.status!==CANCEL;
   return k==='cxl'?!live:k==='doing'?live&&o.status!==STAGES[5]:k==='today'?live&&tsOf(o)>=d0:k==='month'?live&&tsOf(o)>=m0:true}
 const shipB=o=>{const t=o.shipNow||o.shipType||'';return /혼합/.test(t)?'<span class="fl mix">🔀 혼합</span>':/예약/.test(t)?'<span class="fl pre">🗓️ 예약대기</span>':t?'<span class="fl now">⚡ 바로발송</span>':''};
+const allFast=o=>!!(o.items||[]).length&&o.items.every(t=>t.fast===true);   /* 전부 바로발송(현물) 주문 → 1688 단계 없음 (12/22 요청자) */
 const itemTag=t=>t.fast==null?'':`<span class="stg ${t.fast?'now':'pre'}">${t.fast?'바로발송':'예약'+(t.eta?'·'+esc(String(t.eta).replace(/\s+/g,'')):'')}</span>`;
 const TASK_WS='안내 미완료',needWs=o=>o.status!==CANCEL&&(o.workStep||0)<3,TASK_CHAT='방개설 미완료',TASK_PO='발주서 미전송',needChat=o=>o.status!==CANCEL&&!o.chatOpened,needPo=o=>o.status!==CANCEL&&!o.poSent;   /* 아직 안 한 일만 (2026-11-25) */
 function chips(){const L=['전체',TASK_LATE,CANCEL,TASK_WS,TASK_CHAT,TASK_PO].concat(STAGES);const nNow=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]&&/^바로/.test(o.shipNow||'')).length;
@@ -748,7 +749,7 @@ function detail(po,focusInv){
   $('pT').innerHTML=`${esc(o.shop)} <small style="font-size:15px;color:var(--sub)">(${esc(o.who)})</small><div class="po">${esc(o.po)} · ${esc(o.date)} <span class="badge ${bCls(o.status)}">${esc(stLab(o,o.status))}</span>${up?' <span class="badge unp">💸 입금 전</span>':''}</div>`;
   $('pB').innerHTML=`${o.status===CANCEL?'<div class="cxtag" style="font-size:17px;padding:10px 14px;margin:0 0 10px">❌ 취소된 주문입니다 — 발주·발송하지 마세요</div>':''}
   <div class="sec"><h3>진행 단계 <small style="font-weight:700;color:var(--sub);font-size:13px">눌러서 바로 변경</small></h3>
-    <div class="stepper">${STAGES.map((s,k)=>`<button type="button" data-st="${k}" class="${k===i?'cur':up&&k<=1?'unpaid':k<i?'done':''}">${k+1}. ${esc(stLab(o,s).replace('(','​('))}<small>${k===i?'현재':up&&k===0?(o.card?'카드 미결제':'❗ 미입금'):up&&k===1?'입금 전':k<i?'완료':''}</small></button>`).join('')}</div>
+    <div class="stepper">${(F=>STAGES.map((s,k)=>[s,k]).filter(([s,k])=>!F||k<2||k===5||k===i).map(([s,k],n)=>`<button type="button" data-st="${k}" class="${k===i?'cur':up&&k<=1?'unpaid':k<i?'done':''}">${n+1}. ${esc((F&&k===1?'입금확인(포장 준비)':stLab(o,s)).replace('(','​('))}<small>${k===i?'현재':up&&k===0?(o.card?'카드 미결제':'❗ 미입금'):up&&k===1?'입금 전':k<i?'완료':''}</small></button>`).join(''))(allFast(o))}</div>${allFast(o)?'<p class="ps" style="margin:6px 2px 0">📦 전부 바로발송(한국 재고) — 1688 단계 없이 입금확인 → 포장 → 송장 넣고 국내발송완료</p>':''}
     <div class="cxrow">${o.status===CANCEL?`<button class="btn ghost" type="button" id="unCx">취소 되돌리기 (입금대기로)</button>`:`<button class="cxbtn" type="button" id="cx">주문 취소</button>`}</div>
     <div class="cxbox" id="cxBox" hidden><label><input type="checkbox" id="rst" checked> 재고 칸(숫자)도 ${o.status===CANCEL?'다시 차감':'되돌리기'}</label><button class="btn w" type="button" id="cxGo" style="margin-top:8px;background:#c00">${o.status===CANCEL?'되돌리기 확정':'취소 확정'}</button></div>
   </div>
@@ -817,7 +818,7 @@ function shipMsg(o){
 
 /* ---------- 1688 발주·출고 품목합계 ---------- */
 function renderAgg(){
-  const buy=S.orders.filter(o=>o.status===STAGES[1]),pick=S.orders.filter(o=>o.status===STAGES[4]),live=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]);
+  const buy=S.orders.filter(o=>o.status===STAGES[1]&&!allFast(o)),pick=S.orders.filter(o=>o.status===STAGES[4]),live=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]);
   let h=`<div class="seg"><button type="button" data-agg="buy" class="${AGG==='buy'?'on':''}">🇨🇳 오늘 1688 발주<br><small>입금확인(발주전) ${buy.length}건</small></button><button type="button" data-agg="kr" class="${AGG==='kr'?'on':''}">🇰🇷 한국 창고 재고<br><small>바로발송 상품</small></button><button type="button" data-agg="pick" class="${AGG==='pick'?'on':''}">국내 포장용<br><small>한국도착(통관) ${pick.length}건</small></button><button type="button" data-agg="all" class="${AGG==='all'?'on':''}">상품별 주문자<br><small>진행 중 ${live.length}건</small></button></div>`;
   AGGHEAD=h;if(AGG==='buy'||AGG==='kr'){renderBuy();return}   /* 1688 발주용 = 주문서 기준 오늘 1688 주문 목록 (2026-11-24 합침) */
   if(AGG==='all'){   /* 진행 중(취소·국내발송완료 뺀) 모든 주문의 상품코드별 팩 합계 — 사입 참고용 */
