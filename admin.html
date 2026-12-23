@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='6478299719';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='3b8e0b991b';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -98,6 +98,7 @@ main{padding:10px 16px}
 .pocard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
 /* 취소 주문은 빨갛게 (12/02 정훈 대표님 '취소 건이 주문 건이랑 헷갈려') */
 .cxstamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-18deg);border:6px solid #e0453a;color:#e0453a;font-size:44px;font-weight:900;padding:6px 22px;border-radius:10px;opacity:.82;pointer-events:none;white-space:nowrap;z-index:2;background:rgba(255,241,240,.35)}
+.cxstamp.pcv,.cxtag.pcv{border-color:#2563eb;color:#2563eb;background:rgba(235,242,255,.5)}.cxstamp.pcv{font-size:34px}
 .latetag{display:block;background:#1d4ed8;color:#fff;font-weight:900;font-size:13px;padding:4px 8px;border-radius:8px;margin:0 0 6px;text-align:left}.card.late{border-color:#1d4ed8}
 .latebar{display:block;width:100%;background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:19px;font-weight:900;text-align:left;cursor:pointer}.latebar b{color:#ffe14a}.latebar small{display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:2px}#lateTop,#lgTop{width:calc(100% - 32px);margin:10px 16px 0}.lgbar{display:block;background:#eef3ff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:900;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lgbar[hidden]{display:none}.chip.latec{border-color:#1d4ed8;color:#1d4ed8}.chip.latec.on{background:#1d4ed8;color:#fff}
 .card.cx,.pocard.cx{border-color:#e0453a;background:#fff1f0}.cxtag{display:block;background:#e0453a;color:#fff;font-weight:900;font-size:15px;padding:5px 12px;border-radius:8px;margin:0 0 6px;text-align:left}.chip.cxc{border-color:#e0453a;color:#c62a1f}.chip.cxc.on{background:#e0453a;color:#fff}.pobtm{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:14px}.pobtm .lnk{background:none;border:0;color:#1d4ed8;font-weight:800;padding:6px 0}.poprev img{width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line)}
@@ -300,6 +301,7 @@ const won=n=>Number(n||0).toLocaleString('ko-KR')+'원';
 const nq=n=>Number.isInteger(+n)?+n:+(+n).toFixed(1),qL=t=>t.qLabel||nq(t.q)+'팩';
 // 품목 개수: '50개' 같은 개당 주문은 그 숫자, 아니면 팩 × 1팩 개수
 const pcsN=t=>t.qLabel?(parseInt(t.qLabel,10)||0):Math.round((+t.q||0)*packOf(t.unit)),pcsL=t=>{const p=packOf(t.unit);return t.qLabel||p<2?'':`${p}개×${nq(t.q)}팩 = 총 ${pcsN(t)}개`},totPcs=o=>o.items.reduce((a,t)=>a+pcsN(t),0);
+const PCV=o=>/개인통관으로\s*전환/.test(o.adminMemo||'');   // 관리메모에 적으면 파란 도장 (12/23 요청자)
 const sIdx=s=>s===CANCEL?-1:STAGES.indexOf(s);
 const bCls=s=>s===CANCEL?'bx':'b'+Math.max(0,STAGES.indexOf(s));
 const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
@@ -424,7 +426,7 @@ function card(o){
   const nextBtn=mainBtn||ntcBtn?`<div class="next">${mainBtn}${ntcBtn}</div>`:'';
   return `<article class="card${o.status===CANCEL?' cx':late(o)?' late':''}" id="c-${esc(o.po)}">
     <button type="button" class="hd" data-open="${esc(o.po)}" aria-label="${esc(o.shop)} 주문 자세히 보기">
-      ${o.status===CANCEL?'<span class="cxtag">❌ 취소된 주문</span>':''}${(lt=>lt?`<span class="latetag">⏰ ${lt.map(nbp).join(' · ')}</span>`:'')(late(o))}
+      ${o.status===CANCEL?'<span class="cxtag">❌ 취소된 주문</span>':''}${PCV(o)?'<span class="cxtag pcv">🔵 개인통관으로 전환</span>':''}${(lt=>lt?`<span class="latetag">⏰ ${lt.map(nbp).join(' · ')}</span>`:'')(late(o))}
       ${flags?`<div class="flags">${flags}</div>`:''}
       <div class="row1"><div class="who">${esc(o.shop||'-')} <small>(${esc(o.who||'-')})</small></div><span class="badge ${bCls(o.status)}">${esc(stLab(o,o.status))}</span></div>
       <div class="po">${esc(o.po)} · <b class="dt">${esc(o.date)}</b>${o.changedAt?` · 변경 <b class="dt chg">${esc(o.changedAt)}</b>`:''}</div>
@@ -753,7 +755,7 @@ function detail(po,focusInv){
     <div class="cxrow">${o.status===CANCEL?`<button class="btn ghost" type="button" id="unCx">취소 되돌리기 (입금대기로)</button>`:`<button class="cxbtn" type="button" id="cx">주문 취소</button>`}</div>
     <div class="cxbox" id="cxBox" hidden><label><input type="checkbox" id="rst" checked> 재고 칸(숫자)도 ${o.status===CANCEL?'다시 차감':'되돌리기'}</label><button class="btn w" type="button" id="cxGo" style="margin-top:8px;background:#c00">${o.status===CANCEL?'되돌리기 확정':'취소 확정'}</button></div>
   </div>
-  <div class="sec" style="position:relative">${o.status===CANCEL?'<div class="cxstamp">취소된 주문</div>':''}<h3>품목 ${o.items.length}종 · ${nq(o.packs)}팩 · 총 ${totPcs(o)}개</h3><ul class="items">${o.items.map(t=>{const x=nm(t.n);return `<li>${picH(t)}<span>${esc(x.main)}${itemTag(t)}${x.op?`<span class="op">${esc(x.op)}</span>`:''}${x.pa?`<span class="ps">${esc(x.pa)} · ${esc(t.unit)}</span>`:''}</span><b>${qL(t)}${pcsL(t)?`<br><small style="font-weight:700;color:#5d5872;white-space:nowrap">${pcsL(t)}</small>`:''}<br><small style="font-weight:700">${won(t.sum)}</small></b>${t.link&&!t.fast?`<a class="lk88" href="${esc(t.link)}" target="_blank" rel="noopener">1688 링크 열기</a>`:''}</li>`}).join('')}</ul>
+  <div class="sec" style="position:relative">${o.status===CANCEL?'<div class="cxstamp">취소된 주문</div>':PCV(o)?'<div class="cxstamp pcv">개인통관으로 전환</div>':''}<h3>품목 ${o.items.length}종 · ${nq(o.packs)}팩 · 총 ${totPcs(o)}개</h3><ul class="items">${o.items.map(t=>{const x=nm(t.n);return `<li>${picH(t)}<span>${esc(x.main)}${itemTag(t)}${x.op?`<span class="op">${esc(x.op)}</span>`:''}${x.pa?`<span class="ps">${esc(x.pa)} · ${esc(t.unit)}</span>`:''}</span><b>${qL(t)}${pcsL(t)?`<br><small style="font-weight:700;color:#5d5872;white-space:nowrap">${pcsL(t)}</small>`:''}<br><small style="font-weight:700">${won(t.sum)}</small></b>${t.link&&!t.fast?`<a class="lk88" href="${esc(t.link)}" target="_blank" rel="noopener">1688 링크 열기</a>`:''}</li>`}).join('')}</ul>
     <div class="kv"><span>상품</span><span>${won(o.sub)}</span></div>${o.depName||o.depAt?`<div class="kv"><span>입금확인</span><span>${esc(o.depName||'')}${o.depAt?' · '+esc(o.depAt):''}</span></div>`:''}${o.pgType==='PG_CARD'?`<div class="kv"><span>결제수단</span><span>카드PG · ${esc(o.pgStatus||'')}${o.receipt?` · <a href="${esc(o.receipt)}" target="_blank" rel="noopener">매출전표</a>`:''}</span></div>`:''}${o.disc?`<div class="kv" style="color:#c00"><span>할인 ${esc(o.coupon)}</span><span>-${won(o.disc)}</span></div>`:''}<div class="kv"><span>배송비</span><span>${o.ship?won(o.ship):'무료'}</span></div><div class="kv t"><span>합계</span><span>${won(o.total)}</span></div>
     <div class="imgbtns"><button class="btn ghost" type="button" id="oiCp">🖼 이미지 복사<small>PC 카톡에 Ctrl+V</small></button><button class="btn ghost" type="button" id="oiSv">💾 이미지 저장·공유<small>폰 카톡에 보내기</small></button></div></div>
   ${o.memo?`<div class="req" style="margin:0 0 12px">요청사항: ${esc(o.memo)}</div>`:''}
