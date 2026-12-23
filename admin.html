@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='01ada2cb83';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='8c2483ef11';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -129,7 +129,7 @@ main{padding:10px 16px}
 .stepper button{min-height:58px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:900;line-height:1.25;padding:4px}
 .stepper button small{display:block;font-size:11px;color:var(--sub);font-weight:700}
 .stepper button.done{background:var(--soft)}
-.stepper button.unpaid{border-color:#d33;background:#fff0f0;color:#c00}.stepper button.unpaid small{color:#c00;font-weight:900}.badge.unp{background:#ffe3e3;color:#c00}.badge.shm{background:#ffe3e3;color:#d00}   /* 상세 머리: 혼합 주문 묶음/분할 표시, 입금대기 배지와 같은 크기 (12/23) */
+.stepper button.unpaid{border-color:#d33;background:#fff0f0;color:#c00}.stepper button.unpaid small{color:#c00;font-weight:900}.badge.unp{background:#ffe3e3;color:#c00}.req .tg{font-weight:900;margin-left:6px}.req .tg.ok{color:#15803d}.req .tg.no{color:#d00}.badge.shm{background:#ffe3e3;color:#d00}   /* 상세 머리: 혼합 주문 묶음/분할 표시, 입금대기 배지와 같은 크기 (12/23) */
 @media(max-width:380px){.stepper button{font-size:13px;letter-spacing:-.3px}.cour button{font-size:12.5px;letter-spacing:-.4px;white-space:nowrap}}   /* '1688발주완료'·'CJ대한통운'이 쪼개지지 않게 (12/02) */
 .stepper button.cur{border-color:var(--ink);background:var(--ink);color:#fff}.stepper button.cur small{color:#ddd}
 .cxrow{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
@@ -370,6 +370,8 @@ let SHIPF='',STATF='';   /* STATF = 위 요약 4칸 중 누른 칸 (today/month/
 const STAT_LAB={today:'오늘 주문',month:'이번 달',doing:'진행 중',cxl:'취소'};
 function statOk(o,k){const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime(),live=o.status!==CANCEL;
   return k==='cxl'?!live:k==='doing'?live&&o.status!==STAGES[5]:k==='today'?live&&tsOf(o)>=d0:k==='month'?live&&tsOf(o)>=m0:true}
+/* 계산서 요청 주문: 사업자번호·이메일 받았는지 체크 (거래처_마스터 기준, 12/23) */
+const taxB=o=>o.taxGot?` <span class="nb tg ${o.taxGot.biz?'ok':'no'}">${o.taxGot.biz?'☑':'☐'} 사업자번호</span> <span class="nb tg ${o.taxGot.email?'ok':'no'}">${o.taxGot.email?'☑':'☐'} 이메일</span>`:'';
 const shipB=o=>{const t=o.shipNow||o.shipType||'';return /혼합/.test(t)?`<span class="fl mix">🔀 ${o.shipMode==='분할발송'?'분할발송'+(o.fastSt?' (바로분 발송완료)':' (바로분 먼저!)'):o.shipMode==='묶음발송'?'묶음발송':'혼합'}</span>`:/예약/.test(t)?'<span class="fl pre">🗓️ 예약대기</span>':t?'<span class="fl now">⚡ 바로발송</span>':''};
 const allFast=o=>!!(o.items||[]).length&&o.items.every(t=>t.fast===true);   /* 전부 바로발송(현물) 주문 → 1688 단계 없음 (12/22 요청자) */
 const itemTag=t=>t.fast==null?'':`<span class="stg ${t.fast?'now':'pre'}">${t.fast?'바로발송':'예약'+(t.eta?'·'+esc(String(t.eta).replace(/\s+/g,'')):'')}</span>`;
@@ -437,7 +439,7 @@ function card(o){
       <div class="po">${esc(o.po)} · <b class="dt">${esc(o.date)}</b>${o.changedAt?` · 변경 <b class="dt chg">${esc(o.changedAt)}</b>`:''}</div>
       <div class="sum">${esc(first.short)}${o.items.length>1?` 외 ${o.items.length-1}종`:''} · <span class="nb">총 ${nq(o.packs)}팩 · <b>${won(o.total)}</b></span>${o.tel?` · <span class="nb tl">${esc(String(o.tel).replace(/\D/g,'').replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'))}</span>`:''}</div>
       ${o.clientNote&&o.status!==CANCEL?`<div class="pnote">📌 ${nbp(o.clientNote)}</div>`:''}
-      ${o.memo?`<div class="req">${nbp(o.memo)}</div>`:''}
+      ${o.memo?`<div class="req">${nbp(o.memo)}${taxB(o)}</div>`:''}
       ${o.adminMemo?`<div class="amemo">${esc(o.adminMemo.split('\n').filter(Boolean).pop())}</div>`:''}
       ${o.invoice?`<div class="inv">🚚 ${esc(o.courier)} ${invList(o).length>1?`<b>운송장 ${invList(o).length}개</b> `:''}${esc(o.invoice)}</div>`:''}
     </button>${nextBtn}</article>`;
