@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='6478299719';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='45771e5269';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -98,6 +98,7 @@ main{padding:10px 16px}
 .pocard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
 /* 취소 주문은 빨갛게 (12/02 정훈 대표님 '취소 건이 주문 건이랑 헷갈려') */
 .cxstamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-18deg);border:6px solid #e0453a;color:#e0453a;font-size:44px;font-weight:900;padding:6px 22px;border-radius:10px;opacity:.82;pointer-events:none;white-space:nowrap;z-index:2;background:rgba(255,241,240,.35)}
+.cxstamp.pcv,.cxtag.pcv{border-color:#2563eb;color:#2563eb;background:rgba(235,242,255,.5)}.cxstamp.pcv{font-size:34px}
 .latetag{display:block;background:#1d4ed8;color:#fff;font-weight:900;font-size:13px;padding:4px 8px;border-radius:8px;margin:0 0 6px;text-align:left}.card.late{border-color:#1d4ed8}
 .latebar{display:block;width:100%;background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:19px;font-weight:900;text-align:left;cursor:pointer}.latebar b{color:#ffe14a}.latebar small{display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:2px}#lateTop,#lgTop{width:calc(100% - 32px);margin:10px 16px 0}.lgbar{display:block;background:#eef3ff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:900;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lgbar[hidden]{display:none}.chip.latec{border-color:#1d4ed8;color:#1d4ed8}.chip.latec.on{background:#1d4ed8;color:#fff}
 .card.cx,.pocard.cx{border-color:#e0453a;background:#fff1f0}.cxtag{display:block;background:#e0453a;color:#fff;font-weight:900;font-size:15px;padding:5px 12px;border-radius:8px;margin:0 0 6px;text-align:left}.chip.cxc{border-color:#e0453a;color:#c62a1f}.chip.cxc.on{background:#e0453a;color:#fff}.pobtm{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:14px}.pobtm .lnk{background:none;border:0;color:#1d4ed8;font-weight:800;padding:6px 0}.poprev img{width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line)}
@@ -150,7 +151,6 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 .items{list-style:none;margin:0;padding:0}
 .items li{display:flex;gap:8px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .items li:last-child{border-bottom:0}
-.items li{flex-wrap:wrap}.items .lk88{flex-basis:100%;display:block;text-align:center;margin-top:6px;padding:9px;border-radius:10px;background:#fff3ea;border:1.5px solid #e8772e;color:#c25a14;font-weight:800;font-size:15px;text-decoration:none}   /* 품목별 1688 링크 (12/22) */
 .items li b{flex:none;width:140px;white-space:nowrap}   /* 수량 칸 폭 고정 → 품목마다 같은 줄에서 시작 (12/10) */
 .items li>span{flex:1;min-width:0}.items .pic{flex:none;width:56px;height:56px;border-radius:10px;border:1px solid var(--line);background:#f3f3f3 center/cover no-repeat;display:block;padding:0;cursor:zoom-in}
 .items.pick .pic{width:48px;height:48px}
@@ -300,6 +300,7 @@ const won=n=>Number(n||0).toLocaleString('ko-KR')+'원';
 const nq=n=>Number.isInteger(+n)?+n:+(+n).toFixed(1),qL=t=>t.qLabel||nq(t.q)+'팩';
 // 품목 개수: '50개' 같은 개당 주문은 그 숫자, 아니면 팩 × 1팩 개수
 const pcsN=t=>t.qLabel?(parseInt(t.qLabel,10)||0):Math.round((+t.q||0)*packOf(t.unit)),pcsL=t=>{const p=packOf(t.unit);return t.qLabel||p<2?'':`${p}개×${nq(t.q)}팩 = 총 ${pcsN(t)}개`},totPcs=o=>o.items.reduce((a,t)=>a+pcsN(t),0);
+const PCV=o=>/개인통관으로\s*전환/.test(o.adminMemo||'');   // 관리메모에 적으면 파란 도장 (12/23 요청자)
 const sIdx=s=>s===CANCEL?-1:STAGES.indexOf(s);
 const bCls=s=>s===CANCEL?'bx':'b'+Math.max(0,STAGES.indexOf(s));
 const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
@@ -365,8 +366,7 @@ let SHIPF='',STATF='';   /* STATF = 위 요약 4칸 중 누른 칸 (today/month/
 const STAT_LAB={today:'오늘 주문',month:'이번 달',doing:'진행 중',cxl:'취소'};
 function statOk(o,k){const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime(),live=o.status!==CANCEL;
   return k==='cxl'?!live:k==='doing'?live&&o.status!==STAGES[5]:k==='today'?live&&tsOf(o)>=d0:k==='month'?live&&tsOf(o)>=m0:true}
-const shipB=o=>{const t=o.shipNow||o.shipType||'';return /혼합/.test(t)?`<span class="fl mix">🔀 ${o.shipMode==='분할발송'?'분할발송'+(o.fastSt?' (바로분 발송완료)':' (바로분 먼저!)'):o.shipMode==='묶음발송'?'묶음발송':'혼합'}</span>`:/예약/.test(t)?'<span class="fl pre">🗓️ 예약대기</span>':t?'<span class="fl now">⚡ 바로발송</span>':''};
-const allFast=o=>!!(o.items||[]).length&&o.items.every(t=>t.fast===true);   /* 전부 바로발송(현물) 주문 → 1688 단계 없음 (12/22 요청자) */
+const shipB=o=>{const t=o.shipNow||o.shipType||'';return /혼합/.test(t)?'<span class="fl mix">🔀 혼합</span>':/예약/.test(t)?'<span class="fl pre">🗓️ 예약대기</span>':t?'<span class="fl now">⚡ 바로발송</span>':''};
 const itemTag=t=>t.fast==null?'':`<span class="stg ${t.fast?'now':'pre'}">${t.fast?'바로발송':'예약'+(t.eta?'·'+esc(String(t.eta).replace(/\s+/g,'')):'')}</span>`;
 const TASK_WS='안내 미완료',needWs=o=>o.status!==CANCEL&&(o.workStep||0)<3,TASK_CHAT='방개설 미완료',TASK_PO='발주서 미전송',needChat=o=>o.status!==CANCEL&&!o.chatOpened,needPo=o=>o.status!==CANCEL&&!o.poSent;   /* 아직 안 한 일만 (2026-11-25) */
 function chips(){const L=['전체',TASK_LATE,CANCEL,TASK_WS,TASK_CHAT,TASK_PO].concat(STAGES);const nNow=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]&&/^바로/.test(o.shipNow||'')).length;
@@ -424,7 +424,7 @@ function card(o){
   const nextBtn=mainBtn||ntcBtn?`<div class="next">${mainBtn}${ntcBtn}</div>`:'';
   return `<article class="card${o.status===CANCEL?' cx':late(o)?' late':''}" id="c-${esc(o.po)}">
     <button type="button" class="hd" data-open="${esc(o.po)}" aria-label="${esc(o.shop)} 주문 자세히 보기">
-      ${o.status===CANCEL?'<span class="cxtag">❌ 취소된 주문</span>':''}${(lt=>lt?`<span class="latetag">⏰ ${lt.map(nbp).join(' · ')}</span>`:'')(late(o))}
+      ${o.status===CANCEL?'<span class="cxtag">❌ 취소된 주문</span>':''}${PCV(o)?'<span class="cxtag pcv">🔵 개인통관으로 전환</span>':''}${(lt=>lt?`<span class="latetag">⏰ ${lt.map(nbp).join(' · ')}</span>`:'')(late(o))}
       ${flags?`<div class="flags">${flags}</div>`:''}
       <div class="row1"><div class="who">${esc(o.shop||'-')} <small>(${esc(o.who||'-')})</small></div><span class="badge ${bCls(o.status)}">${esc(stLab(o,o.status))}</span></div>
       <div class="po">${esc(o.po)} · <b class="dt">${esc(o.date)}</b>${o.changedAt?` · 변경 <b class="dt chg">${esc(o.changedAt)}</b>`:''}</div>
@@ -522,9 +522,7 @@ async function oiDraw(o,doc){
   const sup=doc?[SI.biz,SI.ceo?'대표 '+SI.ceo:'',SI.bizNo?'사업자 '+SI.bizNo:''].filter(Boolean).join(' · '):'';
   const bank=o.status===STAGES[0]&&!o.card&&SI.acct;
   const infoH=doc?info.reduce((a,r)=>a+r[1].length*30+8,0)+(sup?40:0)+28:0;
-  // 12/18 요청자: 입금 계좌 바로 밑에 배송지 표시(발주서·주문내역 둘 다)
-  const aL=o.addr?wrap('배송지: '+o.addr,W-PAD*2-24,`700 19px ${F}`):[],aH=aL.length?aL.length*28+30:0;
-  const H=150+infoH+rows.reduce((a,r)=>a+r.h,0)+20+kv.length*40+80+(memo?60:0)+(bank?130:0)+aH+60;
+  const H=150+infoH+rows.reduce((a,r)=>a+r.h,0)+20+kv.length*40+80+(memo?60:0)+(bank?130:0)+60;
   c.width=W*SC;c.height=H*SC;x.scale(SC,SC);
   x.fillStyle='#fffaf0';x.fillRect(0,0,W,H);
   x.fillStyle='#ffd23f';x.fillRect(0,0,W,120);
@@ -552,7 +550,6 @@ async function oiDraw(o,doc){
   if(bank){x.fillStyle='#e8f1ff';x.fillRect(PAD,y,W-PAD*2,114);x.fillStyle='#1d4ed8';x.font=`900 20px ${F}`;x.fillText('입금 계좌',PAD+16,y+14);
     x.fillStyle='#1d1a2b';x.font=`800 22px ${F}`;x.fillText(wrap(`${SI.bank||''} ${SI.acct}  예금주 ${SI.holder||''}`,W-PAD*2-32,`800 22px ${F}`)[0],PAD+16,y+46);
     x.font=`600 18px ${F}`;x.fillStyle='#4a4560';x.fillText(wrap(`입금자명: ${(o.who||o.shop||'')}${String(o.tel||'').replace(/\D/g,'').slice(-4)} (성함+연락처 뒤 4자리) · 입금 확인 후 발주 진행`,W-PAD*2-32,`600 18px ${F}`)[0],PAD+16,y+80);y+=130}
-  if(aL.length){x.fillStyle='#f3efe4';x.fillRect(PAD,y,W-PAD*2,aL.length*28+16);x.fillStyle='#1d1a2b';x.font=`700 19px ${F}`;aL.forEach((l,k)=>x.fillText(l,PAD+12,y+8+k*28));y+=aH}
   if(memo){x.fillStyle='#fff3c4';x.fillRect(PAD,y,W-PAD*2,46);x.fillStyle='#1d1a2b';x.font=`700 19px ${F}`;x.fillText(wrap('요청사항: '+memo,W-PAD*2-24,`700 19px ${F}`)[0],PAD+12,y+12);y+=60}
   x.fillStyle='#8a849c';x.font=`600 16px ${F}`;x.fillText('주문·배송 조회: playbridge.io.kr',PAD,H-40);
   if(o.status===CANCEL){x.save();x.translate(W/2,H/2);x.rotate(-0.35);x.globalAlpha=.85;x.strokeStyle='#e0453a';x.lineWidth=8;x.strokeRect(-230,-62,460,124);x.fillStyle='#e0453a';x.font=`900 72px ${F}`;x.textAlign='center';x.textBaseline='middle';x.fillText('취소된 주문',0,4);x.restore()}   // 취소 주문 발주서엔 빨간 도장
@@ -749,11 +746,11 @@ function detail(po,focusInv){
   $('pT').innerHTML=`${esc(o.shop)} <small style="font-size:15px;color:var(--sub)">(${esc(o.who)})</small><div class="po">${esc(o.po)} · ${esc(o.date)} <span class="badge ${bCls(o.status)}">${esc(stLab(o,o.status))}</span>${up?' <span class="badge unp">💸 입금 전</span>':''}</div>`;
   $('pB').innerHTML=`${o.status===CANCEL?'<div class="cxtag" style="font-size:17px;padding:10px 14px;margin:0 0 10px">❌ 취소된 주문입니다 — 발주·발송하지 마세요</div>':''}
   <div class="sec"><h3>진행 단계 <small style="font-weight:700;color:var(--sub);font-size:13px">눌러서 바로 변경</small></h3>
-    <div class="stepper">${(F=>STAGES.map((s,k)=>[s,k]).filter(([s,k])=>!F||k<2||k===5||k===i).map(([s,k],n)=>`<button type="button" data-st="${k}" class="${k===i?'cur':up&&k<=1?'unpaid':k<i?'done':''}">${n+1}. ${esc((F&&k===1?'입금확인(포장 준비)':stLab(o,s)).replace('(','​('))}<small>${k===i?'현재':up&&k===0?(o.card?'카드 미결제':'❗ 미입금'):up&&k===1?'입금 전':k<i?'완료':''}</small></button>`).join(''))(allFast(o))}</div>${allFast(o)?'<p class="ps" style="margin:6px 2px 0">📦 전부 바로발송(한국 재고) — 1688 단계 없이 입금확인 → 포장 → 송장 넣고 국내발송완료</p>':''}
+    <div class="stepper">${STAGES.map((s,k)=>`<button type="button" data-st="${k}" class="${k===i?'cur':up&&k<=1?'unpaid':k<i?'done':''}">${k+1}. ${esc(stLab(o,s).replace('(','​('))}<small>${k===i?'현재':up&&k===0?(o.card?'카드 미결제':'❗ 미입금'):up&&k===1?'입금 전':k<i?'완료':''}</small></button>`).join('')}</div>
     <div class="cxrow">${o.status===CANCEL?`<button class="btn ghost" type="button" id="unCx">취소 되돌리기 (입금대기로)</button>`:`<button class="cxbtn" type="button" id="cx">주문 취소</button>`}</div>
     <div class="cxbox" id="cxBox" hidden><label><input type="checkbox" id="rst" checked> 재고 칸(숫자)도 ${o.status===CANCEL?'다시 차감':'되돌리기'}</label><button class="btn w" type="button" id="cxGo" style="margin-top:8px;background:#c00">${o.status===CANCEL?'되돌리기 확정':'취소 확정'}</button></div>
   </div>
-  <div class="sec" style="position:relative">${o.status===CANCEL?'<div class="cxstamp">취소된 주문</div>':''}<h3>품목 ${o.items.length}종 · ${nq(o.packs)}팩 · 총 ${totPcs(o)}개</h3><ul class="items">${o.items.map(t=>{const x=nm(t.n);return `<li>${picH(t)}<span>${esc(x.main)}${itemTag(t)}${x.op?`<span class="op">${esc(x.op)}</span>`:''}${x.pa?`<span class="ps">${esc(x.pa)} · ${esc(t.unit)}</span>`:''}</span><b>${qL(t)}${pcsL(t)?`<br><small style="font-weight:700;color:#5d5872;white-space:nowrap">${pcsL(t)}</small>`:''}<br><small style="font-weight:700">${won(t.sum)}</small></b>${t.link&&!t.fast?`<a class="lk88" href="${esc(t.link)}" target="_blank" rel="noopener">1688 링크 열기</a>`:''}</li>`}).join('')}</ul>
+  <div class="sec" style="position:relative">${o.status===CANCEL?'<div class="cxstamp">취소된 주문</div>':PCV(o)?'<div class="cxstamp pcv">개인통관으로 전환</div>':''}<h3>품목 ${o.items.length}종 · ${nq(o.packs)}팩 · 총 ${totPcs(o)}개</h3><ul class="items">${o.items.map(t=>{const x=nm(t.n);return `<li>${picH(t)}<span>${esc(x.main)}${itemTag(t)}${x.op?`<span class="op">${esc(x.op)}</span>`:''}${x.pa?`<span class="ps">${esc(x.pa)} · ${esc(t.unit)}</span>`:''}</span><b>${qL(t)}${pcsL(t)?`<br><small style="font-weight:700;color:#5d5872;white-space:nowrap">${pcsL(t)}</small>`:''}<br><small style="font-weight:700">${won(t.sum)}</small></b></li>`}).join('')}</ul>
     <div class="kv"><span>상품</span><span>${won(o.sub)}</span></div>${o.depName||o.depAt?`<div class="kv"><span>입금확인</span><span>${esc(o.depName||'')}${o.depAt?' · '+esc(o.depAt):''}</span></div>`:''}${o.pgType==='PG_CARD'?`<div class="kv"><span>결제수단</span><span>카드PG · ${esc(o.pgStatus||'')}${o.receipt?` · <a href="${esc(o.receipt)}" target="_blank" rel="noopener">매출전표</a>`:''}</span></div>`:''}${o.disc?`<div class="kv" style="color:#c00"><span>할인 ${esc(o.coupon)}</span><span>-${won(o.disc)}</span></div>`:''}<div class="kv"><span>배송비</span><span>${o.ship?won(o.ship):'무료'}</span></div><div class="kv t"><span>합계</span><span>${won(o.total)}</span></div>
     <div class="imgbtns"><button class="btn ghost" type="button" id="oiCp">🖼 이미지 복사<small>PC 카톡에 Ctrl+V</small></button><button class="btn ghost" type="button" id="oiSv">💾 이미지 저장·공유<small>폰 카톡에 보내기</small></button></div></div>
   ${o.memo?`<div class="req" style="margin:0 0 12px">요청사항: ${esc(o.memo)}</div>`:''}
@@ -772,12 +769,7 @@ function detail(po,focusInv){
     <textarea id="am" placeholder="메모를 적고 저장을 누르세요">${esc(o.adminMemo)}</textarea>
     <button class="btn w" type="button" id="amGo" style="margin-top:8px">메모 저장</button>
   </div>
-  ${o.shipMode==='분할발송'?`<div class="sec" style="border:2px solid #1f9d55"><h3>⚡ 바로발송 품목 먼저 발송 <small style="font-weight:700;color:var(--sub);font-size:13px">${o.fastSt?'발송완료 '+esc(o.fastAt||''):'미발송'}</small></h3>
-    <p class="ps" style="margin:0 2px 8px">${o.items.filter(t=>t.fast).map(t=>esc(nm(t.n).main)+' '+qL(t)).join(' · ')}</p>
-    <div class="cour">${COURIERS.map(c=>`<button type="button" data-fc="${esc(c)}" class="${c===(o.fastCourier||cour)?'on':''}">${esc(c)}</button>`).join('')}</div>
-    <input class="f" id="finv" type="text" inputmode="decimal" autocomplete="off" placeholder="바로발송분 송장번호" value="${esc(o.fastInvoice||'')}" aria-label="바로발송분 송장번호">
-    <div class="gap"><button class="btn w" type="button" id="finvGo" style="background:#1f9d55;color:#fff">바로발송분 송장 저장 (발송완료)</button>${o.fastSt?`<button class="btn w ghost" type="button" id="finvUndo">바로발송분 발송 취소(되돌리기)</button>`:''}</div></div>`:''}
-  <div class="sec"><h3>${o.shipMode==='분할발송'?'🗓️ 1688 품목 발송 (택배사·송장)':'국내 발송 (택배사·송장)'}</h3>
+  <div class="sec"><h3>국내 발송 (택배사·송장)</h3>
     <div class="cour">${COURIERS.map(c=>`<button type="button" data-c="${esc(c)}" class="${c===cour?'on':''}">${esc(c)}</button>`).join('')}</div>
     <input class="f" id="inv" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="송장번호 (2개 이상이면 . 이나 띄어쓰기로 구분)" value="${esc(o.invoice)}" aria-label="송장번호">
     <div class="gap"><button class="btn w pk" type="button" id="invGo">송장 저장 (국내발송완료)</button>
@@ -802,10 +794,6 @@ function detail(po,focusInv){
     try{const r=await call('adminUpdateStatus',{po,adminMemo:$('am').value});putOrder(r.order);render();toast('메모를 저장했습니다');detail(po)}catch(x){toast(x.message);b.disabled=false;b.textContent='메모 저장'}});
   B.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{cour=b.dataset.c;B.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))}));
   $('invGo').addEventListener('click',e=>{const v=$('inv').value.trim();if(!cour){toast('택배사를 골라 주세요');return}if(!v){toast('송장번호를 적어 주세요');$('inv').focus();return}setStage(po,STAGES[5],{courier:cour,invoice:v},e.target)});
-  if($('finvGo')){let fc=o.fastCourier||cour;B.querySelectorAll('[data-fc]').forEach(b=>b.addEventListener('click',()=>{fc=b.dataset.fc;B.querySelectorAll('[data-fc]').forEach(x=>x.classList.toggle('on',x===b))}));
-    const fGo=async(p,b)=>{b.disabled=true;try{const r=await call('adminUpdateStatus',Object.assign({po},p));putOrder(r.order);render();toast(p.fastUndo?'바로발송분 발송을 되돌렸습니다':'바로발송분 발송완료로 저장했습니다');detail(po)}catch(x){toast(x.message);b.disabled=false}};
-    $('finvGo').addEventListener('click',e=>{const v=$('finv').value.trim();if(!fc){toast('택배사를 골라 주세요');return}if(!v){toast('송장번호를 적어 주세요');$('finv').focus();return}fGo({fastCourier:fc,fastInvoice:v},e.target)});
-    if($('finvUndo'))$('finvUndo').addEventListener('click',e=>{if(confirm('바로발송분 발송완료를 되돌릴까요?'))fGo({fastUndo:true},e.target)})}
   $('part').addEventListener('change',async e=>{const c=e.target,v=c.checked;c.disabled=true;
     try{const r=await call('adminUpdateStatus',{po,partial:v});putOrder(r.order);render();toast(v?'부분발송으로 표시했습니다':'부분발송 표시를 껐습니다')}catch(x){c.checked=!v;toast(x.message)}finally{c.disabled=false}});
   if($('kakao'))$('kakao').addEventListener('click',()=>copy(shipMsg(o),'발송안내 멘트를 복사했습니다. 카톡에 붙여넣어 주세요'));
@@ -827,7 +815,7 @@ function shipMsg(o){
 
 /* ---------- 1688 발주·출고 품목합계 ---------- */
 function renderAgg(){
-  const buy=S.orders.filter(o=>o.status===STAGES[1]&&!allFast(o)),pick=S.orders.filter(o=>o.status===STAGES[4]),live=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]);
+  const buy=S.orders.filter(o=>o.status===STAGES[1]),pick=S.orders.filter(o=>o.status===STAGES[4]),live=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]);
   let h=`<div class="seg"><button type="button" data-agg="buy" class="${AGG==='buy'?'on':''}">🇨🇳 오늘 1688 발주<br><small>입금확인(발주전) ${buy.length}건</small></button><button type="button" data-agg="kr" class="${AGG==='kr'?'on':''}">🇰🇷 한국 창고 재고<br><small>바로발송 상품</small></button><button type="button" data-agg="pick" class="${AGG==='pick'?'on':''}">국내 포장용<br><small>한국도착(통관) ${pick.length}건</small></button><button type="button" data-agg="all" class="${AGG==='all'?'on':''}">상품별 주문자<br><small>진행 중 ${live.length}건</small></button></div>`;
   AGGHEAD=h;if(AGG==='buy'||AGG==='kr'){renderBuy();return}   /* 1688 발주용 = 주문서 기준 오늘 1688 주문 목록 (2026-11-24 합침) */
   if(AGG==='all'){   /* 진행 중(취소·국내발송완료 뺀) 모든 주문의 상품코드별 팩 합계 — 사입 참고용 */
@@ -1046,7 +1034,7 @@ function kmPane(){
       <label class="kmchk" id="kmUpdRow"><input type="checkbox" id="kmUpd"> 이 연락처·주소를 거래처 기본값으로 저장</label>
       <h4>② 상품·수량 (팩)</h4><div id="kmItems"></div><button class="btn w ghost" type="button" id="kmAdd">＋ 상품 추가</button>
       <div id="kmCpRow" hidden><label class="l" for="kmCpIn">할인 코드 (선택 · 적용채널 ALL 코드만)</label><div class="kmcp"><input type="text" id="kmCpIn" placeholder="예: OPEN" autocomplete="off"><button class="btn" type="button" id="kmCpGo">적용</button></div><div class="ps" id="kmCpMsg"></div></div>
-      <label class="kmchk" style="display:none"><input type="checkbox" id="kmCard"> 💳 법인/신용카드 결제 요청 (결제링크로 받기)</label>   <!-- 12/17 요청자: 카드 결제 요청 숨김 (기존 카드 주문 처리는 그대로) -->
+      <label class="kmchk"><input type="checkbox" id="kmCard"> 💳 법인/신용카드 결제 요청 (결제링크로 받기)</label>
       <div class="kmtot" id="kmTot"></div>
       <label class="l" for="kmMemo">메모 (선택)</label><input type="text" id="kmMemo" placeholder="예: 입금은 내일 예정">
       <div id="kmDup"></div><div class="err" id="kmErr" style="color:#c00;font-weight:700;margin:8px 0"></div>
