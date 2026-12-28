@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='72771f4658';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='33e326ed2e';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -239,6 +239,7 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 .b88r a.pic{display:block;cursor:zoom-in}.kr88{border:2px solid #2f6fd6}.kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0}.kg span{font-size:12px;font-weight:800;color:var(--sub);background:#f6f7fb;border-radius:8px;padding:4px 6px}.kg b{display:block;font-size:16px;color:var(--ink)}.kg b small{font-size:11px;color:var(--sub)}.kg b.o{color:#2f6fd6}.need88{border:2px solid var(--pk)}.need88 .nd{display:block;font-size:20px;font-weight:900;color:var(--pk);line-height:1.3}.need88 .nd small{font-size:14px;color:var(--sub)}.b88r .op{color:var(--pk);font-size:13px}.bt88{display:grid;gap:8px;margin-top:10px}details.sec>summary{font-weight:900;font-size:15px;cursor:pointer;min-height:32px;list-style-position:inside}.b88c .tl{display:flex;gap:8px;align-items:center;min-width:0}.pic88{flex:none;width:44px;height:44px;border-radius:9px;border:1px solid var(--line);background:#f3f3f3 center/cover no-repeat;display:block}a.pic88{cursor:zoom-in}
 .b88c{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}.b88c .t{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.b88c .t b{font-size:16px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
 .b88c .bt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.b88c .bt .btn{min-height:46px;font-size:15px;padding:0 8px}.b88c .bt .w2{grid-column:1/-1}.b88c a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.dup88{background:#ffe27a;border:2px solid #d9a400;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:14px;line-height:1.45}.dup88 b{display:block;font-size:15px}.op88{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}.rt{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}.rt th{font-size:12.5px;color:var(--sub);font-weight:800;padding:4px 2px;text-align:right}.rt td{padding:7px 2px;border-top:1px solid var(--line);text-align:right;font-weight:800;overflow-wrap:anywhere}.rt th:first-child,.rt td:first-child{text-align:left;width:32%;word-break:keep-all}.rt .sh{color:#c0263e;font-weight:900}.rt .wt{color:var(--sub);font-weight:700}.rt tr.sum td{border-top:2px solid var(--ink);font-weight:900}.oprow{border:2px solid var(--line);border-radius:14px;padding:10px;margin-top:10px}.oprow .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.oprow summary{font-weight:800;font-size:14px;color:#1f4fbf;padding:10px 0 2px;cursor:pointer}
 .tag88{flex:none;font-style:normal;font-size:12px;font-weight:900;padding:2px 8px;border-radius:99px;background:#eef;color:#4a3aa8;white-space:nowrap}.tag88.new{background:#fff1d6;color:#a35b00}.tag88.ok{background:#e3f6ec;color:var(--ok)}.lowp{color:#c0263e;font-weight:900}
 .tx .kv{font-size:14px}.txc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}.txc.sel{border-color:var(--pk)}.txc .t{display:flex;gap:10px;align-items:flex-start}.txc .t input[type=checkbox]{width:24px;height:24px;flex:none;margin-top:2px}.txc .t b{font-size:16px;line-height:1.35;overflow-wrap:anywhere}
 .txb{display:inline-block;font-size:12px;font-weight:900;padding:2px 8px;border-radius:99px;margin:2px 4px 0 0;white-space:nowrap}.txb.w{background:#fff1d6;color:#a35b00}.txb.d{background:#e3f6ec;color:var(--ok)}.txb.m{background:#ffe3e3;color:#c0263e}.txb.u{background:#eee;color:#555}
@@ -845,8 +846,8 @@ function shipMsg(o){
 /* ---------- 1688 발주·출고 품목합계 ---------- */
 function renderAgg(){
   const buy=S.orders.filter(o=>o.status===STAGES[1]&&!allFast(o)),pick=S.orders.filter(o=>o.status===STAGES[4]),live=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]);
-  let h=`<div class="seg"><button type="button" data-agg="buy" class="${AGG==='buy'?'on':''}">🇨🇳 오늘 1688 발주<br><small>입금확인(발주전) ${buy.length}건</small></button><button type="button" data-agg="kr" class="${AGG==='kr'?'on':''}">🇰🇷 한국 창고 재고<br><small>바로발송 상품</small></button><button type="button" data-agg="pick" class="${AGG==='pick'?'on':''}">국내 포장용<br><small>한국도착(통관) ${pick.length}건</small></button><button type="button" data-agg="all" class="${AGG==='all'?'on':''}">상품별 주문자<br><small>진행 중 ${live.length}건</small></button></div>`;
-  AGGHEAD=h;if(AGG==='buy'||AGG==='kr'){renderBuy();return}   /* 1688 발주용 = 주문서 기준 오늘 1688 주문 목록 (2026-11-24 합침) */
+  let h=`<div class="seg"><button type="button" data-agg="buy" class="${AGG==='buy'?'on':''}">🇨🇳 오늘 1688 발주<br><small>입금확인(발주전) ${buy.length}건</small></button><button type="button" data-agg="kr" class="${AGG==='kr'?'on':''}">🇰🇷 한국 창고 재고<br><small>바로발송 상품</small></button><button type="button" data-agg="pick" class="${AGG==='pick'?'on':''}">국내 포장용<br><small>한국도착(통관) ${pick.length}건</small></button><button type="button" data-agg="all" class="${AGG==='all'?'on':''}">상품별 주문자<br><small>진행 중 ${live.length}건</small></button><button type="button" data-agg="rcv" class="${AGG==='rcv'?'on':''}" style="grid-column:1/-1">📥 입고 대조표<br><small>필요 · 1688 주문 · 입고 · 부족</small></button></div>`;
+  AGGHEAD=h;if(AGG==='buy'||AGG==='kr'||AGG==='rcv'){renderBuy();return}   /* 1688 발주용 = 주문서 기준 오늘 1688 주문 목록 (2026-11-24 합침) */
   if(AGG==='all'){   /* 진행 중(취소·국내발송완료 뺀) 모든 주문의 상품코드별 팩 합계 — 사입 참고용 */
     const m={};live.forEach(o=>o.items.forEach(t=>{const k=t.c||nm(t.n).main;if(!m[k])m[k]={c:t.c,name:nm(t.n).main,pack:packOf(t.unit),q:0,st:{},by:[]};m[k].q+=Number(t.q)||0;m[k].st[o.status]=(m[k].st[o.status]||0)+(Number(t.q)||0)}));
     /* 상품마다 누가 주문했는지·판매 완료인지 (2026-11-25 요청자) — 취소만 빼고 모든 주문, 국내발송완료는 '판매완료' 표시(합계 팩에는 안 넣음) */
@@ -1423,7 +1424,8 @@ function krText(D){const d=new Date();return `[플레이브릿지 한국 창고 
 async function renderBuy(force){
   const m=$('main');
   if(!BUY||force){if(!BUY)m.innerHTML=AGGHEAD+'<div class="spin">불러오는 중…</div>';try{BUY=await call('get1688OrderDashboard',{})}catch(e){m.innerHTML=`<div class="empty">${esc(e.message)}</div>`;return}}
-  if(TAB!=='agg'||(AGG!=='buy'&&AGG!=='kr'))return;
+  if(TAB!=='agg'||(AGG!=='buy'&&AGG!=='kr'&&AGG!=='rcv'))return;
+  if(AGG==='rcv'){renderRcv();return}
   if(AGG==='kr'){m.innerHTML=AGGHEAD+krHtml(BUY.domestic);const c=$('krCp');if(c)c.onclick=()=>copy(krText(BUY.domestic),'한국 창고 재고를 복사했습니다');return}
   const B=BUY,ST=B.stages,c=B.counts,ck=new Set(B.checked),L=B.list.filter(x=>BUYF==='전체'?true:x.status===BUYF);
   const kpi=(lab,val,sub)=>`<div class="kpi"><span>${lab}</span><b>${val}</b><small>${sub}</small></div>`;
@@ -1432,11 +1434,12 @@ async function renderBuy(force){
       <div class="bt88" style="grid-template-columns:1fr 1fr;margin:0 0 8px"><button type="button" class="btn ghost" id="poXl">📄 발주서 엑셀</button><button type="button" class="btn ghost" id="poSave">💾 발주서 드라이브 저장</button><button type="button" class="lnk" id="poSync" style="grid-column:1/-1;justify-self:start">입금확인된 주문 다시 불러오기</button></div>
       <div class="chips" style="margin-bottom:8px">${ST.concat('전체').map(t=>`<button type="button" class="chip${BUYF===t?' on':''}" data-bf="${esc(t)}">${esc(t)} <b>${t==='전체'?B.list.length:B.list.filter(x=>x.status===t).length}</b></button>`).join('')}</div>
       <button type="button" class="btn w ghost" id="bCopy" style="margin-bottom:10px">📋 오늘 발주목록 카톡용 복사 (발주대기 ${c.wait}건)</button>
-      ${L.length?L.map(x=>{const nx=next[x.status];return `<div class="b88c"><div class="t"><span class="tl">${b88Pic(x.pic,'pic88')}<b>${esc(nm(x.name).main)}</b></span><i class="tag88${x.type==='신규소싱'?' new':x.type==='주문연동'?' ok':''}">${esc(x.type==='주문연동'?'주문 '+((x.memo.match(/PO-\d{8}-\d+/)||[''])[0]).slice(-5):x.type)}</i></div>
+      ${L.length?L.map(x=>{const nx=next[x.status];return `<div class="b88c">${dupHtml(x)}<div class="t"><span class="tl">${b88Pic(x.pic,'pic88')}<b>${esc(nm(x.name).main)}</b></span><i class="tag88${x.type==='신규소싱'?' new':x.type==='주문연동'?' ok':''}">${esc(x.type==='주문연동'?'주문 '+((x.memo.match(/PO-\d{8}-\d+/)||[''])[0]).slice(-5):x.type)}</i></div>
         <span class="ps">${esc(x.id)} · ${esc(x.date)} 등록${x.code?` · ${esc(x.code)}`:''}</span>
         <div class="kv"><span>수량</span><span>${x.qty}팩${x.pack?` (${x.qty*x.pack}개)`:''}${x.yuan?` · 개당 ${yuan(x.yuan)}`:''}${b88Sum(x)?` · <b>${yuan(b88Sum(x))}</b>`:''}</span></div>
         ${x.memo?`<div class="kv"><span>옵션</span><span>${esc(x.memo)}</span></div>`:''}
         <div class="kv"><span>상태</span><span><i class="tag88${x.status===ST[3]?' ok':''}">${esc(x.status)}</i>${x.check?` · ${esc(x.check)}`:''}${x.stockNow!=null?` · 지금 재고 ${x.stockNow}팩`:''}</span></div>
+        ${optHtml(x)}
         <div class="bt">${x.link?`<a class="btn ghost" href="${esc(x.link)}" target="_blank" rel="noopener">1688 링크 열기</a>`:'<span></span>'}
           ${x.status===ST[0]?`<button type="button" class="btn ghost" data-bchk="${esc(x.id)}">${x.check==='대표님확인'?'✔ 대표님확인됨':'대표님 확인'}</button>`:'<span></span>'}
           ${nx?`<button type="button" class="btn ${nx[1]==='IN'?'pk':''} w2" data-bnext="${esc(x.id)}" data-to="${esc(nx[1])}">${esc(nx[0])}</button>`:''}
@@ -1468,6 +1471,7 @@ async function renderBuy(force){
   m.querySelectorAll('[data-radd]').forEach(b=>b.onclick=busy(b,async()=>{const q=m.querySelector(`[data-rq="${b.dataset.radd}"]`).value;const r=await call('add1688Order',{code:b.dataset.radd,qty:q,type:'리오더'});BUYF='발주대기';toast(`${r.id} 발주목록에 담았습니다`)}));
   $('bnGo').onclick=busy($('bnGo'),async()=>{const pk=parseInt($('bnPack').value,10),memo=[pk>0?`[${pk}개입]`:'',$('bnMemo').value.trim()].filter(Boolean).join(' ');
     const r=await call('add1688Order',{type:'신규소싱',link:$('bnLink').value.trim(),name:$('bnName').value.trim(),memo,qty:$('bnQty').value,yuan:$('bnYuan').value});BUYF='발주대기';toast(`${r.id} 신규 소싱 품목을 추가했습니다`)});
+  bindOpt(m);
   m.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{BUYF=b.dataset.bf;renderBuy()});
   $('poSync').onclick=()=>busy($('poSync'),async()=>{const r=await call('sync1688FromPaid',{});toast(r.added?`입금확인 주문 ${r.added}줄을 불러왔습니다`:'새로 불러올 주문이 없습니다')})();
   $('poSave').onclick=()=>busy($('poSave'),async()=>{const r=await call('save1688PurchaseOrder',{});toast(`발주서 저장: ${r.name} (${r.lines}품목)`);window.open(r.url,'_blank')})();
@@ -1489,6 +1493,51 @@ async function renderBuy(force){
     busy(b,async()=>{const r=await call('complete1688Inbound',{id:x.id,toImmediate:toImm});
       toast(`창고입고완료${r.stock?` · 재고 ${r.stock.from} → ${r.stock.to}개`:''}${r.switched?' · ⚡ 바로발송 전환':''}${r.note?' · '+r.note:''}`);STK=null})()});
 }
+
+/* ---------- 1688 주문 연결 · 입고 대조표 (2026-12-28 요청자): 발주 한 줄을 옵션(캐릭터·색상)별로. 시트 '1688_옵션별' ---------- */
+let RCVQ='',RCVF='진행';
+const poTag=d=>d.po?`${d.shop||'가게 이름 없음'} (${d.po.slice(-7)})`:(d.shop||'재고용'),mdOf=d=>d?`${+d.slice(5,7)}/${+d.slice(8,10)}`:'';
+function dupHtml(x){const D=x.dup||[];return D.length?`<div class="dup88"><b>⚠ 이미 결제된 수량 있음 — 거래처 몫 확인</b>최근 14일: ${D.map(d=>`<span style="display:block">· ${esc(poTag(d))} <b style="display:inline">${d.q}개</b> <span class="nb">${d.day?mdOf(d.day)+' 결제':'(결제일 안 적음)'}</span></span>`).join('')}</div>`:''}
+function optSum(L){const a={need:0,ord:0,got:0,anyGot:false,noGot:0};L.forEach(o=>{a.need+=o.need||0;a.ord+=o.ord||0;if(o.got==null)a.noGot++;else{a.got+=o.got;a.anyGot=true}});a.short=Math.max(0,a.need-a.got);a.less=Math.max(0,a.need-a.ord);return a}
+function optTr(name,L,cls,short){const a=optSum(L);if(short!=null)a.short=short;return `<tr class="${cls||''}"><td>${esc(name)}</td><td>${a.need}</td><td>${a.ord}</td><td>${a.anyGot?a.got:'<span class="wt">-</span>'}</td><td class="${a.short?(a.anyGot?'sh':'wt'):''}">${a.short}</td></tr>`}
+function optTable(L){const g={};L.forEach(o=>{(g[o.op]=g[o.op]||[]).push(o)});const k=Object.keys(g),a=optSum(L);
+  return `<table class="rt"><tr><th>옵션</th><th>필요</th><th>1688 주문</th><th>입고</th><th>부족</th></tr>${k.map(n=>optTr(n,g[n])).join('')}${k.length>1?optTr('합계',L,'sum',k.reduce((s,n)=>s+optSum(g[n]).short,0)):''}</table>${a.less?`<div class="ps lowp">1688에서 덜 산 수량 ${k.reduce((s,n)=>s+optSum(g[n]).less,0)}개</div>`:''}${a.noGot?`<div class="ps">입고 수량을 아직 안 적은 옵션 ${a.noGot}줄 (오는 중이면 부족으로 보여요)</div>`:''}`}
+const uniqOf=(L,k)=>[...new Set(L.map(o=>o[k]).filter(Boolean))];
+function optHtml(x){if(!x.opts||x.status==='취소')return '';const L=x.opts;
+  if(!L.length)return `<div class="op88"><button type="button" class="btn w ghost" data-opt="${esc(x.id)}">🔗 1688 주문 연결 (옵션별 수량)</button></div>`;
+  const line=(t,k)=>{const v=uniqOf(L,k);return v.length?`<div class="kv"><span>${t}</span><span style="overflow-wrap:anywhere">${v.map(esc).join('<br>')}</span></div>`:''};
+  return `<div class="op88">${line('주문번호','no')}${line('결제일','paid')}${line('중국 운송장','track')}${line('배대지 신청서','form')}${optTable(L)}<button type="button" class="btn w ghost" data-opt="${esc(x.id)}" style="margin-top:8px">✏️ 주문 연결·입고 수량 고치기</button></div>`}
+function bindOpt(m){m.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>optPane(b.dataset.opt))}
+function optPane(id){const x=BUY&&BUY.list.find(y=>y.id===id);if(!x)return;openPo='';let next=x.nextNo||1;
+  const mk=o=>Object.assign({id:`${x.id}#${next++}`,op:'',need:0,ord:null,no:'',paid:'',got:null,track:'',form:''},o||{});
+  let L=x.opts&&x.opts.length?x.opts.map(o=>({...o})):(x.seed||[]).map(mk);
+  const C=[['no','1688 주문번호 (숫자 19자리)','text" inputmode="numeric" maxlength="24'],['paid','1688 결제일','date'],['track','중국 운송장번호','text'],['form','배대지 신청서번호','text']],v=z=>z==null?'':esc(String(z));
+  const row=(o,i)=>`<div class="oprow" data-i="${i}"><label>옵션 (캐릭터·색상)<input data-k="op" value="${v(o.op)}"></label><div class="g3">${[['need','필요'],['ord','1688 주문'],['got','입고']].map(([k,t])=>`<label>${t}<input data-k="${k}" type="text" inputmode="numeric" value="${v(o[k])}"></label>`).join('')}</div>
+    <details><summary>이 옵션만 주문번호·운송장이 다를 때</summary>${C.map(([k,t,ty])=>`<label>${t}<input data-k="${k}" type="${ty}" value="${v(o[k])}"></label>`).join('')}</details>
+    ${L.length>1?`<button type="button" class="lnk" data-del="${i}">이 줄 빼기</button>`:''}</div>`;
+  const draw=()=>{$('pB').innerHTML=`<div class="sec"><h3>${esc(nm(x.name).main)}</h3><div class="ps">${esc(poTag(x))} · ${x.qty}팩${x.pack?` (${x.qty*x.pack}개)`:''} · ${esc(x.code)}</div>${dupHtml(x)}</div>
+    <div class="sec cpform"><h3>모든 옵션에 같이 넣기</h3>${C.map(([k,t,ty])=>{const u=[...new Set(L.map(o=>o[k]||''))];return `<label>${t}<input data-all="${k}" type="${ty}" value="${u.length===1?v(u[0]):''}"${u.length>1?' placeholder="옵션마다 다름"':''}></label>`}).join('')}</div>
+    <div class="sec cpform"><h3>옵션별 수량 <span class="ps" style="display:inline">(단위: 개)</span></h3><div class="ps">같은 옵션을 다른 1688 주문으로 더 샀으면 줄을 추가하고 필요는 0으로 적으세요.</div>${L.map(row).join('')}
+      <button type="button" class="btn w ghost" id="opAdd" style="margin-top:10px">+ 옵션 줄 추가</button><button type="button" class="btn w pk" id="opSave" style="margin-top:10px">저장</button></div>`;
+    const B=$('pB');
+    B.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{L[+e.closest('[data-i]').dataset.i][e.dataset.k]=e.value});
+    B.querySelectorAll('[data-all]').forEach(e=>e.oninput=()=>{const k=e.dataset.all;L.forEach(o=>o[k]=e.value);B.querySelectorAll(`[data-k="${k}"]`).forEach(z=>z.value=e.value)});
+    B.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.del,1);draw()});
+    $('opAdd').onclick=()=>{const a=L[0]||{};L.push(mk({no:a.no,paid:a.paid,track:a.track,form:a.form}));draw()};
+    $('opSave').onclick=async e=>{const b=e.target;b.disabled=true;try{await call('save1688Opts',{id:x.id,rows:L});toast('저장했습니다');closePane();await renderBuy(true)}catch(z){toast(z.message);b.disabled=false}}};
+  $('pT').innerHTML='🔗 1688 주문 연결';draw();openPane();$('pB').scrollTop=0}
+/* 상품코드별로 묶고 그 안에서 옵션별로 합침. 검색어에 맞는 줄만 더하므로 1688 주문번호·신청서번호로 찾으면 그 주문만의 부족이 나옴 */
+function renderRcv(){const m=$('main'),ALL=(BUY.list||[]).filter(x=>x.status!=='취소'),none=ALL.filter(x=>x.status!=='창고입고완료'&&!(x.opts||[]).length).length;
+  m.innerHTML=`${AGGHEAD}<div class="sbox" style="margin:0 0 8px"><input id="rcQ" type="search" placeholder="1688 주문번호·PO·가게·상품·신청서번호" aria-label="입고 대조 검색" value="${esc(RCVQ)}"></div>
+    <div class="chips" style="margin-bottom:8px">${['진행','부족만','전체'].map(t=>`<button type="button" class="chip${RCVF===t?' on':''}" data-rf="${t}">${t==='진행'?'진행 중':t}</button>`).join('')}</div>
+    <div class="ps" style="margin-bottom:8px">부족 = 필요 − 입고${none?` · 아직 옵션별로 안 적은 발주 ${none}건은 '오늘 1688 발주'에서 연결하세요`:''}</div><div id="rcL"></div>`;
+  const list=()=>{const w=RCVQ.trim().toLowerCase().split(/\s+/).filter(Boolean),g={};
+    ALL.filter(x=>RCVF==='전체'||x.status!=='창고입고완료').forEach(x=>(x.opts||[]).forEach(o=>{const t=[x.name,x.code,x.po,x.shop,o.op,o.no,o.track,o.form].join(' ').toLowerCase();if(!w.every(q=>t.includes(q)))return;
+      const k=x.code||x.name,a=g[k]||(g[k]={x,L:[],by:{}});a.L.push(o);(a.by[x.id]=a.by[x.id]||{x,L:[]}).L.push(o)}));
+    const G=Object.values(g).filter(a=>{if(RCVF!=='부족만')return true;const b={};a.L.forEach(o=>(b[o.op]=b[o.op]||[]).push(o));return Object.values(b).some(l=>optSum(l).short)});
+    $('rcL').innerHTML=G.length?G.map(a=>`<div class="b88c"><div class="t"><span class="tl">${b88Pic(a.x.pic,'pic88')}<b>${esc(nm(a.x.name).main)}</b></span></div>${optTable(a.L)}
+      ${Object.values(a.by).map(b=>{const s=optSum(b.L);return `<div class="kv" style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><span>${esc(poTag(b.x))}<span class="ps">필요 ${s.need} · 주문 ${s.ord} · 입고 ${s.anyGot?s.got:'-'}</span></span><span><button type="button" class="lnk" data-opt="${esc(b.x.id)}">고치기</button></span></div>`}).join('')}</div>`).join(''):'<div class="empty">맞는 내용이 없습니다</div>';bindOpt($('rcL'))};
+  $('rcQ').oninput=e=>{RCVQ=e.target.value;list()};m.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{RCVF=b.dataset.rf;renderRcv()});list()}
 
 /* ---------- 🧾 세금계산서 월말 정산 (2026-11-24): 월별 대상·거래처별 월합계/건별·누락 정보 보완·홈택스 일괄발급 엑셀·발행완료 ---------- */
 let TAXD=null,TAXYM='',TAXF='발행대기',TAXV='grp',TAXDAY='';const TAXSEL=new Set();
