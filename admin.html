@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='79844f90c7';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='7588097d82';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1498,8 +1498,8 @@ async function renderBuy(force){
 let RCVQ='',RCVF='진행';
 const poTag=d=>d.po?`${d.shop||'가게 이름 없음'} (${d.po.slice(-7)})`:(d.shop||'재고용'),mdOf=d=>d?`${+d.slice(5,7)}/${+d.slice(8,10)}`:'';
 function dupHtml(x){const D=x.dup||[];return D.length?`<div class="dup88"><b>⚠ 이미 결제된 수량 있음 — 거래처 몫 확인</b>최근 14일: ${D.map(d=>`<span style="display:block">· ${esc(poTag(d))} <b style="display:inline">${d.q}개</b> <span class="nb">${d.day?mdOf(d.day)+' 결제':'(결제일 안 적음)'}</span></span>`).join('')}</div>`:''}
-function optSum(L){const a={need:0,ord:0,got:0,anyGot:false,noGot:0};L.forEach(o=>{a.need+=o.need||0;a.ord+=o.ord||0;if(o.got==null)a.noGot++;else{a.got+=o.got;a.anyGot=true}});a.short=Math.max(0,a.need-a.got);a.less=Math.max(0,a.need-a.ord);return a}
-function optTr(name,L,cls,short){const a=optSum(L);if(short!=null)a.short=short;return `<tr class="${cls||''}"><td>${esc(name)}</td><td>${a.need}</td><td>${a.ord}</td><td>${a.anyGot?a.got:'<span class="wt">-</span>'}</td><td class="${a.short?(a.anyGot?'sh':'wt'):''}">${a.short}</td></tr>`}
+function optSum(L){const a={need:0,ord:0,got:0,anyGot:false,noGot:0,anyOrd:false,noOrd:0};L.forEach(o=>{a.need+=o.need||0;if(o.ord==null)a.noOrd++;else{a.ord+=o.ord;a.anyOrd=true}if(o.got==null)a.noGot++;else{a.got+=o.got;a.anyGot=true}});a.short=Math.max(0,a.need-a.got);a.less=a.noOrd?0:Math.max(0,a.need-a.ord);return a}
+function optTr(name,L,cls,short){const a=optSum(L);if(short!=null)a.short=short;return `<tr class="${cls||''}"><td>${esc(name)}</td><td>${a.need}</td><td>${a.anyOrd?a.ord:'<span class="wt">-</span>'}</td><td>${a.anyGot?a.got:'<span class="wt">-</span>'}</td><td class="${a.short?(a.anyGot?'sh':'wt'):''}">${a.short}</td></tr>`}
 function optTable(L){const g={};L.forEach(o=>{(g[o.op]=g[o.op]||[]).push(o)});const k=Object.keys(g),a=optSum(L);
   return `<table class="rt"><tr><th>옵션</th><th>필요</th><th>1688 주문</th><th>입고</th><th>부족</th></tr>${k.map(n=>optTr(n,g[n])).join('')}${k.length>1?optTr('합계',L,'sum',k.reduce((s,n)=>s+optSum(g[n]).short,0)):''}</table>${a.less?`<div class="ps lowp">1688에서 덜 산 수량 ${k.reduce((s,n)=>s+optSum(g[n]).less,0)}개</div>`:''}${a.noGot?`<div class="ps">입고 수량을 아직 안 적은 옵션 ${a.noGot}줄 (오는 중이면 부족으로 보여요)</div>`:''}`}
 const uniqOf=(L,k)=>[...new Set(L.map(o=>o[k]).filter(Boolean))];
@@ -1536,7 +1536,7 @@ function renderRcv(){const m=$('main'),ALL=(BUY.list||[]).filter(x=>x.status!=='
       const k=x.code||x.name,a=g[k]||(g[k]={x,L:[],by:{}});a.L.push(o);(a.by[x.id]=a.by[x.id]||{x,L:[]}).L.push(o)}));
     const G=Object.values(g).filter(a=>{if(RCVF!=='부족만')return true;const b={};a.L.forEach(o=>(b[o.op]=b[o.op]||[]).push(o));return Object.values(b).some(l=>optSum(l).short)});
     $('rcL').innerHTML=G.length?G.map(a=>`<div class="b88c"><div class="t"><span class="tl">${b88Pic(a.x.pic,'pic88')}<b>${esc(nm(a.x.name).main)}</b></span></div>${optTable(a.L)}
-      ${Object.values(a.by).map(b=>{const s=optSum(b.L);return `<div class="kv" style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><span>${esc(poTag(b.x))}<span class="ps">필요 ${s.need} · 주문 ${s.ord} · 입고 ${s.anyGot?s.got:'-'}</span></span><span><button type="button" class="lnk" data-opt="${esc(b.x.id)}">고치기</button></span></div>`}).join('')}</div>`).join(''):'<div class="empty">맞는 내용이 없습니다</div>';bindOpt($('rcL'))};
+      ${Object.values(a.by).map(b=>{const s=optSum(b.L);return `<div class="kv" style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><span>${esc(poTag(b.x))}<span class="ps">필요 ${s.need} · 주문 ${s.anyOrd?s.ord:'-'} · 입고 ${s.anyGot?s.got:'-'}</span></span><span><button type="button" class="lnk" data-opt="${esc(b.x.id)}">고치기</button></span></div>`}).join('')}</div>`).join(''):'<div class="empty">맞는 내용이 없습니다</div>';bindOpt($('rcL'))};
   $('rcQ').oninput=e=>{RCVQ=e.target.value;list()};m.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{RCVF=b.dataset.rf;renderRcv()});list()}
 
 /* ---------- 🧾 세금계산서 월말 정산 (2026-11-24): 월별 대상·거래처별 월합계/건별·누락 정보 보완·홈택스 일괄발급 엑셀·발행완료 ---------- */
