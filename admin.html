@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='937a064f04';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='6915515614';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -258,6 +258,66 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 .opi{display:flex;gap:8px;align-items:center;margin:6px 0;line-height:1.35}.opi .pic88{flex:none}
 .inb{position:fixed;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;width:min(380px,calc(100vw - 24px));display:flex;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px;box-shadow:0 4px 16px rgba(0,0,0,.18)}.inb input{flex:1;min-width:0;min-height:44px;border:0;font:inherit;font-size:16px;padding:0 8px}.inb .btn{min-height:44px;padding:0 14px}
 .byr.done{background:#effaf1;border-color:#bfe8c8}.byr.done .bt{color:#1a7f37;font-weight:800}
+#opsTop,#safeBar{display:none}
+/* 🖥 PC 전용 (2026-12-29 요청자) — 1024px 미만(폰)에는 아무 영향 없음 */
+@media(min-width:1024px){
+:root{--bg:#f1f4f9;--ink:#1f2937;--sub:#5b6678;--line:#dde4ee;--pk:#2563c9;--pk2:#e4edfb;--soft:#eef2f8}
+body{font-size:14px;line-height:1.45;padding-bottom:48px}
+header{background:#fff;padding:0;box-shadow:0 1px 0 var(--line)}
+.top{background:#1c2b41;padding:0 20px;height:52px}.top h1{color:#fff;font-size:17px}.top h1 small{color:#b9c4d6;margin-left:8px}
+.top .ib{min-height:34px;padding:0 12px;display:inline-flex;align-items:center;background:#2b3d58;border:1px solid #43577a;color:#fff!important;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none}
+.sub{display:flex;gap:4px;margin:0;padding:0 16px}.sub br{display:none}
+.sub button,.sub button.on{min-height:44px;padding:0 16px;background:none;border-radius:0;border-bottom:3px solid transparent;font-size:15px;font-weight:700;color:var(--sub)}.sub button:hover{color:var(--ink)}.sub button.on{color:var(--pk);border-bottom-color:var(--pk);font-weight:900}
+#opsN{position:static;display:inline-block;margin-left:6px}
+.bar{margin:0;padding:8px 20px;display:flex;gap:12px;align-items:center;border-top:1px solid var(--line)}.bar .chips{flex:1;flex-wrap:wrap;overflow:visible;padding:0}.bar .sbox{flex:0 0 300px;margin:0}.sbox input{min-height:36px;border-width:1px;border-radius:8px;font-size:14px}
+.chip{min-height:30px;border-width:1px;font-size:13px;padding:0 10px}
+main{padding:14px 20px}
+.tb3{display:flex;gap:8px;padding:12px 20px 0}.tb3 .btn{min-height:34px;padding:0 14px;font-size:13px;border-radius:8px;background:#fff;color:var(--ink);border:1px solid #c3cddd}.tb3 .btn.pk{background:var(--pk);color:#fff;border-color:var(--pk)}
+#adminStats{padding:10px 20px 0;gap:10px}.ast{border-width:1px;padding:8px 14px}.ast span,.ast small{font-size:12px}.ast b{font-size:20px}
+#lateTop,#lgTop{width:calc(100% - 40px);margin:10px 20px 0}
+.btn{min-height:36px;border-radius:8px;font-size:14px;font-weight:700}.btn.ghost{border:1px solid #b8c3d4}
+.sec{border-width:1px;border-radius:10px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,35,60,.05)}.sec h3{font-size:16px}
+.ps{font-size:12.5px}
+/* 표 */
+.pct table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#fff}.pct th{position:sticky;top:0;z-index:2;background:#e9eef6;text-align:left;font-size:12.5px;font-weight:800;color:var(--sub);padding:8px 10px;white-space:nowrap}
+.pct td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.5px}.pct .r{text-align:right}.pct tr.late td:first-child{box-shadow:inset 4px 0 #e6a417}.pct tr.cx td{background:#fdf3f2;color:#8b8f99}
+body[data-t=ord] .pct{border:1px solid var(--line);border-radius:10px}body[data-t=ord] .pct th{top:var(--hh,150px)}body[data-t=ord] tbody tr{cursor:pointer}body[data-t=ord] tbody tr:hover td{background:#f3f7fd}
+.pcn{border:0;background:none;padding:0;font-size:15px;font-weight:900;text-align:left}.pcn:hover{text-decoration:underline}.pcl{display:block;margin-top:4px;font-size:12px;font-weight:800;color:#a15c00}
+.pci>div{display:flex;gap:8px;align-items:center;margin-bottom:4px;line-height:1.3}.pci>div>span:not(.pic){flex:1;min-width:0}.pci .pic{flex:none;width:32px;height:32px;border-radius:6px;background:#eef1f6 center/cover no-repeat}.pci b{flex:none}.pci small{color:var(--sub)}
+.pcm{margin-top:3px;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pcm.y{background:#fff3cf;border-radius:6px;padding:2px 6px;font-weight:700}.pcm.g{color:var(--ok);font-weight:700}
+.pct .next{flex-direction:column;padding:0;margin-bottom:5px}.pct .next button{flex:none;width:100%;min-height:32px;font-size:13px;border-radius:7px}.pct .next .wstep{min-height:32px}.pct .next .wstep .ws-main,.pct .next .wstep.s0 .ws-main{font-size:13px}
+.pcb{display:flex;gap:6px;justify-content:flex-end}td.pcb{display:table-cell;white-space:nowrap;text-align:right}.pcb .btn{min-height:30px;padding:0 11px;font-size:13px}td.pcb .btn+.btn{margin-left:6px}.pcd{overflow-wrap:anywhere}.pcd s{color:#7b8494}.pcd b{color:#0b6b3f}
+.pic88{width:38px;height:38px;border-radius:7px}
+/* 오늘확인: 왼쪽 좁은 할 일·메모 | 오른쪽 넓은 표 하나 (12/29 요청자: 4분할 안 함) */
+body[data-t=ops] .opsb{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start;padding:0}.oL>*,.oV>*{margin:0 0 12px!important}.oL{display:flex;flex-direction:column}.oS{order:0}.oL .inb{order:1}.oM{order:2}.oV>.cbadge{display:none}
+.oT{display:flex;gap:8px;align-items:center;align-self:start}.oT>button[role]{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;font-weight:800;color:var(--sub)}.oT>button[role] b{margin-left:4px}.oT>button.on[role]{background:var(--pk);border-color:var(--pk);color:#fff}
+.oE>h3{display:none}.oCh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.oCh .chips{padding:0}body[data-t=ops] .pct th{top:97px}
+.pgr{height:8px;border-radius:9px;background:#e3e9f2;overflow:hidden;margin:2px 0 4px}.pgr i{display:block;height:100%;background:var(--pk)}.oS .pgr+.ps{margin-bottom:8px}
+.cadd{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.cadd select,.cadd input,.rpo select,.rpo input[type=number]{min-height:36px;border:1px solid #b8c3d4;border-radius:8px;padding:0 10px;background:#fff}.cadd input[name=no]{width:200px}.oC .cadd .btn{margin:0}
+.rpm{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.rpm h3{margin:0 0 8px}.rpo{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.rpo input[type=number]{width:62px}.rpm .btn{margin-top:8px}
+.oR .b88c .bt{display:flex}.oM .opi{font-size:13px;margin:4px 0}.oM .pic88{width:28px;height:28px}.oM .dfr{font-size:13.5px}
+#opsTop{display:flex;gap:6px;flex:none;margin-right:8px}#opsTop button{min-height:32px;padding:0 12px;border:1px solid #43577a;border-radius:8px;background:none;color:#e6ecf6;font-size:13px;font-weight:700}#opsTop .ok{background:#1f6b46;border-color:#1f6b46;color:#fff}#opsTop .bad{background:#c0263e;border-color:#c0263e;color:#fff}
+#safeBar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:7px 20px;background:#e9eef6;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;font-weight:700}
+/* 1688: 왼쪽 메뉴 + 오른쪽 여러 칸 */
+body[data-t=agg] main{padding-left:236px;min-height:80vh}body[data-t=agg] main>.seg:first-child{position:fixed;left:20px;top:111px;width:200px;display:flex;flex-direction:column;gap:4px}
+body[data-t=agg] main>.seg:first-child button{min-height:46px;border:1px solid transparent;border-radius:8px;background:none;text-align:left;padding:5px 12px;font-size:14px}body[data-t=agg] main>.seg:first-child button:hover{background:#e4eaf4}body[data-t=agg] main>.seg:first-child button.on{background:var(--pk);color:#fff}
+.b88c{border-width:1px;border-radius:10px;padding:12px;margin:0}body[data-t=agg] main:has(>.b88c),.sec:has(>.b88c),#rcL{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:start}body[data-t=agg] main:has(>.b88c)>:not(.b88c),.sec:has(>.b88c)>:not(.b88c),#rcL>:not(.b88c){grid-column:1/-1;margin-bottom:0!important}
+.sec>div[data-sk]{break-inside:avoid}.sec:has(>div[data-sk]){columns:2;column-gap:32px}.sec:has(>div[data-sk])>h3,.sec:has(>div[data-sk])>.sbox{column-span:all}
+.b88c .bt .btn{min-height:34px;font-size:13px}.bt88 .btn{min-height:38px}.need88>.bt88{grid-template-columns:1fr 1fr}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi{border-width:1px}
+.need88{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.need88>:not(.b88r){grid-column:1/-1}.need88 .b88r:last-of-type{border-bottom:1px solid var(--line)}
+body[data-t=sta] main{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}body[data-t=sta] main>:not(.sec),body[data-t=sta] main>.sec:has(.bars){grid-column:1/-1}
+.oC details{margin-top:12px}.oC summary{cursor:pointer;font-weight:700;color:var(--sub)}.oC details .btn{margin-top:10px}.pcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 16px;margin-top:8px}
+.blk{border-width:1px;border-radius:8px;border-left:4px solid #c3cddd;padding:9px 10px}.blk.now{border-color:var(--pk);box-shadow:none;background:#eaf2fe}.blk.done{border-left-color:#2f9e62;background:#eefaf3;opacity:1}.blk.sel{background:#eaf2fe}.blk input{width:18px;height:18px}.blk b{font-size:14.5px}.bn{font-size:12.5px;padding:2px 8px}
+.opsb .inb{position:static;width:auto;border:1px solid var(--line);border-radius:10px;box-shadow:none}.opsb .inb input{min-height:36px;font-size:14px}.opsb .inb .btn{min-height:36px}
+.exr{display:grid;grid-template-columns:128px minmax(0,1.25fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;margin-bottom:6px;border:1px solid #f0dfb0;border-left:4px solid #e6a417;border-radius:8px;background:#fffbef}.exr.l0{border-color:#f1c4c0;border-left-color:#d23b30;background:#fff3f2}.exr.l2{border-color:#cfe6d8;border-left-color:#2f9e62;background:#f6fbf8}.exr .tag88{background:none;padding:0;color:inherit}.exr .tag88{justify-self:start}.exr .opi{margin:0}.opi .ps{font-weight:500}.exi{display:flex;flex-wrap:wrap;gap:2px 14px}.exi .opi{margin-top:4px;font-size:13px}.exi .pic88{width:28px;height:28px}
+.rpz{font-size:13.5px;border-radius:8px}.oR .dfr{font-size:13.5px}
+/* 상세창: 오른쪽에 세로로 꽉 차게 */
+#pane{align-items:stretch;justify-content:flex-end;background:rgba(20,30,50,.35)}#pane .sheet{max-width:640px;max-height:none;height:100%;border-radius:0}
+}
+@media(min-width:1024px){.no2{display:none}.pct td .badge{padding:3px 8px;font-size:12.5px}body[data-t=ord] .pct td:nth-child(2){white-space:nowrap}.pck{text-align:center!important;cursor:default}.pck input{width:17px;height:17px}.pct th button{border:0;background:none;padding:0;font-weight:800;color:inherit}.pct th button:hover{color:var(--pk)}.pct th i{font-style:normal;opacity:.45}.pct tr.on td{background:#e6effd!important}.obar{position:sticky;bottom:42px;z-index:6;display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 16px;background:#1c2b41;color:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(15,25,45,.3)}.obar b{font-size:16px}.obar .sp{flex:1}.obar .ps{color:#c6d0e0}body[data-t=ord] .pct .pcl{white-space:normal}
+.txact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.txact>h3,.txact>label,.txact>.ps{grid-column:1/-1;margin:0}.txact>label input{max-width:240px;min-height:36px!important;font-size:14px!important}.txbar{display:flex;gap:12px}.txbar select{flex:0 0 160px}.txbar .seg{flex:0 0 380px}.txbar .seg button{min-height:40px}}
+@media(min-width:1024px) and (max-width:1365px){body{zoom:.86}.cn,.oC .nw{display:none}.no2{display:block}}
 </style>
 </head>
 <body>
@@ -273,7 +333,7 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 
 <div id="app" hidden>
   <header>
-    <div class="top"><h1>주문 관리 <small id="upd"></small></h1><button class="ib" id="cpnBtn" type="button" hidden>🎟 할인 코드</button><button class="ib" id="mcBtn" type="button">💰 마진 계산</button><button class="ib" id="reload" type="button">새로고침</button><a class="ib" id="shop" href="https://playbridge.io.kr/" style="text-decoration:none;color:var(--ink);display:inline-flex;align-items:center">쇼핑몰</a></div>
+    <div class="top"><h1>주문 관리 <small id="upd"></small></h1><span id="opsTop"></span><button class="ib" id="cpnBtn" type="button" hidden>🎟 할인 코드</button><button class="ib" id="mcBtn" type="button">💰 마진 계산</button><button class="ib" id="reload" type="button">새로고침</button><a class="ib" id="shop" href="https://playbridge.io.kr/" style="text-decoration:none;color:var(--ink);display:inline-flex;align-items:center">쇼핑몰</a></div>
     <div class="sub" role="tablist">
       <button type="button" data-tab="ops">오늘확인<i id="opsN" hidden></i></button>
       <button type="button" data-tab="ord" class="on">주문진행</button>
@@ -292,6 +352,7 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
   <section id="adminStats" aria-label="주문 요약" hidden></section>
   <button type="button" id="lateTop" class="lgbar" hidden></button><button type="button" id="lgTop" class="lgbar" hidden></button>
   <main id="main"><div class="spin">불러오는 중…</div></main>
+  <div id="safeBar">🔒 결제 · 주문 취소 · 수령확인 · 판매자 메시지 전송 · 택배 접수는 자동으로 하지 않아요. 여기서는 확인·복사·기록만 해요</div>
 </div>
 
 <div id="pane" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="ph"><h2 id="pT"></h2><button class="x" type="button" id="pX" aria-label="닫기">×</button></div><div class="pb" id="pB"></div></div></div>
@@ -462,11 +523,40 @@ function card(o){
       ${o.invoice?`<div class="inv">🚚 ${esc(o.courier)} ${invList(o).length>1?`<b>운송장 ${invList(o).length}개</b> `:''}${esc(o.invoice)}</div>`:''}
     </button>${nextBtn}</article>`;
 }
+/* 🖥 PC(1024px 이상) 전용 배치 (2026-12-29 요청자: 폰 화면을 늘리지 말고 PC에 맞게, 정보는 많이) — 버튼은 폰과 같은 data-… 라서 하는 일이 같음 */
+const PC=matchMedia('(min-width:1024px)');PC.addEventListener('change',()=>{if(S&&!$('app').hidden)render()});
+/* 정렬·여러 건 선택 (12/29 요청자: 외부 쇼핑몰 관리자 화면 참고). 선택은 지금 보이는 주문만 — 필터를 바꾸면 안 보이는 건 빠짐 */
+const OSEL=new Set();let OSRT={k:'',d:1};
+const ordLamp=o=>{const i=sIdx(o.status);return o.status===CANCEL||i===5?3:late(o)||(!o.card&&o.pay==='입금대기'&&unpaidDays(o)>=2)?0:i===1||i===4?1:2};
+const OSK={lamp:ordLamp,ts:o=>-(Number(o.ts)||0),shop:o=>o.shop||'',total:o=>-(Number(o.total)||0)};
+const ordSort=L=>{const f=OSK[OSRT.k];return f?L.slice().sort((a,b)=>{const x=f(a),y=f(b);return (typeof x==='string'?x.localeCompare(y,'ko'):x-y)*OSRT.d}):L};
+function ordTable(L){const V=new Set(L.map(o=>o.po));[...OSEL].forEach(x=>V.has(x)||OSEL.delete(x));
+  const th=(k,t,c)=>`<th${c?' class="r"':''} aria-sort="${OSRT.k===k?(OSRT.d>0?'ascending':'descending'):'none'}"><button type="button" data-os="${k}">${t}${OSRT.k===k?(OSRT.d>0?' ▲':' ▼'):' <i>↕</i>'}</button></th>`;
+  return `<div class="pct"><table><colgroup><col style="width:40px"><col style="width:164px"><col style="width:118px"><col style="width:15%"><col><col style="width:104px"><col style="width:18%"><col style="width:160px"></colgroup><thead><tr><th class="pck"><input type="checkbox" data-oa aria-label="보이는 주문 모두 선택"${L.length&&OSEL.size===L.length?' checked':''}></th>${th('lamp','상태')}${th('ts','발주번호')}${th('shop','거래처')}<th>상품</th>${th('total','금액',1)}<th>표시·메모</th><th>다음 할 일</th></tr></thead><tbody>${ordSort(L).map(ordRowPc).join('')}</tbody></table></div>${ordBar()}`}
+function ordBar(){const W=S.orders.filter(o=>OSEL.has(o.po));if(!W.length)return '';const i=sIdx(W[0].status),same=W.every(o=>o.status===W[0].status);
+  return `<div class="obar" role="region" aria-label="선택한 주문"><b>${W.length}건 선택</b><span>총 ${nq(W.reduce((a,o)=>a+(Number(o.packs)||0),0))}팩 · ${won(W.reduce((a,o)=>a+(Number(o.total)||0),0))}</span><span class="sp"></span><button type="button" class="btn ghost" data-ob="copy">목록 복사</button>${same&&i>=0&&i<4?`<button type="button" class="btn pk" data-ob="next">${W.length}건 ${esc(STAGES[i+1])}(으)로</button>`:`<span class="ps">${same?(i===4?'국내 송장은 한 건씩 입력해요':''):'같은 단계끼리 고르면 한 번에 넘길 수 있어요'}</span>`}<button type="button" class="btn ghost" data-ob="off">선택 풀기</button></div>`}
+async function ordBulk(k,b){const W=S.orders.filter(o=>OSEL.has(o.po));if(k==='off'){OSEL.clear();renderOrders();return}
+  if(k==='copy'){copy(W.map(o=>`${o.shop} (${o.po.slice(3)}) ${stLab(o,o.status)} · ${o.items.map(t=>nm(t.n).main+' '+qL(t)).join(', ')} · ${won(o.total)}`).join('\n'),`${W.length}건을 복사했습니다`);return}
+  const to=STAGES[sIdx(W[0].status)+1];if(!confirm(`${W.length}건을 '${to}'(으)로 바꿀까요?\n\n${W.map(o=>`${o.shop} (${o.po.slice(3)}) ${won(o.total)}`).join('\n')}`))return;
+  document.querySelectorAll('.obar button').forEach(x=>x.disabled=true);const bad=[];let n=0;
+  for(const o of W){b.textContent=`${++n}/${W.length} 저장 중…`;try{const r=await call('adminUpdateStatus',{po:o.po,status:to});putOrder(r.order);OSEL.delete(o.po)}catch(e){bad.push(`${o.shop}: ${e.message}`)}}
+  render();toast(bad.length?`${W.length-bad.length}건 완료 · ${bad.length}건은 못 바꿨어요 (${bad[0]})`:`${W.length}건을 '${to}'(으)로 바꿨습니다`)}
+document.addEventListener('change',e=>{const c=e.target;if(c.dataset.oc){c.checked?OSEL.add(c.dataset.oc):OSEL.delete(c.dataset.oc)}else if('oa' in c.dataset){const L=S.orders.filter(match);OSEL.clear();if(c.checked)L.forEach(o=>OSEL.add(o.po))}else return;renderOrders()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-os],[data-ob]');if(!t)return;if(t.dataset.ob){ordBulk(t.dataset.ob,t);return}const k=t.dataset.os;OSRT=OSRT.k!==k?{k,d:1}:OSRT.d>0?{k,d:-1}:{k:'',d:1};renderOrders()});
+function ordRowPc(o){const i=sIdx(o.status),cx=o.status===CANCEL,lt=late(o),dn=unpaidDays(o),ol=ordLamp(o),am=(o.adminMemo||'').split('\n').filter(l=>l.trim()&&l.trim()!==BIZRQ&&l.trim()!==MAILOK).pop(),n=ordNo(o);
+  const fl=(cx?'':shipB(o))+(n===1?'<span class="fl newc">첫주문</span>':'')+(PCV(o)?'<span class="fl warn">개인통관 전환</span>':'')+(PPX(o)&&!cx?'<span class="fl warn">부분 취소</span>':'')+(o.card?`<span class="fl cardp">법인카드${o.payLink?' · 링크 저장됨':''}</span>`:'')+(o.pgType==='PG_CARD'?`<span class="fl cardp">카드PG · ${esc(o.pgStatus||'')}</span>`:'')+(o.route==='카톡'?'<span class="fl kk">카톡</span>':'')+(o.coupon?`<span class="fl cp">${esc(o.coupon)}</span>`:'')+(o.partial?'<span class="fl red">부분발송</span>':'')+(!o.card&&o.pay==='입금대기'&&(dn>=2||i>0)?`<span class="fl warn">미입금${dn?' D+'+dn:''}${i>0?' · 선발주':''}</span>`:'');
+  return `<tr class="${cx?'cx':lt?'late':''}${OSEL.has(o.po)?' on':''}" data-open="${esc(o.po)}"><td class="pck"><input type="checkbox" data-oc="${esc(o.po)}"${OSEL.has(o.po)?' checked':''} aria-label="${esc(o.shop||o.po)} 선택"></td><td>${ol>2?'':lamp(ol,['늦어짐 · 지금 바로','우리가 할 차례 · 오늘 안에','기다리는 중'][ol])} <span class="badge ${bCls(o.status)}">${esc(stLab(o,o.status))}</span>${lt?`<span class="pcl">${lt.map(esc).join(' · ')}</span>`:''}</td>
+    <td><b>${esc(o.po.slice(3))}</b><span class="ps">${esc(o.date)}${o.changedAt?`<br>변경 ${esc(o.changedAt)}`:''}</span></td>
+    <td><button type="button" class="pcn" data-open="${esc(o.po)}">${esc(o.shop||'-')}</button><span class="ps">${esc(o.who||'-')}${o.addr?' · '+esc(shortAddr(o.addr)):''}${o.tel?'<br>'+esc(String(o.tel).replace(/\D/g,'').replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3')):''}</span></td>
+    <td class="pci">${o.items.slice(0,3).map(t=>`<div>${picH(t)}<span>${esc(nm(t.n).main)}${nm(t.n).op?` <small>${esc(nm(t.n).op)}</small>`:''}</span><b>${qL(t)}</b></div>`).join('')}${o.items.length>3?`<span class="ps">외 ${o.items.length-3}종 더</span>`:''}</td>
+    <td class="r"><b>${won(o.total)}</b><span class="ps">총 ${nq(o.packs)}팩</span></td>
+    <td>${fl?`<div class="flags">${fl}</div>`:''}${o.clientNote&&!cx?`<div class="pcm y">${esc(o.clientNote)}</div>`:''}${o.memo?`<div class="pcm" title="${esc(o.memo)}">요청: ${esc(o.memo)}</div>`:''}${o.taxGot?`<div class="tgs">${taxB(o)}</div>`:''}${am?`<div class="pcm" title="${esc(am)}">메모: ${esc(am)}</div>`:''}${o.invoice?`<div class="pcm g">${esc(o.courier)} ${esc(o.invoice)}</div>`:''}</td>
+    <td><div class="next">${i>=0&&i<5?`<button type="button" class="n${i} nmain" data-next="${esc(o.po)}">${o.card&&i===0?'카드 결제 완료':NEXT_LABEL[i]}</button>`:''}${wsBtn(o)}</div>${cx?'':`<span class="fl pos${o.poSent?' on':''}" data-posent="${esc(o.po)}" role="button" tabindex="0">발주서 ${o.poSent?'전송됨':'미전송'}</span>`}</td></tr>`}
 function renderOrders(){
   chips();
   const L=S.orders.filter(match);
   const nL=S.orders.filter(late).length;
-  $('main').innerHTML=(F==='전체'&&nL?`<button type="button" class="lgbar" id="lateIn" style="width:100%;margin:0 0 8px">⏰ 2일 넘게 처리 안 된 주문 ${nL}건 ›</button>`:'')+(L.length?L.map(card).join(''):`<div class="empty">${Q?'검색 결과가 없습니다':esc(STATF?STAT_LAB[STATF]:F)+' 주문이 없습니다'}</div>`);
+  $('main').innerHTML=(F==='전체'&&nL?`<button type="button" class="lgbar" id="lateIn" style="width:100%;margin:0 0 8px">⏰ 2일 넘게 처리 안 된 주문 ${nL}건 ›</button>`:'')+(L.length?(PC.matches?ordTable(L):L.map(card).join('')):`<div class="empty">${Q?'검색 결과가 없습니다':esc(STATF?STAT_LAB[STATF]:F)+' 주문이 없습니다'}</div>`);
 }
 
 /* 체크박스 모양 (2026-11-25 요청자 '체크하는 건지 모르겠다'): 빈 네모 + '카톡방 개설' ↔ 초록 네모 ✓ + '카톡방 개설완료' */
@@ -1087,7 +1177,7 @@ function render(){
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB));
   {const n=S.orders.filter(late).length,b=$('lateTop');b.hidden=!(n&&TAB!=='ord');if(n)b.textContent=`⏰ 2일 넘게 처리 안 된 주문 ${n}건 ›`}   // 다른 탭에서도 파란 띠 (12/02)
   {const n=lgLate().length,b=$('lgTop');b.hidden=!n;if(n)b.textContent=`💰 약속일 지난 미수금 ${n}건 · ${won(lgLate().reduce((a,x)=>a+x.amount,0))} ›`}
-  opsBadge();
+  document.body.dataset.t=TAB;document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');opsBadge();
   if(TAB==='ops')renderOps();else if(TAB==='ord')renderOrders();else if(TAB==='agg')renderAgg();else if(TAB==='sta')renderSta();else if(TAB==='cpn')renderCpn();else if(TAB==='po')renderPo();else renderTax();
 }
 
@@ -1619,51 +1709,85 @@ function renderRcv(){const m=$('main'),ALL=(BUY.list||[]).filter(x=>x.status!=='
 
 /* ---------- 📋 오늘 확인할 것 (2026-12-29 요청자): 스케줄보드 · 수집 대기 반영 · 예외 · 답장 초안 · 한 줄 메모.
    표시·복사·1클릭 반영까지만 — 결제·취소·수령확인·메시지 전송·접수는 사람이 그 사이트에서 ---------- */
-const OPW2={'부족':'실제로 센 수량이 모자라요 → 판매자에게 확인','중복 SKU':'얼마 전에 이미 산 상품이에요 → 또 사기 전에 확인','운송장 중복':'같은 운송장이 신청서 2개에 있어요 → 한쪽에서 빼기','신청서번호 누락':'결제했는데 배대지 신청서번호가 안 적혀 있어요 → 번호 적기','주소 미확인':'판매자가 보내기 전에 1688 주문의 받는 주소가 맞는지 보기','24시간 미발송':'판매자가 아직 안 보냈어요 → 재촉하기'};   /* 예외마다 상황 → 할 일 한 줄 */
+const OPW2={'주소 불일치':'둘 중 하나가 잘못 적혔어요 → 어느 배대지로 갔는지 보고 고치기','부족':'실제로 센 수량이 모자라요 → 판매자에게 확인','중복 SKU':'얼마 전에 이미 산 상품이에요 → 또 사기 전에 확인','운송장 중복':'같은 운송장이 신청서 2개에 있어요 → 한쪽에서 빼기','신청서번호 누락':'결제했는데 배대지 신청서번호가 안 적혀 있어요 → 번호 적기','주소 미확인':'판매자가 보내기 전에 1688 주문의 받는 주소가 맞는지 보기','24시간 미발송':'판매자가 아직 안 보냈어요 → 재촉하기'};   /* 예외마다 상황 → 할 일 한 줄 */
 const opsItems=L=>(L||[]).map(p=>`<div class="opi">${b88Pic(p.pic,'pic88')}<span>${esc(nm(p.n).main)}</span></div>`).join('');   /* 사진을 누르면 크게 */
-let OPS=null,OPB='',OPK='전체',OPW=false;
+/* 🚦 신호등 (12/29 요청자): 빨강 = 틀리면 돈·물건이 잘못됨·마감 하루 전, 노랑 = 오늘 안에, 초록 = 알아만 두기 */
+const LAMP=['🔴','🟡','🟢'],LAMPT=['지금 바로','오늘 안에','여유 있음'];
+const lampOf=e=>e.k==='D-day'?(e.dd<=1?0:e.dd<=3?1:2):e.lab||e.k==='부족'||e.k==='운송장 중복'?0:e.k==='중복 SKU'?2:1;
+const lamp=(n,t)=>`<span class="lmp" role="img" aria-label="${t||LAMPT[n]}" title="${t||LAMPT[n]}">${LAMP[n]}</span>`;
+let OPV='e',COLF='전체',OPS=null,OPB='',OPK='전체',OPW=false;
 const opsNow=()=>{const d=new Date(Date.now()+9*3600e3);return {dow:'일월화수목금토'[d.getUTCDay()],m:d.getUTCHours()*60+d.getUTCMinutes(),day:d.toISOString().slice(0,10)}};
 const opsMin=t=>{const m=String(t).match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:0};
 /* 수집 시각 10·14·18시. 그 시각에서 1시간이 지나도 새 수집이 없으면 멈춤 경고 */
 function opsStale(){if(!OPS||!OPS.last)return true;const n=opsNow(),s=[18,14,10].find(h=>n.m>=h*60+60),day=s?n.day:new Date(Date.parse(n.day)-864e5).toISOString().slice(0,10);return OPS.last<`${day} ${String((s||18)-1).padStart(2,'0')}:30`}
-function opsBadge(){const e=$('opsN');if(!e)return;const n=OPS?OPS.exc.length+OPS.collect.length+OPS.replies.length:0;e.hidden=!n;e.textContent=n>99?'99+':n}
+function opsBadge(){const e=$('opsN');if(!e)return;const n=OPS?OPS.exc.length+OPS.collect.length+OPS.replies.length:0;e.hidden=!n;e.textContent=n>99?'99+':n;
+  const st=opsStale();$('opsTop').innerHTML=OPS?`<button type="button" data-opv="" class="${st?'bad':'ok'}">${OPS.last?`${st?'⚠ 수집 멈춤':'✓ 수집 정상'} · 마지막 ${esc(OPS.last.slice(5).replace('-','/'))}`:'⚠ 아직 수집 없음'}</button><button type="button" data-opv="e">확인할 것 <b>${OPS.exc.length}</b></button><button type="button" data-opv="c">수집 대기 <b>${OPS.collect.length}</b></button>`:'';
+  $('opsTop').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.opv)OPV=b.dataset.opv;OPB='';if(TAB!=='ops')document.querySelector('[data-tab=ops]').click();else render()})}
 async function opsLoad(){try{OPS=await call('getOps',{});keep.set('pb_ops',OPS)}catch(e){toast(e.message)}if(TAB==='ops')render();else opsBadge()}
 async function opsDo(b,f,msg){b.disabled=true;try{await f();if(msg)toast(msg);await opsLoad()}catch(e){toast(e.message);b.disabled=false;if(/새로고침/.test(e.message))opsLoad()}}
 function renderOps(){const m=$('main');if(!OPS){m.innerHTML='<div class="spin">불러오는 중…</div>';return opsLoad().then(()=>{if(!OPS&&TAB==='ops')m.innerHTML='<div class="empty">불러오지 못했습니다. 위 [새로고침]을 눌러 주세요</div>'})}
   const D=OPS,N=opsNow(),st=opsStale(),B=D.blocks.filter(b=>OPW||b.day==='매일'||b.day===N.dow).sort((a,b)=>OPW?0:opsMin(a.time)-opsMin(b.time)),sel=D.blocks.find(b=>b.id===OPB);
   const live=b=>{const t=b.time.split('~');return (b.day==='매일'||b.day===N.dow)&&N.m>=opsMin(t[0])&&N.m<opsMin(t[1])};
-  const kinds=D.kinds.filter(k=>D.counts[k]),E=D.exc.filter(e=>sel?sel.f.includes(e.k):OPK==='전체'||e.k===OPK),inF=k=>!sel||sel.f.includes(k);
-  const keepTxt=$('inT')?$('inT').value:'';
+  const kinds=D.kinds.filter(k=>D.counts[k]),E=D.exc.filter(e=>sel?sel.f.includes(e.k):OPK==='전체'||e.k===OPK||LAMP[lampOf(e)]===OPK).sort((a,b)=>lampOf(a)-lampOf(b)),inF=k=>!sel||sel.f.includes(k);
+  const pc=PC.matches,V=OPV,keepTxt=$('inT')?$('inT').value:'';
   m.innerHTML=`<div class="opsb"><div class="cbadge${st?' bad':''}" role="status">${D.last?`${st?'⚠ 수집이 멈췄어요 · ':'✓ '}마지막 수집 ${esc(D.last.slice(5).replace('-','/'))}`:'⚠ 아직 수집한 적이 없어요'}<small>${st?'PC가 켜져 있는지, 1688·타플·토스토스 로그인이 풀렸는지 확인하세요':'PC가 10시·14시·18시에 확인해요'}</small></div>
     ${D.mail?`<div class="dup88"><b>요약 메일 예약을 못 만들었어요</b>${esc(D.mail)}</div>`:''}
-    <div class="sec"><h3>🗓 ${OPW?'이번 주':`오늘 (${N.dow})`} 할 일 <button type="button" class="lnk" id="opW">${OPW?'오늘만 보기':'이번 주 전체'}</button></h3>
-      ${B.map(b=>`<div class="blk${live(b)?' now':''}${b.done?' done':''}${b.id===OPB?' sel':''}"><input type="checkbox" data-bd="${b.id}"${b.done?' checked':''} aria-label="${esc(b.name)} 완료"><button type="button" data-bs="${b.id}" aria-pressed="${b.id===OPB}"><b>${esc(b.name)}</b> <span class="nb ps" style="display:inline-block">${OPW?esc(b.day)+' ':''}${esc(b.time)}${live(b)?' · 지금':''}</span><span class="ps">${nbp(b.todo)}</span></button><span class="bn${b.n?' on':''}">${b.n}건</span></div>`).join('')||'<div class="ps">오늘 블록이 없습니다</div>'}
-      <div class="ps">빨간 숫자 = 그 시간에 확인할 남은 건수. 누르면 아래에 그 일만 보여요</div></div>
-    ${sel?`<div class="chips" style="margin-bottom:10px"><button type="button" class="chip on" id="opX">${esc(sel.name)}만 보는 중 ×</button></div>`:''}
-    ${inF('수집 대기')?`<button type="button" class="btn w${D.collect.length?' pk':' ghost'}" id="opC" style="margin-bottom:12px"${D.collect.length?'':' disabled'}>${D.collect.length?`📥 수집 대기 ${D.collect.length}건 확인·반영`:'📥 반영할 수집 없음'}</button>`:''}
-    <div class="sec"><h3>⚠ 확인할 예외 ${E.length}건</h3>${sel?'':`<div class="chips" style="margin-bottom:8px">${['전체'].concat(kinds).map(k=>`<button type="button" class="chip${OPK===k?' on':''}" data-ok="${k}">${k} <b>${k==='전체'?D.exc.length:D.counts[k]}</b></button>`).join('')}</div>`}
-      ${E.map(e=>`<div class="dfr"><i class="tag88 new">${e.k==='D-day'?(e.dd<0?`${-e.dd}일 지남`:e.dd?`D-${e.dd}`:'오늘 마감'):e.k}</i> ${e.bid?`<div class="opi">${b88Pic(e.pic,'pic88')}<strong>${esc(nm(e.t).main)}</strong></div>`:`<strong>${esc(e.t)}</strong>${opsItems(e.items)}`}${OPW2[e.k]?`<div>${OPW2[e.k]}</div>`:''}<span class="ps">${e.who?esc(poTag({shop:e.who,po:e.po}))+' · ':''}${esc(e.d)}${e.place?' · '+esc(e.place):''}</span>
-        ${e.memo?`<button type="button" class="lnk" data-md="${esc(e.memo)}">처리했어요</button>`:`<button type="button" class="lnk" data-oo="${esc(e.bid)}">자세히·고치기</button>${e.k==='주소 미확인'?` · <button type="button" class="lnk" data-ad="${esc(e.bid)}">주소 확인했어요</button>`:''}`}</div>`).join('')||'<div class="ps">지금은 없어요 👍</div>'}
-      ${D.noOpt?`<div class="ps" style="margin-top:8px">1688 주문 연결을 안 한 발주 ${D.noOpt}건은 여기서 검사하지 못해요</div>`:''}</div>
-    ${inF('답장')?`<div class="sec"><h3>💬 판매자 답장 ${D.replies.length}건</h3>${D.replies.map(r=>`<div class="dfr">${opsItems(r.items)||'<strong>상품 미확인</strong>'}<span class="ps">판매처 ${esc(r.shop)} · ${esc(r.at.slice(5))}${r.no?' · 주문 '+esc(r.no):''}</span>${r.got?`<div>상황: ${esc(r.got)}</div>`:''}<div class="rpz" lang="zh">${esc(r.zh)}</div><div>뜻: ${esc(r.ko)}</div><div class="b88c" style="border:0;padding:0;margin:0"><div class="bt"><button type="button" class="btn pk w2" data-rc="${esc(r.id)}">중국어 복사</button><button type="button" class="btn ghost" data-rs="${esc(r.id)}">보냈어요</button><button type="button" class="btn ghost" data-rx="${esc(r.id)}">빼기</button></div></div></div>`).join('')||'<div class="ps">보낼 답장이 없어요</div>'}</div>`:''}
-    ${inF('한 줄 메모')?`<div class="sec"><h3>📝 한 줄 메모 ${D.inbox.length}건</h3>${D.inbox.map(r=>`<div class="dfr">${esc(r.text)}${opsItems(r.items)} <button type="button" class="lnk" data-md="${esc(r.id)}">처리했어요</button></div>`).join('')}<div class="ps">'1/2 환불 확인'처럼 날짜로 시작하면 5일 전부터 D-day로 떠요</div></div>`:''}
+    <div class="sec oS"><h3>🗓 ${OPW?'이번 주':`오늘 (${N.dow})`} 할 일 <button type="button" class="lnk" id="opW">${OPW?'오늘만 보기':'이번 주 전체'}</button></h3>${pc&&!OPW?`<div class="pgr"><i style="width:${B.length?Math.round(B.filter(b=>b.done).length/B.length*100):0}%"></i></div><div class="ps">${B.length}개 중 ${B.filter(b=>b.done).length}개 완료</div>`:''}
+      ${B.map(b=>`<div class="blk${live(b)?' now':''}${b.done?' done':''}${b.id===OPB?' sel':''}"><input type="checkbox" data-bd="${b.id}"${b.done?' checked':''} aria-label="${esc(b.name)} 완료"><button type="button" data-bs="${b.id}" aria-pressed="${b.id===OPB}"><b>${(x=>x.length?lamp(Math.min(...x))+' ':'')(D.exc.filter(e=>b.f.includes(e.k)).map(lampOf))}${esc(b.name)}</b> <span class="nb ps" style="display:inline-block">${OPW?esc(b.day)+' ':''}${esc(b.time)}${live(b)?' · 지금':''}</span><span class="ps">${nbp(b.todo)}</span></button><span class="bn${b.n?' on':''}">${b.n}건</span></div>`).join('')||'<div class="ps">오늘 블록이 없습니다</div>'}
+      <div class="ps">빨간 숫자 = 그 시간에 확인할 남은 건수. 누르면 ${pc?'오른쪽':'아래'}에 그 일만 보여요</div></div>
+    ${sel&&!pc?`<div class="chips oX" style="margin-bottom:10px"><button type="button" class="chip on" id="opX">${esc(sel.name)}만 보는 중 ×</button></div>`:''}
+    ${pc?`<div class="oT" role="tablist">${[['e','⚠ 확인할 것',E.length],['c','📥 수집 대기',D.collect.length],['r','💬 판매자 답장',D.replies.length]].map(([k,t,n])=>`<button type="button" role="tab" aria-selected="${V===k}" class="${V===k?'on':''}" data-ov="${k}">${t} <b>${n}</b></button>`).join('')}${sel?`<button type="button" class="chip on" id="opX">${esc(sel.name)}만 보는 중 ×</button>`:''}</div>`+(V==='c'?colPc():''):inF('수집 대기')?`<button type="button" class="btn w${D.collect.length?' pk':' ghost'}" id="opC" style="margin-bottom:12px"${D.collect.length?'':' disabled'}>${D.collect.length?`📥 수집 대기 ${D.collect.length}건 확인·반영`:'📥 반영할 수집 없음'}</button>`:''}
+    ${pc&&V!=='e'?'':`<div class="sec oE"><h3>⚠ 확인할 예외 ${E.length}건</h3>${sel?'':`<div class="chips" style="margin-bottom:8px">${['전체'].concat(LAMP.filter((l,i)=>D.exc.some(e=>lampOf(e)===i)),kinds).map(k=>`<button type="button" class="chip${OPK===k?' on':''}" data-ok="${k}">${k}${LAMP.includes(k)?' '+LAMPT[LAMP.indexOf(k)]:''} <b>${k==='전체'?D.exc.length:LAMP.includes(k)?D.exc.filter(e=>LAMP[lampOf(e)]===k).length:D.counts[k]}</b></button>`).join('')}</div>`}
+      ${E.map(e=>pc?excPc(e):`<div class="dfr">${lamp(lampOf(e))} <i class="tag88 new">${e.k==='D-day'?(e.dd<0?`${-e.dd}일 지남`:e.dd?`D-${e.dd}`:'오늘 마감'):e.lab||e.k}</i> ${e.bid?`<div class="opi">${b88Pic(e.pic,'pic88')}<strong>${esc(nm(e.t).main)}</strong></div>`:`<strong>${esc(e.t)}</strong>${opsItems(e.items)}`}${OPW2[e.lab||e.k]?`<div>${OPW2[e.lab||e.k]}</div>`:''}<span class="ps">${e.who?esc(poTag({shop:e.who,po:e.po}))+' · ':''}${esc(e.d)}${e.place?' · '+esc(e.place):''}</span>
+        ${e.memo?`<button type="button" class="lnk" data-md="${esc(e.memo)}">처리했어요</button>`:`<button type="button" class="lnk" data-oo="${esc(e.bid)}">자세히·고치기</button>${e.k==='주소 미확인'&&!e.lab?` · <button type="button" class="lnk" data-ad="${esc(e.bid)}">주소 확인했어요</button>`:''}`}</div>`).join('')||'<div class="ps">지금은 없어요 👍</div>'}
+      ${D.noOpt?`<div class="ps" style="margin-top:8px">1688 주문 연결을 안 한 발주 ${D.noOpt}건은 여기서 검사하지 못해요</div>`:''}</div>`}
+    ${(pc?V==='r':inF('답장'))?`<div class="sec oR"><h3>💬 판매자 답장 ${D.replies.length}건</h3>${D.replies.map(r=>`<div class="dfr">${opsItems(r.items)||'<strong>상품 미확인</strong>'}<span class="ps">판매처 ${esc(r.shop)} · ${esc(r.at.slice(5))}${r.no?' · 주문 '+esc(r.no):''}</span>${r.got?`<div>상황: ${esc(r.got)}</div>`:''}<div class="rpz" lang="zh">${esc(r.zh)}</div><div>뜻: ${esc(r.ko)}</div><div class="b88c" style="border:0;padding:0;margin:0"><div class="bt"><button type="button" class="btn pk w2" data-rc="${esc(r.id)}">중국어 복사</button><button type="button" class="btn ghost" data-rs="${esc(r.id)}">보냈어요</button><button type="button" class="btn ghost" data-rx="${esc(r.id)}">빼기</button></div></div></div>`).join('')||'<div class="ps">보낼 답장이 없어요</div>'}${pc?rpMake():''}</div>`:''}
+    ${inF('한 줄 메모')?`<div class="sec oM"><h3>📝 한 줄 메모 ${D.inbox.length}건</h3>${D.inbox.map(r=>`<div class="dfr">${esc(r.text)}${opsItems(r.items)} <button type="button" class="lnk" data-md="${esc(r.id)}">처리했어요</button></div>`).join('')}<div class="ps">'1/2 환불 확인'처럼 날짜로 시작하면 5일 전부터 D-day로 떠요</div></div>`:''}
     <form class="inb" id="inF"><input id="inT" maxlength="200" placeholder="생각난 일 한 줄 적기" aria-label="한 줄 메모" autocomplete="off"><button class="btn" id="inB">담기</button></form></div>`;
+  if(pc){const bx=m.querySelector('.opsb'),l=document.createElement('div'),v=document.createElement('div');l.className='oL';v.className='oV';l.append(...bx.querySelectorAll('.oS,.inb,.oM'));v.append(...bx.children);bx.append(l,v)}   /* PC: 왼쪽 할 일 | 오른쪽 표 */
+  if(pc&&V==='c'){colBind(m.querySelector('.oC'),()=>{if(TAB==='ops')render()});colAdd(m.querySelector('.oC'))}if(pc&&V==='r')rpBind(m.querySelector('.oR'));
   $('inT').value=keepTxt;const on=(k,f)=>m.querySelectorAll(`[data-${k}]`).forEach(b=>b.addEventListener('click',()=>f(b,b.dataset[k]))),R=id=>D.replies.find(r=>r.id===id);
   $('opW').onclick=()=>{OPW=!OPW;render()};if($('opX'))$('opX').onclick=()=>{OPB='';render()};if($('opC'))$('opC').onclick=opsDiff;
-  on('bs',(b,id)=>{OPB=OPB===id?'':id;render()});on('ok',(b,k)=>{OPK=k;render()});
+  on('ov',(b,k)=>{OPV=k;render()});on('cf',(b,k)=>{COLF=k;render()});on('bs',(b,id)=>{OPB=OPB===id?'':id;const f=OPB&&D.blocks.find(x=>x.id===id).f;if(f)OPV=f.some(k=>D.exc.some(e=>e.k===k))?'e':f.includes('수집 대기')&&D.collect.length?'c':f.includes('답장')&&D.replies.length?'r':'e';render()});on('ok',(b,k)=>{OPK=k;render()});
   m.querySelectorAll('[data-bd]').forEach(c=>c.onchange=()=>opsDo(c,()=>call('opsSet',{what:'block',id:c.dataset.bd,on:c.checked})));
   on('md',(b,id)=>opsDo(b,()=>call('opsSet',{what:'memoDone',id}),'처리했습니다'));on('ad',(b,id)=>opsDo(b,()=>call('opsSet',{what:'addr',id}),'주소 확인으로 표시했습니다'));
   on('oo',async(b,id)=>{b.disabled=true;try{BUY=await call('get1688OrderDashboard',{});keep.set('pb_buy',BUY);optPane(id)}catch(e){toast(e.message)}b.disabled=false});
   on('rc',(b,id)=>copy(R(id).zh,'복사했습니다. 1688 채팅창에 붙여넣으세요'));on('rs',(b,id)=>opsDo(b,()=>call('opsSet',{what:'reply',id,st:'보냄'}),'보낸 것으로 표시했습니다'));on('rx',(b,id)=>opsDo(b,()=>call('opsSet',{what:'reply',id,st:'무시'}),'목록에서 뺐습니다'));
   $('inF').onsubmit=e=>{e.preventDefault();const t=$('inT').value.trim();if(!t)return;opsDo($('inB'),async()=>{await call('opsSet',{what:'memo',text:t});$('inT').value=''},'담았습니다')}}
-function opsDiff(){openPo='';const draw=()=>{const Z=OPS.collect,none=Z.filter(c=>!c.ops.length),L=Z.filter(c=>c.ops.length).sort((a,b)=>a.safe-b.safe),sf=L.filter(c=>c.safe);$('pT').innerHTML=`📥 수집 대기 ${Z.length}건`;
-    $('pB').innerHTML=(sf.length>1?`<div class="sec"><button type="button" class="btn w pk" id="cAll">빈칸·결제완료만 채우는 ${sf.length}건 한 번에 반영</button><p class="ps" style="margin-top:8px">이미 적힌 값을 바꾸는 ${L.length-sf.length}건은 빠져요. 아래에서 하나씩 확인하세요</p></div>`:'')+(L.map(c=>`<div class="sec"><div class="opi">${b88Pic(c.pic,'pic88')}<strong>${esc(nm(c.t).main)}</strong></div><div class="ps">${c.who?esc(c.who)+' · ':''}${esc(c.src)}에서 ${esc(c.at.slice(5))} 확인${c.no?' · '+esc(c.no):''}</div>${c.ops.length?`<div class="ps">옵션 ${c.ops.length}줄: ${[...new Set(c.ops)].map(esc).join(', ')}</div>`:''}
+const colOf=()=>{const Z=OPS.collect,L=Z.filter(c=>c.ops.length).sort((a,b)=>a.safe-b.safe);return {Z,L,none:Z.filter(c=>!c.ops.length),sf:L.filter(c=>c.safe)}};
+/* 수집 대기 버튼 (폰 창·PC 표 공용) */
+function colBind(box,after){const {none,sf}=colOf(),off=()=>box.querySelectorAll('button').forEach(z=>z.disabled=true),q=k=>box.querySelector(k);
+  const many=(b,act,W)=>{off();b.textContent='처리하는 중… (1분쯤)';opsDo(b,()=>call('collectApply',{act,list:W.map(c=>({id:c.id,sig:c.sig}))}).then(r=>toast(`${r.done}건 ${act}${r.left?` · ${r.left}건은 다시 확인`:''}`))).then(after)};
+  if(q('[data-all]'))q('[data-all]').onclick=e=>many(e.target,'반영',sf);if(q('[data-none]'))q('[data-none]').onclick=e=>many(e.target,'무시',none);
+  const go=(b,act,msg)=>{const c=OPS.collect.find(x=>x.id===(b.dataset.ca||b.dataset.cx));off();opsDo(b,()=>call('collectApply',{id:c.id,act,sig:c.sig}),msg).then(after)};
+  box.querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>go(b,'반영','시트에 반영했습니다'));box.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>go(b,'무시','무시했습니다'))}
+const colSrc=c=>COLF==='전체'||(COLF==='1688')===(c.src==='1688');
+function colPc(){const {Z,L,none,sf}=colOf(),W=L.filter(colSrc);
+  return `<div class="sec oC"><div class="oCh"><div class="chips">${['전체','1688','배대지'].map(k=>`<button type="button" class="chip${COLF===k?' on':''}" data-cf="${k}">${k} <b>${k==='전체'?L.length:L.filter(c=>(k==='1688')===(c.src==='1688')).length}</b></button>`).join('')}</div>
+      ${sf.length>1?`<button type="button" class="btn pk" data-all title="이미 적힌 값을 바꾸는 ${L.length-sf.length}건은 빠져요">빈칸·결제완료 ${sf.length}건 한 번에 반영</button>`:''}</div>
+    ${W.length?`<div class="pct"><table><colgroup><col style="width:98px"><col><col class="cn" style="width:182px"><col style="width:13%"><col style="width:27%"><col style="width:130px"></colgroup><thead><tr><th>출처</th><th>상품</th><th class="nw">1688 주문번호</th><th>가게</th><th>바뀌는 내용</th><th></th></tr></thead><tbody>${W.map(c=>`<tr class="${c.safe?'':'late'}"><td><b>${esc(c.src)}</b><span class="ps">${esc(c.at.slice(5))}</span></td><td><div class="opi">${b88Pic(c.pic,'pic88')}<span><b>${esc(nm(c.t).main)}</b><span class="ps">${[...new Set(c.ops)].map(esc).join(', ')}<span class="no2">${esc(c.no)}</span></span></span></div></td><td class="nw">${esc(c.no||'-')}</td><td>${esc(c.who)}</td><td>${c.ch.map(x=>`<div class="pcd">${esc(x.lab)} <s>${esc(x.from)}</s> → <b>${esc(x.to)}</b></div>`).join('')}${c.warn.map(w=>`<div class="pcl">${esc(w)}</div>`).join('')}</td><td class="pcb">${c.ch.length?`<button type="button" class="btn pk" data-ca="${esc(c.id)}">반영</button>`:''}<button type="button" class="btn ghost" data-cx="${esc(c.id)}">무시</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="ps">반영할 수집이 없어요</div>'}
+    ${none.length?`<details><summary>시트에 없는 1688 주문 ${none.length}건 — [1688 주문 연결]에 번호가 없어서 넣을 곳이 없어요</summary><div class="pcg">${none.map(c=>`<div>${esc(c.no||c.t)}<span class="ps">${esc(c.src)}${c.track?' · 운송장 '+esc(c.track):''}</span></div>`).join('')}</div><button type="button" class="btn ghost" data-none>이 ${none.length}건 모두 무시</button></details>`:''}
+    <details><summary>+ 직접 추가 (수집이 놓친 값)</summary><form class="cadd"><select name="src" aria-label="출처"><option>1688</option><option>타플</option><option>토스토스</option></select><input name="no" inputmode="numeric" placeholder="1688 주문번호 19자리" aria-label="1688 주문번호" required pattern="\\d{19}" title="숫자 19자리"><select name="k" aria-label="넣을 값"><option value="track">중국 운송장</option><option value="form">배대지 신청서번호</option><option value="pay">결제완료로</option></select><input name="v" placeholder="값" aria-label="값"><button class="btn">대기 목록에 추가</button></form></details></div>`}
+function colAdd(box){const f=box.querySelector('.cadd');f.k.onchange=()=>{f.v.hidden=f.k.value==='pay'};
+  f.onsubmit=e=>{e.preventDefault();const k=f.k.value,v=k==='pay'?'결제완료':f.v.value.trim();if(!v){toast('값을 적어 주세요');return}
+    opsDo(f.querySelector('button'),async()=>{const r=await call('collectPush',{manual:true,rows:[{src:f.src.value,no:f.no.value.trim(),[k]:v}]});if(r.bad.length)throw new Error(r.bad[0].msg);toast(r.saved?'대기 목록에 추가했습니다':'시트와 이미 같은 값이에요')})}}
+/* 1~4번 문장 만들기: 발주마다 있는 [판매자 정리글]과 같은 문장(selText). 복사만 */
+const RPM={first:false,place:'타플',pack:12};
+function rpMake(){return `<div class="rpm"><h3>1~4번 문장 만들기</h3><div class="rpo"><label><input type="checkbox" data-m="first"${RPM.first?' checked':''}> 처음 보내는 업체 (4번 고리 질문)</label><label>받는 곳 <select data-m="place">${PLACES.map(p=>`<option${p===RPM.place?' selected':''}>${p}</option>`).join('')}</select></label><label>1봉투 <input type="number" min="1" max="99" data-m="pack" value="${RPM.pack}">개</label></div><div class="rpz" lang="zh"></div><div class="ps rpk"></div><button type="button" class="btn pk" data-mc>중국어 복사</button></div>`}
+async function rpBind(box){const z=box.querySelector('.rpm .rpz'),b=box.querySelector('[data-mc]'),draw=()=>{const t=selText({pack:RPM.pack},RPM);z.textContent=t||'받는 곳 표시를 불러오는 중…';b.disabled=!t;const mk=((BUY&&BUY.places)||{})[RPM.place]||'';
+    box.querySelector('.rpk').textContent=`뜻: 1. ${RPM.pack}개씩 OPP 봉투 1장에 · 2. 봉투마다 MADE IN CHINA 스티커 · 3. 송장과 겉박스에 "${mk}" 표시${RPM.first?' · 4. 인형 머리에 고리가 있나요?':''}`};
+  box.querySelectorAll('[data-m]').forEach(i=>i.onchange=()=>{const k=i.dataset.m;RPM[k]=k==='first'?i.checked:k==='pack'?Math.min(99,Math.max(1,parseInt(i.value,10)||12)):i.value;draw()});b.onclick=()=>copy(z.textContent,'복사했습니다. 1688 채팅창에 붙여넣으세요');draw();
+  if(!BUY)try{BUY=await call('get1688OrderDashboard',{});keep.set('pb_buy',BUY);if(z.isConnected)draw()}catch(e){toast(e.message)}}
+function excPc(e){const n=lampOf(e);
+  return `<div class="exr l${n}"><i class="tag88 new">${lamp(n)} ${e.k==='D-day'?(e.dd<0?`${-e.dd}일 지남`:e.dd?`D-${e.dd}`:'오늘 마감'):e.lab||e.k}</i>
+    <div>${e.bid?`<div class="opi">${b88Pic(e.pic,'pic88')}<span><b>${esc(nm(e.t).main)}</b><span class="ps">${e.who?esc(poTag({shop:e.who,po:e.po})):''}</span></span></div>`:`<b>${esc(e.t)}</b><div class="exi">${opsItems(e.items)}</div>`}</div>
+    <div>${e.bid?`<b>${esc(e.d)}${e.place?' · '+esc(e.place):''}</b>`:esc(e.d)}<span class="ps">${OPW2[e.lab||e.k]||''}</span></div>
+    <div class="pcb">${e.memo?`<button type="button" class="btn ghost" data-md="${esc(e.memo)}">처리했어요</button>`:`${e.k==='주소 미확인'&&!e.lab?`<button type="button" class="btn pk" data-ad="${esc(e.bid)}">주소 확인</button>`:''}<button type="button" class="btn ghost" data-oo="${esc(e.bid)}">자세히</button>`}</div></div>`}
+function opsDiff(){openPo='';const draw=()=>{const {Z,none,L,sf}=colOf();$('pT').innerHTML=`📥 수집 대기 ${Z.length}건`;
+    $('pB').innerHTML=(sf.length>1?`<div class="sec"><button type="button" class="btn w pk" data-all>빈칸·결제완료만 채우는 ${sf.length}건 한 번에 반영</button><p class="ps" style="margin-top:8px">이미 적힌 값을 바꾸는 ${L.length-sf.length}건은 빠져요. 아래에서 하나씩 확인하세요</p></div>`:'')+(L.map(c=>`<div class="sec"><div class="opi">${b88Pic(c.pic,'pic88')}<strong>${esc(nm(c.t).main)}</strong></div><div class="ps">${c.who?esc(c.who)+' · ':''}${esc(c.src)}에서 ${esc(c.at.slice(5))} 확인${c.no?' · '+esc(c.no):''}</div>${c.ops.length?`<div class="ps">옵션 ${c.ops.length}줄: ${[...new Set(c.ops)].map(esc).join(', ')}</div>`:''}
       ${c.ch.map(x=>`<div class="dfr">${esc(x.lab)}<br><s>${esc(x.from)}</s> → <b>${esc(x.to)}</b></div>`).join('')}${c.warn.map(w=>`<div class="dup88" style="margin-top:8px">${esc(w)}</div>`).join('')}
-      <div class="b88c" style="border:0;padding:0;margin:0"><div class="bt">${c.ch.length?`<button type="button" class="btn pk" data-ca="${esc(c.id)}">반영</button>`:''}<button type="button" class="btn ghost" data-cx="${esc(c.id)}">무시</button></div></div></div>`).join('')||(none.length?'':'<div class="empty">모두 처리했습니다</div>'))+(none.length?`<div class="sec"><h3>시트에 없는 1688 주문 ${none.length}건</h3><div class="ps">[1688 주문 연결]에 번호가 없어서 넣을 곳이 없어요</div>${none.map(c=>`<div class="dfr">${esc(c.no||c.t)}<span class="ps">${esc(c.src)}${c.track?' · 운송장 '+esc(c.track):''}</span></div>`).join('')}<button type="button" class="btn w ghost" id="cNo" style="margin-top:8px">이 ${none.length}건 모두 무시</button></div>`:'');
-    const many=(b,act,W)=>{$('pB').querySelectorAll('button').forEach(z=>z.disabled=true);b.textContent='처리하는 중… (1분쯤)';opsDo(b,()=>call('collectApply',{act,list:W.map(c=>({id:c.id,sig:c.sig}))}).then(r=>toast(`${r.done}건 ${act}${r.left?` · ${r.left}건은 다시 확인`:''}`))).then(()=>{if(!$('pane').hidden)draw()})};
-    if($('cAll'))$('cAll').onclick=e=>many(e.target,'반영',sf);if($('cNo'))$('cNo').onclick=e=>many(e.target,'무시',none);
-    const go=(b,act,msg)=>{const c=OPS.collect.find(x=>x.id===(b.dataset.ca||b.dataset.cx));$('pB').querySelectorAll('button').forEach(z=>z.disabled=true);opsDo(b,()=>call('collectApply',{id:c.id,act,sig:c.sig}),msg).then(()=>{if(!$('pane').hidden)draw()})};
-    $('pB').querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>go(b,'반영','시트에 반영했습니다'));$('pB').querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>go(b,'무시','무시했습니다'))};
+      <div class="b88c" style="border:0;padding:0;margin:0"><div class="bt">${c.ch.length?`<button type="button" class="btn pk" data-ca="${esc(c.id)}">반영</button>`:''}<button type="button" class="btn ghost" data-cx="${esc(c.id)}">무시</button></div></div></div>`).join('')||(none.length?'':'<div class="empty">모두 처리했습니다</div>'))+(none.length?`<div class="sec"><h3>시트에 없는 1688 주문 ${none.length}건</h3><div class="ps">[1688 주문 연결]에 번호가 없어서 넣을 곳이 없어요</div>${none.map(c=>`<div class="dfr">${esc(c.no||c.t)}<span class="ps">${esc(c.src)}${c.track?' · 운송장 '+esc(c.track):''}</span></div>`).join('')}<button type="button" class="btn w ghost" data-none style="margin-top:8px">이 ${none.length}건 모두 무시</button></div>`:'');
+    colBind($('pB'),()=>{if(!$('pane').hidden)draw()})};
   draw();openPane();$('pB').scrollTop=0}
 
 /* ---------- 🚢 배대지 상태판 (2026-12-29 요청자): 타플·토스토스 신청서번호별 입고대기/입고완료. 표시만, 나눔배송·출고 신청은 사람이 배대지에서 ---------- */
@@ -1800,7 +1924,7 @@ document.addEventListener('click',e=>{
     if(mailAuto(o)){toast('이메일 주소가 적혀 있어 자동으로 체크됐어요');return}mg.dataset.busy=1;
     const m=(o.adminMemo||'').split('\n').filter(l=>l.trim()!==MAILOK);if(!mailGot(o))m.unshift(MAILOK);
     call('adminUpdateStatus',{po:o.po,adminMemo:m.join('\n').trim()}).then(r=>{putOrder(r.order);render();toast(`${o.shop} · 이메일 ${mailGot(r.order)?'체크':'해제'}`)}).catch(x=>{toast(x.message);delete mg.dataset.busy});return}
-  if(e.target.closest('.tgs'))return;   /* 체크칸 줄을 눌러도 상세창이 안 뜨게 */
+  if(e.target.closest('.tgs,.pck,.pct a'))return;   /* 체크칸 줄을 눌러도 상세창이 안 뜨게 */
   const ps=e.target.closest('[data-posent]');if(ps){e.preventDefault();e.stopPropagation();setPoSent(ps.dataset.posent);return}
   const t=e.target.closest('[data-tab],[data-f],[data-next],[data-open],[data-agg],[data-inv]');if(!t)return;
   if(t.dataset.tab){if(t.dataset.tab!==TAB)history.pushState({tab:t.dataset.tab},'');TAB=t.dataset.tab;scrollTo(0,0);render();if(Date.now()-PFAT>60000)pfSoon()}   /* 1분 넘게 지난 탭 데이터는 뒤에서 새로 받음 */
