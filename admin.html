@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='ca63022925';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='df758a2bdb';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -274,13 +274,12 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
   <header>
     <div class="top"><h1>주문 관리 <small id="upd"></small></h1><button class="ib" id="cpnBtn" type="button" hidden>🎟 할인 코드</button><button class="ib" id="mcBtn" type="button">💰 마진 계산</button><button class="ib" id="reload" type="button">새로고침</button><a class="ib" id="shop" href="https://playbridge.io.kr/" style="text-decoration:none;color:var(--ink);display:inline-flex;align-items:center">쇼핑몰</a></div>
     <div class="sub" role="tablist">
-      <button type="button" data-tab="ops">📋 오늘<br>확인<i id="opsN" hidden></i></button>
-      <button type="button" data-tab="ord" class="on">주문<br>진행관리</button>
-      <button type="button" data-tab="agg">1688<br>발주합계</button>
-      <button type="button" data-tab="po">📄<br>발주서</button>
-      <button type="button" data-tab="tax">🧾 세금<br>계산서</button>
-      <button type="button" data-tab="stk">재고·입고<br>📷요청</button>
-      <button type="button" data-tab="sta">📊<br>간단 통계</button>
+      <button type="button" data-tab="ops">오늘확인<i id="opsN" hidden></i></button>
+      <button type="button" data-tab="ord" class="on">주문진행</button>
+      <button type="button" data-tab="agg">1688</button>
+      <button type="button" data-tab="po" hidden>발주서</button><!-- 12/29 요청자: 안 써서 숨김 -->
+      <button type="button" data-tab="tax">세금<br>계산서</button>
+      <button type="button" data-tab="sta">간단통계</button>
     </div>
     <div class="bar" id="ordBar">
       <div class="chips" id="chips"></div>
@@ -894,8 +893,9 @@ function shipMsg(o){
 /* ---------- 1688 발주·출고 품목합계 ---------- */
 function renderAgg(){
   const buy=S.orders.filter(o=>o.status===STAGES[1]&&!allFast(o)),pick=S.orders.filter(o=>o.status===STAGES[4]),live=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]);
-  let h=`<div class="seg"><button type="button" data-agg="buy" class="${AGG==='buy'?'on':''}">🇨🇳 오늘 1688 발주<br><small>입금확인(발주전) ${buy.length}건</small></button><button type="button" data-agg="kr" class="${AGG==='kr'?'on':''}">🇰🇷 한국 창고 재고<br><small>바로발송 상품</small></button><button type="button" data-agg="pick" class="${AGG==='pick'?'on':''}">국내 포장용<br><small>한국도착(통관) ${pick.length}건</small></button><button type="button" data-agg="all" class="${AGG==='all'?'on':''}">상품별 주문자<br><small>진행 중 ${live.length}건</small></button><button type="button" data-agg="rcv" class="${AGG==='rcv'?'on':''}">📥 입고 대조표<br><small>필요 · 주문 · 입고 · 부족</small></button><button type="button" data-agg="fwd" class="${AGG==='fwd'?'on':''}">🚢 배대지 상태판<br><small>신청서별 입고·나눔배송</small></button></div>`;
-  AGGHEAD=h;if(AGG==='buy'||AGG==='kr'||AGG==='rcv'||AGG==='fwd'){renderBuy();return}   /* 1688 발주용 = 주문서 기준 오늘 1688 주문 목록 (2026-11-24 합침) */
+  let h=`<div class="seg"><button type="button" data-agg="buy" class="${AGG==='buy'?'on':''}">🇨🇳 오늘 1688 발주<br><small>입금확인(발주전) ${buy.length}건</small></button><button type="button" data-agg="kr" class="${AGG==='kr'?'on':''}">🇰🇷 한국 창고 재고<br><small>바로발송 상품</small></button><button type="button" data-agg="pick" class="${AGG==='pick'?'on':''}">국내 포장용<br><small>한국도착(통관) ${pick.length}건</small></button><button type="button" data-agg="all" class="${AGG==='all'?'on':''}">상품별 주문자<br><small>진행 중 ${live.length}건</small></button><button type="button" data-agg="rcv" class="${AGG==='rcv'?'on':''}">📥 입고 대조표<br><small>필요 · 주문 · 입고 · 부족</small></button><button type="button" data-agg="fwd" class="${AGG==='fwd'?'on':''}">🚢 배대지 상태판<br><small>신청서별 입고·나눔배송</small></button><button type="button" data-agg="stk" class="${AGG==='stk'?'on':''}" style="grid-column:1/-1">📷 재고·입고요청<br><small>상품 재고 · 입고 요청 · 신규 아이템</small></button></div>`;
+  AGGHEAD=h;if(AGG==='stk'){renderStk();return}
+  if(AGG==='buy'||AGG==='kr'||AGG==='rcv'||AGG==='fwd'){renderBuy();return}   /* 1688 발주용 = 주문서 기준 오늘 1688 주문 목록 (2026-11-24 합침) */
   if(AGG==='all'){   /* 진행 중(취소·국내발송완료 뺀) 모든 주문의 상품코드별 팩 합계 — 사입 참고용 */
     const m={};live.forEach(o=>o.items.forEach(t=>{const k=t.c||nm(t.n).main;if(!m[k])m[k]={c:t.c,name:nm(t.n).main,pack:packOf(t.unit),q:0,st:{},by:[]};m[k].q+=Number(t.q)||0;m[k].st[o.status]=(m[k].st[o.status]||0)+(Number(t.q)||0)}));
     /* 상품마다 누가 주문했는지·판매 완료인지 (2026-11-25 요청자) — 취소만 빼고 모든 주문, 국내발송완료는 '판매완료' 표시(합계 팩에는 안 넣음) */
@@ -945,11 +945,12 @@ function wishHtml(){const L=(STK&&STK.wishes)||[],nw=L.filter(w=>w.st==='접수'
     <p class="ps" style="margin-top:8px">사진·요청은 시트 '이거없나요_요청' 탭, 드라이브 '이거없나요_사진' 폴더에 저장됩니다.</p></div>`}
 document.addEventListener('change',e=>{const t=e.target;const id=t.dataset&&(t.dataset.wst||t.dataset.wadm);if(!id)return;
   const p=t.dataset.wst?{id,st:t.value}:{id,adm:t.value};
-  call('adminWishUpdate',p).then(r=>{STK.wishes=r;keep.set('pb_stk',STK);toast(t.dataset.wst?`${id} · ${t.value}`:`${id} 메모 저장`);if(t.dataset.wst&&TAB==='stk')renderStk()}).catch(x=>toast(x.message))});
+  call('adminWishUpdate',p).then(r=>{STK.wishes=r;keep.set('pb_stk',STK);toast(t.dataset.wst?`${id} · ${t.value}`:`${id} 메모 저장`);if(t.dataset.wst&&onStk())renderStk()}).catch(x=>toast(x.message))});
+const onStk=()=>TAB==='agg'&&AGG==='stk';   /* 재고·입고요청은 1688 탭 안으로 옮김 (12/29 요청자) */
 async function renderStk(){
-  if(!STK){$('main').innerHTML='<div class="spin">불러오는 중…</div>';try{STK=await call('adminStock',{})}catch(e){$('main').innerHTML=`<div class="empty">${esc(e.message)}</div>`;return}}
-  if(TAB!=='stk')return;
-  $('main').innerHTML=wishHtml()+newItemsHtml()+`<div class="sec"><h3>상품 재고 (${STK.products.length}개)</h3><div class="sbox" style="margin:0 0 8px"><input id="stkQ" type="search" placeholder="상품 이름·코드 검색 (품절 → 품절만)" aria-label="재고 검색" value="${esc(STKQ)}"></div>${STK.products.map(p=>`<div data-sk="${esc((p.n+' '+p.c+(p.out?' 품절':'')).toLowerCase())}"><div class="stk"><span>${esc(nm(p.n).main)}<span class="ps">${esc(p.c)} · ${p.pack}개입</span></span><b class="${p.out?'out':''}">${p.left==null?'원활':`${p.left}개 (${p.packs}팩)`}${p.out?' · 품절':''}</b></div>
+  if(!STK){$('main').innerHTML=AGGHEAD+'<div class="spin">불러오는 중…</div>';try{STK=await call('adminStock',{})}catch(e){$('main').innerHTML=AGGHEAD+`<div class="empty">${esc(e.message)}</div>`;return}}
+  if(!onStk())return;
+  $('main').innerHTML=AGGHEAD+wishHtml()+newItemsHtml()+`<div class="sec"><h3>상품 재고 (${STK.products.length}개)</h3><div class="sbox" style="margin:0 0 8px"><input id="stkQ" type="search" placeholder="상품 이름·코드 검색 (품절 → 품절만)" aria-label="재고 검색" value="${esc(STKQ)}"></div>${STK.products.map(p=>`<div data-sk="${esc((p.n+' '+p.c+(p.out?' 품절':'')).toLowerCase())}"><div class="stk"><span>${esc(nm(p.n).main)}<span class="ps">${esc(p.c)} · ${p.pack}개입</span></span><b class="${p.out?'out':''}">${p.left==null?'원활':`${p.left}개 (${p.packs}팩)`}${p.out?' · 품절':''}</b></div>
       <div class="shipset" data-sc="${esc(p.c)}"><select data-st aria-label="발송구분"><option value="바로발송"${p.fast?' selected':''}>⚡ 바로발송</option><option value="예약발송"${p.fast?'':' selected'}>🗓️ 예약발송</option></select><input data-eta placeholder="입고예정 (예: 12/03 예정)" value="${esc(p.eta||'')}" ${p.fast?'hidden':''} aria-label="입고예정일"><button type="button" class="btn" data-ss>저장</button></div></div>`).join('')}
     <p class="ps" style="margin-top:8px">재고 숫자는 시트 '품목_단가_마스터' 재고 칸에서 고칩니다. 예약발송 상품의 재고 숫자는 '예약 받을 수 있는 한도'로 쓰이고, 비워 두거나 '원활'이면 무제한 예약입니다. 예약 물량이 창고에 도착하면 '⚡ 바로발송'으로 바꿔 저장하세요.</p></div>
     ${(()=>{const due=STK.requests.filter(r=>!r.done&&r.st==='판매중'),g={};due.forEach(r=>{(g[r.c]=g[r.c]||{n:r.n,list:[]}).list.push(r)});
@@ -1019,7 +1020,7 @@ function niEdit(code){
       Object.assign(x,{ex:pk,inc:Math.round(pk*1.1),moq:Math.max(3,m),moqRaw:r.moqRaw,note:r.note,hyun:r.hyun,jung:r.jung});
       if(r.published){STK.newItems=STK.newItems.filter(y=>y.c!==x.c);toast(`${nm(x.n).main} · 쇼핑몰에 공개했어요 (최대 3분 뒤 반영)`);closePane()}
       else{toast('저장했어요');niEdit(x.c)}
-      keep.set('pb_stk',STK);if(TAB==='stk')renderStk()}
+      keep.set('pb_stk',STK);if(onStk())renderStk()}
     catch(e){toast(e.message);btn.disabled=false;btn.textContent=t}};
   $('neSave').addEventListener('click',e=>send(false,e.target));$('nePub').addEventListener('click',e=>send(true,e.target));
   paint();
@@ -1033,7 +1034,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#niAll');i
   b.disabled=true;let ok=0;
   for(const x of L){b.textContent=`공개 중… ${ok}/${L.length}`;
     try{const r=await call('updateMasterItem',{code:x.c,publish:true});if(r.published){ok++;STK.newItems=STK.newItems.filter(y=>y.c!==x.c)}}catch(err){}}
-  keep.set('pb_stk',STK);toast(`${ok}개 공개했어요 (최대 3분 뒤 반영)`+(ok<L.length?` · ${L.length-ok}개 실패`:''));if(TAB==='stk')renderStk()});
+  keep.set('pb_stk',STK);toast(`${ok}개 공개했어요 (최대 3분 뒤 반영)`+(ok<L.length?` · ${L.length-ok}개 실패`:''));if(onStk())renderStk()});
 function niText(){const L=(STK&&STK.newItems)||[],g={};L.forEach(x=>{(g[x.day||'날짜 없음']=g[x.day||'날짜 없음']||[]).push(x)});
   return ['[플레이브릿지] 신규 아이템 확인 부탁드립니다 (검토 필요)'].concat(...Object.keys(g).map(d=>['',`${d} 등록 ${g[d].length}개`].concat(g[d].map((x,i)=>{const P=niPrice(x);return `${i+1}. ${nm(x.n).main} - 1${P.U} ${x.pack}개, 개당 ${won(P.per)}(VAT별도), 1${P.U} ${won(P.pack)}, 1688 ${x.yuan?'¥'+x.yuan:'-'}${x.noPic?' (사진 대기)':''}`})))).join('\n')}
 document.addEventListener('click',e=>{if(e.target.closest('#niCp'))copy(niText(),'신규 아이템 목록을 복사했습니다. 카톡에 붙여넣어 주세요')});
@@ -1081,12 +1082,12 @@ function render(){
   $('ordBar').hidden=TAB!=='ord';$('ordTools').hidden=TAB!=='ord';
   if(!SHOW_STATS&&TAB==='sta')TAB='ord';
   $('adminStats').hidden=!SHOW_STATS||TAB!=='ord';if(SHOW_STATS&&TAB==='ord')renderAdminStats(S.orders);
-  {const t=document.querySelector('[data-tab="sta"]');if(t)t.hidden=!SHOW_STATS;document.querySelector('.sub').style.gridTemplateColumns=`repeat(${SHOW_STATS?7:6},minmax(0,1fr))`}
+  {const t=document.querySelector('[data-tab="sta"]');if(t)t.hidden=!SHOW_STATS;document.querySelector('.sub').style.gridTemplateColumns=`repeat(${SHOW_STATS?5:4},minmax(0,1fr))`}
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB));
   {const n=S.orders.filter(late).length,b=$('lateTop');b.hidden=!(n&&TAB!=='ord');if(n)b.textContent=`⏰ 2일 넘게 처리 안 된 주문 ${n}건 ›`}   // 다른 탭에서도 파란 띠 (12/02)
   {const n=lgLate().length,b=$('lgTop');b.hidden=!n;if(n)b.textContent=`💰 약속일 지난 미수금 ${n}건 · ${won(lgLate().reduce((a,x)=>a+x.amount,0))} ›`}
   opsBadge();
-  if(TAB==='ops')renderOps();else if(TAB==='ord')renderOrders();else if(TAB==='agg')renderAgg();else if(TAB==='sta')renderSta();else if(TAB==='cpn')renderCpn();else if(TAB==='po')renderPo();else if(TAB==='tax')renderTax();else renderStk();
+  if(TAB==='ops')renderOps();else if(TAB==='ord')renderOrders();else if(TAB==='agg')renderAgg();else if(TAB==='sta')renderSta();else if(TAB==='cpn')renderCpn();else if(TAB==='po')renderPo();else renderTax();
 }
 
 /* ---------- 카톡 주문 등록 ---------- */
@@ -1815,7 +1816,7 @@ function prefetch(){PFAT=Date.now();
   const upd=(ok,f)=>{if(ok()&&!busy())f()};
   call('get1688OrderDashboard',{}).then(r=>{BUY=r;keep.set('pb_buy',r);upd(()=>TAB==='agg'&&(AGG==='buy'||AGG==='kr'),render)}).catch(()=>{});
   call('getOps',{}).then(r=>{OPS=r;keep.set('pb_ops',r);opsBadge();upd(()=>TAB==='ops',render)}).catch(()=>{});
-  call('adminStock',{}).then(r=>{STK=r;keep.set('pb_stk',r);upd(()=>TAB==='stk',render)}).catch(()=>{});
+  call('adminStock',{}).then(r=>{STK=r;keep.set('pb_stk',r);upd(()=>onStk(),render)}).catch(()=>{});
   call('adminCoupons',{}).then(r=>{CPN=r.coupons;CPON=r.featureOn===true;keep.set('pb_cpn',r);upd(()=>TAB==='cpn',render)}).catch(()=>{});
   call('adminLedger',{}).then(r=>{LG=r.rows;keep.set('pb_lg',LG);upd(()=>true,render)}).catch(()=>{});
   const ym=TAXYM||kstNow().slice(0,7);
