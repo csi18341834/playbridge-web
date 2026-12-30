@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(function(){var B='f69edbaa1f';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(function(){var B='a215b6f3e7';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -155,7 +155,8 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 .items li{display:flex;gap:8px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .items li:last-child{border-bottom:0}
 .items li{flex-wrap:wrap}.items .lk88{flex-basis:100%;display:block;text-align:center;margin-top:6px;padding:9px;border-radius:10px;background:#fff3ea;border:1.5px solid #e8772e;color:#c25a14;font-weight:800;font-size:15px;text-decoration:none}   .items .lk2{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.items .lk2 .lk88{box-sizing:border-box;width:100%;min-height:44px;font-family:inherit}.items .lk88.ai{background:#f0ecfb;border-color:#5b3fb8;color:#4a2fa3}   .items .lk88.none{background:#f3f1f7;border-color:#c9c5d6;color:#5d5872}   /* 품목별 1688 링크: 단계·바로발송 상관없이 항상 (12/28) */
-.items li b{flex:none;width:140px;white-space:nowrap}   /* 수량 칸 폭 고정 → 품목마다 같은 줄에서 시작 (12/10) */
+.items li b{flex:none;width:140px;white-space:nowrap}   /* 수량 칸 폭 고정 (12/10), 금액은 오른쪽 맞춤·발송 표시는 이름 아래 줄 (12/30) */
+.items li>b{text-align:right}.items .stg{display:block;width:fit-content;max-width:100%;margin:3px 0 0;white-space:normal}
 .items li>span{flex:1;min-width:0}.items .pic{flex:none;width:56px;height:56px;border-radius:10px;border:1px solid var(--line);background:#f3f3f3 center/cover no-repeat;display:block;padding:0;cursor:zoom-in}
 .items.pick .pic{width:48px;height:48px}
 .op{display:block;color:var(--pk);font-weight:700;font-size:14px}
@@ -243,7 +244,7 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 .tag88{flex:none;font-style:normal;font-size:12px;font-weight:900;padding:2px 8px;border-radius:99px;background:#eef;color:#4a3aa8;white-space:nowrap}.tag88.new{background:#fff1d6;color:#a35b00}.tag88.ok{background:#e3f6ec;color:var(--ok)}.lowp{color:#c0263e;font-weight:900}
 .tx .kv{font-size:14px}.txc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}.txc.sel{border-color:var(--pk)}.txc .t{display:flex;gap:10px;align-items:flex-start}.txc .t input[type=checkbox]{width:24px;height:24px;flex:none;margin-top:2px}.txc .t b{font-size:16px;line-height:1.35;overflow-wrap:anywhere}
 .txb{display:inline-block;font-size:12px;font-weight:900;padding:2px 8px;border-radius:99px;margin:2px 4px 0 0;white-space:nowrap}.txb.w{background:#fff1d6;color:#a35b00}.txb.d{background:#e3f6ec;color:var(--ok)}.txb.m{background:#ffe3e3;color:#c0263e}.txb.u{background:#eee;color:#555}
-.txf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.txf input{width:100%;height:auto;flex:none;margin:0;min-height:44px;border:2px solid var(--line);border-radius:10px;font-size:16px;padding:0 8px;min-width:0}.txf .w2{grid-column:1/-1}.txf .btn{min-height:44px}
+.txf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.txf input{width:100%;height:auto;flex:none;margin:0;min-height:44px;border:2px solid var(--line);border-radius:10px;font-size:16px;padding:0 8px;min-width:0}.txf .w2{grid-column:1/-1}.txf input.miss{border-color:#e6a417;background:#fff8dc}.txf input.miss::placeholder{color:#8a5a00;font-weight:800}.b88c .bt [data-rg]{margin:0 28px 0 0}@media(max-width:1023px){.b88c .bt [data-rg]{margin:0 0 12px}}.odd{display:block;color:#c0263e;font-size:13px;font-weight:800;margin-top:3px}.lgm{width:100%;min-height:42px;border:1px solid #b8c3d4;border-radius:8px;padding:0 10px;margin:6px 0;font-size:15px}.pkc{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;padding:8px 10px;border-radius:10px;background:#f4f6fb;font-size:14px;font-weight:700}.pkc label{display:flex;gap:6px;align-items:center;min-height:32px}.pkc input{width:20px;height:20px}.bc span,.bc small{white-space:nowrap}.txf .btn{min-height:44px}
 .txbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.txbar select,.txbar input{min-height:44px;border:2px solid var(--line);border-radius:10px;font-size:16px;padding:0 8px;background:#fff;min-width:0}.txact{display:grid;gap:8px}
 .shipset{display:grid;grid-template-columns:118px 1fr 58px;gap:6px;margin:4px 0 12px}.shipset select,.shipset input{min-height:40px;border:2px solid var(--line);border-radius:10px;font-size:14px;padding:0 6px;min-width:0;background:#fff}.shipset input[hidden]{display:block;visibility:hidden}.shipset .btn{min-height:40px;padding:0 6px;font-size:14px}
 .byl{margin-top:8px;display:flex;flex-direction:column;gap:5px}
@@ -299,9 +300,9 @@ body[data-t=ops] .opsb{display:grid;grid-template-columns:290px minmax(0,1fr);ga
 #opsTop{display:flex;gap:6px;flex:none;margin-right:8px}#opsTop button{min-height:32px;padding:0 12px;border:1px solid #43577a;border-radius:8px;background:none;color:#e6ecf6;font-size:13px;font-weight:700}#opsTop .ok{background:#1f6b46;border-color:#1f6b46;color:#fff}#opsTop .bad{background:#c0263e;border-color:#c0263e;color:#fff}
 #safeBar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:7px 20px;background:#e9eef6;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;font-weight:700}
 /* 1688: 왼쪽 메뉴 + 오른쪽 여러 칸 */
-body[data-t=agg] main{padding-left:236px;min-height:80vh}body[data-t=agg] main>.seg:first-child{position:fixed;left:20px;top:111px;width:200px;display:flex;flex-direction:column;gap:4px}
+body[data-t=agg] main{padding-left:236px;min-height:80vh}body[data-t=agg] :is(#lateTop,#lgTop,#weak){width:auto;margin-left:236px;margin-right:20px}body[data-t=agg] main>.seg:first-child{position:fixed;left:20px;top:111px;width:200px;display:flex;flex-direction:column;gap:4px}
 body[data-t=agg] main>.seg:first-child button{min-height:46px;border:1px solid transparent;border-radius:8px;background:none;text-align:left;padding:5px 12px;font-size:14px}body[data-t=agg] main>.seg:first-child button:hover{background:#e4eaf4}body[data-t=agg] main>.seg:first-child button.on{background:var(--pk);color:#fff}
-.b88c{border-width:1px;border-radius:10px;padding:12px;margin:0}body[data-t=agg] main:has(>.b88c),.sec:has(>.b88c),#rcL{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:start}body[data-t=agg] main:has(>.b88c)>:not(.b88c),.sec:has(>.b88c)>:not(.b88c),#rcL>:not(.b88c){grid-column:1/-1;margin-bottom:0!important}
+.b88c{border-width:1px;border-radius:10px;padding:12px;margin:0}body[data-t=agg] main:has(>.b88c),.sec:has(>.b88c),#rcL{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:start;align-content:start}body[data-t=agg] main:has(>.b88c)>:not(.b88c),.sec:has(>.b88c)>:not(.b88c),#rcL>:not(.b88c){grid-column:1/-1;margin-bottom:0!important}
 .sec>div[data-sk]{break-inside:avoid}.sec:has(>div[data-sk]){columns:2;column-gap:32px}.sec:has(>div[data-sk])>h3,.sec:has(>div[data-sk])>.sbox{column-span:all}
 .b88c .bt .btn{min-height:34px;font-size:13px}.bt88 .btn{min-height:38px}.need88>.bt88{grid-template-columns:1fr 1fr}
 .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi{border-width:1px}
@@ -456,14 +457,18 @@ const taxB=o=>o.taxGot?` <span class="nb tg ${bizReq(o)?'ok':'no'}" data-bizreq=
 const custKey=o=>String(o.tel||'').replace(/\D/g,'')||String(o.shop||'').replace(/\s/g,'');
 /* 몇 번째 주문인지: 같은 가게의 취소 안 된 더 이른 주문 수 + 1 (취소 주문은 0 = 표시 안 함) */
 function ordNo(o){if(o.status===CANCEL)return 0;const k=custKey(o);return 1+(S.orders||[]).filter(x=>x!==o&&x.status!==CANCEL&&custKey(x)===k&&((x.ts||0)<(o.ts||0)||((x.ts||0)===(o.ts||0)&&x.po<o.po))).length}
+/* 같은 가게의 바로 앞 주문 (재주문 힌트, 12/30) */
+const prevOrd=o=>{const k=custKey(o);return (S.orders||[]).filter(x=>x!==o&&x.status!==CANCEL&&custKey(x)===k&&(x.ts||0)<(o.ts||0)).sort((a,b)=>b.ts-a.ts)[0]};
 const shipB=o=>{const t=o.shipNow||o.shipType||'';return /혼합/.test(t)?`<span class="fl mix">🔀 ${o.shipMode==='분할발송'?'분할발송'+(o.fastSt?' (바로분 발송완료)':' (바로분 먼저!)'):o.shipMode==='묶음발송'?'묶음발송':'혼합'}</span>`:/예약/.test(t)?'<span class="fl pre">🗓️ 예약대기</span>':t?'<span class="fl now">⚡ 바로발송</span>':''};
 const allFast=o=>!!(o.items||[]).length&&o.items.every(t=>t.fast===true);   /* 전부 바로발송(현물) 주문 → 1688 단계 없음 (12/22 요청자) */
 const itemTag=(t,o)=>t.fast==null?'':`<span class="stg ${t.fast?'now':'pre'}">${t.fast?'바로발송'+(o&&/혼합/.test(o.shipNow||o.shipType||'')?(o.shipMode==='분할발송'?' · 먼저 따로 발송':' · 예약분과 같이 발송'):''):'예약'+(t.eta?'·'+esc(String(t.eta).replace(/\s+/g,'')):'')}</span>`;
 const TASK_WS='안내 미완료',needWs=o=>o.status!==CANCEL&&(o.workStep||0)<3,TASK_CHAT='방개설 미완료',TASK_PO='발주서 미전송',needChat=o=>o.status!==CANCEL&&!o.chatOpened,needPo=o=>o.status!==CANCEL&&!o.poSent;   /* 아직 안 한 일만 (2026-11-25) */
-function chips(){const L=['전체',TASK_LATE,CANCEL,TASK_WS,TASK_CHAT,TASK_PO].concat(STAGES);const nNow=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]&&/^바로/.test(o.shipNow||'')).length;
+let CHX=false;const TASKS=[TASK_WS,TASK_CHAT,TASK_PO];   /* 할 일 칩 3개는 기본 접힘 (12/30) */
+function chips(){const xo=CHX||TASKS.includes(F),L=['전체',TASK_LATE,CANCEL].concat(STAGES,xo?TASKS:[]);const nNow=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]&&/^바로/.test(o.shipNow||'')).length;
   const fl=PC.matches;   /* PC: 6단계는 위쪽 흐름 한 줄, 나머지는 아래 작은 단추 (카페24 '오늘의 할 일'처럼 건수 누르면 그 주문만) */
   $('chips').innerHTML=(fl?`<div class="flow">${STAGES.map((s,i)=>`<button type="button" class="f${i}${s===F?' on':''}" data-f="${esc(s)}" aria-pressed="${s===F}"><span>${esc(s)}</span><b>${S.counts[s]||0}</b></button>`).join('')}</div>`:'')+L.filter(s=>!fl||!STAGES.includes(s)).map(s=>`<button type="button" class="chip${s===F?' on':''}${s===TASK_CHAT||s===TASK_PO||s===TASK_WS?' task':''}${s===CANCEL?' cxc':''}${s===TASK_LATE?' latec':''}" data-f="${esc(s)}">${s===TASK_WS?'📝 ':s===TASK_CHAT?'💬 ':s===TASK_PO?'📄 ':''}${s===CANCEL?'❌ ':''}${esc(s)}<b>${s===TASK_LATE?S.orders.filter(late).length:s===TASK_WS?S.orders.filter(needWs).length:s===TASK_CHAT?S.orders.filter(needChat).length:s===TASK_PO?S.orders.filter(needPo).length:(S.counts[s]||0)}</b></button>`).join('')+
-  `<button type="button" class="chip shipf${SHIPF==='now'?' on':''}" data-shipf="now">⚡ 바로발송만<b>${nNow}</b></button>`}
+  `<button type="button" class="chip shipf${SHIPF==='now'?' on':''}" data-shipf="now">⚡ 바로발송만<b>${nNow}</b></button><button type="button" class="chip" data-chx aria-expanded="${xo}">${xo?'접기 ▴':'안내·방개설·발주서 더보기 ▾'}</button>`}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-chx]'))return;const o=CHX||TASKS.includes(F);CHX=!o;if(o&&TASKS.includes(F)){F='전체';renderOrders()}else chips()});
 /* 목록 카드용 짧은 주소: 우편번호·상세주소 빼고 '대전 유성구 죽동로297번길 24'까지 (12/23 요청자) */
 function shortAddr(a){const w=String(a||'').replace(/^\s*\(\d{5}\)\s*/,'').trim().split(/\s+/).filter(Boolean);let k=w.findIndex((t,i)=>i>=2&&/^(산)?\d+(-\d+)?(번지)?,?$/.test(t));if(k<0)k=Math.min(w.length,4)-1;return w.slice(0,k+1).join(' ').replace(/,$/,'')}
 function match(o){if(F===TASK_LATE){if(!late(o))return false}else if(F===TASK_WS){if(!needWs(o))return false}else if(F===TASK_CHAT){if(!needChat(o))return false}else if(F===TASK_PO){if(!needPo(o))return false}else if(F!=='전체'&&o.status!==F)return false;if(STATF&&!statOk(o,STATF))return false;if(SHIPF==='now'&&!/^바로/.test(o.shipNow||''))return false;if(!Q)return true;const q=Q.replace(/\s/g,'').toLowerCase();return [o.shop,o.who,o.po,o.addr||'',o.tel.replace(/\D/g,'').slice(-4),o.tel.replace(/\D/g,''),...(PC.matches?[o.invoice||'',...o.items.map(t=>t.c+t.n)]:[])].some(x=>String(x).replace(/\s/g,'').toLowerCase().includes(q))}
@@ -493,6 +498,7 @@ function lgPane(){openPo='';const fresh=$('pane').hidden;
   const row=x=>{const d=x.due&&x.status!=='입금완료'?lgDays(x.due):null;return `<div class="lg"><div class="t"><span>${esc(x.shop)}</span><b>${won(x.amount)}</b></div>
     <div class="s">${[x.note,x.po,'등록 '+x.date,x.memo].filter(Boolean).map(esc).join(' · ')}</div>
     ${x.status==='입금완료'?'<div class="due" style="color:var(--sub)">✅ 입금완료</div>':x.due?`<div class="due${d>0?' over':''}">${d>0?`⏰ 약속일 ${esc(x.due)} — ${d}일 지남`:d===0?`오늘 입금 약속 (${esc(x.due)})`:`입금 약속일 ${esc(x.due)} (${-d}일 남음)`}</div>`:'<div class="due">약속일 없음</div>'}
+    ${x.status==='입금완료'?'':`<input class="lgm" maxlength="80" data-lgm="${x.id}" placeholder="확인 메모 (예: 12/30 캡처 대조 완료)" aria-label="${esc(x.shop)} 입금 확인 메모">`}
     <button type="button" class="btn ghost w" data-lgst="${x.id}" data-to="${x.status==='입금완료'?'미수':'입금완료'}">${x.status==='입금완료'?'미수로 되돌리기':'입금 받음 ✓'}</button></div>`};
   const tot=open.reduce((a,x)=>a+x.amount,0)+ws.reduce((a,g)=>a+g.sum,0);
   $('pT').innerHTML=`💰 미수금 장부 <span style="color:#1d4ed8">${won(tot)}</span>`;
@@ -508,7 +514,7 @@ function lgPane(){openPo='';const fresh=$('pane').hidden;
   $('lgAdd').onclick=async e=>{const b=e.target,v=id=>$(id).value.trim();b.disabled=true;b.textContent='저장 중…';
     try{const r=await call('adminLedgerSave',{shop:v('lgShop'),amount:v('lgAmt'),due:v('lgDue'),note:v('lgNote'),po:v('lgPo'),memo:v('lgMemo')});LG.push(r.row);keep.set('pb_lg',LG);render();toast('장부에 적었습니다');lgPane()}catch(x){toast(x.message);b.disabled=false;b.textContent='장부에 추가'}};
   $('pB').querySelectorAll('[data-lgst]').forEach(b=>b.onclick=async()=>{b.disabled=true;
-    try{const r=await call('adminLedgerSave',{id:Number(b.dataset.lgst),status:b.dataset.to});LG=LG.map(x=>x.id===r.row.id?r.row:x);keep.set('pb_lg',LG);render();toast(r.row.status==='입금완료'?'입금완료로 바꿨습니다':'미수로 되돌렸습니다');lgPane()}catch(x){toast(x.message);b.disabled=false}})}
+    try{const r=await call('adminLedgerSave',Object.assign({id:Number(b.dataset.lgst),status:b.dataset.to},(i=>i&&i.value.trim()?{memo:[(LG.find(x=>x.id===+b.dataset.lgst)||{}).memo,i.value.trim()].filter(Boolean).join(' · ')}:{})(b.parentNode.querySelector('[data-lgm]'))));LG=LG.map(x=>x.id===r.row.id?r.row:x);keep.set('pb_lg',LG);render();toast(r.row.status==='입금완료'?'입금완료로 바꿨습니다':'미수로 되돌렸습니다');lgPane()}catch(x){toast(x.message);b.disabled=false}})}
 function unpaidDays(o){return o.pay==='입금대기'&&o.status!==CANCEL&&o.ts?kday(Date.now())-kday(o.ts):0}
 function card(o){
   const i=sIdx(o.status),first=nm((o.items[0]||{}).n),dn=unpaidDays(o);
@@ -553,7 +559,7 @@ function ordRowPc(o){const q=Q.replace(/\s/g,'').toLowerCase(),hit=t=>q&&(t.c+t.
   const fl=(cx?'':shipB(o))+(n===1?'<span class="fl newc">첫주문</span>':'')+(PCV(o)?'<span class="fl warn">개인통관 전환</span>':'')+(PPX(o)&&!cx?'<span class="fl warn">부분 취소</span>':'')+(o.card?`<span class="fl cardp">법인카드${o.payLink?' · 링크 저장됨':''}</span>`:'')+(o.pgType==='PG_CARD'?`<span class="fl cardp">카드PG · ${esc(o.pgStatus||'')}</span>`:'')+(o.route==='카톡'?'<span class="fl kk">카톡</span>':'')+(o.coupon?`<span class="fl cp">${esc(o.coupon)}</span>`:'')+(o.partial?'<span class="fl red">부분발송</span>':'')+(!o.card&&o.pay==='입금대기'&&(dn>=2||i>0)?`<span class="fl warn">미입금${dn?' D+'+dn:''}${i>0?' · 선발주':''}</span>`:'');
   return `<tr class="${cx?'cx':lt?'late':''}${OSEL.has(o.po)?' on':''}" data-open="${esc(o.po)}"><td class="pck"><input type="checkbox" data-oc="${esc(o.po)}"${OSEL.has(o.po)?' checked':''} aria-label="${esc(o.shop||o.po)} 선택"></td><td>${ol>2?'':lamp(ol,['늦어짐 · 지금 바로','우리가 할 차례 · 오늘 안에','기다리는 중'][ol])} <span class="badge ${bCls(o.status)}">${esc(stLab(o,o.status))}</span>${lt?`<span class="pcl">${lt.map(esc).join(' · ')}</span>`:''}</td>
     <td><b>${esc(o.po.slice(3))}</b><span class="ps" title="${esc(o.date)}">${esc(String(o.date||'').replace(/^\d{4}-(\d\d)-/,'$1/'))}${o.changedAt?`<br>변경 ${esc(String(o.changedAt).replace(/^\d{4}-(\d\d)-/,'$1/'))}`:''}</span></td>
-    <td><button type="button" class="pcn" data-open="${esc(o.po)}">${esc(o.shop||'-')}</button><span class="ps pc1" title="${esc(o.addr||'')}">${esc(o.who||'-')}${o.addr?' · '+esc(shortAddr(o.addr)):''}</span><span class="ps">${o.tel?esc(String(o.tel).replace(/\D/g,'').replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3')):''}</span></td>
+    <td><button type="button" class="pcn" data-open="${esc(o.po)}">${esc(o.shop||'-')}</button><span class="ps pc1" title="${esc(o.addr||'')}">${esc(o.who||'-')}${o.addr?' · '+esc(shortAddr(o.addr)):''}</span><span class="ps">${o.tel?esc(String(o.tel).replace(/\D/g,'').replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3')):''}</span>${(p=>p?`<span class="ps">지난 주문 ${esc(String(p.date||'').split(' ')[0])} · <span class="nb">${won(p.total)}</span></span>`:'')(cx?null:prevOrd(o))}</td>
     <td class="pci">${its.slice(0,2).map(t=>`<div>${picH(t)}<span>${esc(nm(t.n).main)}${nm(t.n).op?` <small>${esc(nm(t.n).op)}</small>`:''}</span><b>${qL(t)}</b></div>`).join('')}${o.items.length>2?`<span class="ps" title="${esc(its.slice(2).map(t=>nm(t.n).main+' '+qL(t)).join('\n'))}">외 ${o.items.length-2}종 더</span>`:''}</td>
     <td class="r"><b>${won(o.total)}</b><span class="ps">총 ${nq(o.packs)}팩</span></td>
     <td>${fl?`<div class="flags">${fl}</div>`:''}${o.clientNote&&!cx?`<div class="pcm y">${esc(o.clientNote)}</div>`:''}${o.memo?`<div class="pcm" title="${esc(o.memo)}">요청: ${esc(o.memo)}</div>`:''}${o.taxGot?`<div class="tgs">${taxB(o)}</div>`:''}${am?`<div class="pcm" title="${esc(am)}">메모: ${esc(am)}</div>`:''}${o.invoice?`<div class="pcm g">${esc(o.courier)} ${esc(o.invoice)}</div>`:''}</td>
@@ -819,7 +825,7 @@ function mcOpen(){
     <div class="mcq"><button type="button" data-mcr="370">35% 표준 마진가 (×370)</button><button type="button" data-mcr="400">38% 고마진가 (×400)</button></div>
     <div class="mcres" id="mcRes"></div>
     <button class="btn w pk" type="button" id="mcCp" style="margin-top:12px">📋 카톡 단가체크 양식 복사</button>
-    <p class="ps" style="margin-top:8px">수입 원가 = 위안 × 기준(250원 = 1위안 200원 × 부대비용 1.25). 1팩 총원가 = 수입 원가 × 개수 + 포장·배송 버퍼. 마진율 = 순이익 ÷ 1팩 공급가 (VAT·카드수수료 제외).</p></div>`;
+    <p class="ps" style="margin-top:8px">수입원가 = 위안 × 기준(250원 = 1위안 200원 × 부대비용 1.25). 1팩 총원가 = 수입원가×개수 + 포장·배송 버퍼. 마진율 = 순이익 ÷ 1팩 공급가 (VAT·카드수수료 제외).</p></div>`;
   openPane();
   const B=$('pB'),num=v=>parseFloat(String(v).replace(/[^0-9.]/g,''))||0;
   const save=()=>{try{localStorage.setItem('pb_mc',JSON.stringify(MC))}catch(e){}};
@@ -836,7 +842,7 @@ function mcOpen(){
     const sg=n=>(n>=0?'+':'−')+won(Math.abs(n));
     $('mcRes').innerHTML=`${y<3?`<div class="mcbadge mid" style="margin:0 0 10px;font-size:14px">⚠️ 3위안 미만 초저가: 국내 핸들링 비용 때문에 개당 최소 500원 이상으로 잡으세요</div>`:''}
       <div class="kv"><span>수입 원가</span><span>개당 <b>${won(cost)}</b></span></div>
-      <div class="kv"><span>1팩 총원가 <small>(+포장 ${won(buf)})</small></span><span><b>${won(R.packCost)}</b></span></div>
+      <div class="kv"><span>1팩 총원가</span><span><b>${won(R.packCost)}</b><br><small>수입원가 ${won(cost)}×${pk}개 + 포장·배송 버퍼 ${won(buf)}</small></span></div>
       <div class="kv"><span>1팩 공급가 <small>(VAT별도)</small></span><span><b>${won(R.packPr)}</b></span></div>
       <div class="kv"><span>VAT 포함 입금액</span><span>${won(R.packInc)}</span></div>
       <div class="kv"><span>실질 순이익</span><span>1팩 <b>${sg(R.packM)}</b> · 개당 ${sg(R.m)}</span></div>
@@ -1023,6 +1029,7 @@ function renderAgg(){
   }else{
     h+=pick.length?pick.map(o=>`<div class="sec"><h3>${esc(o.shop)} <small style="color:var(--sub)">(${esc(o.who)}) · ${esc(o.po)}</small> ${shipB(o)}</h3><div class="addr" style="margin-bottom:6px">${esc(o.addr)}</div>
       <ul class="items pick">${o.items.map((t,k)=>{const x=nm(t.n);return `<li>${picH(t)}<label style="flex:1;min-width:0"><input type="checkbox" data-pk="${esc(o.po)}-${k}"><span>${esc(x.main)}${itemTag(t)}${x.op?`<span class="op">${esc(x.op)}</span>`:''}</span></label><b>${qL(t)}</b></li>`}).join('')}</ul>
+      <div class="pkc" role="group" aria-label="발송 전 확인"><span>발송 전 확인</span>${[...(o.items.length>1?[['box','한 박스에 같이 포장']]:[]),['opp','OPP 봉투 개수'],['made','원산지 스티커']].map(([k,t])=>`<label><input type="checkbox" data-pk="${esc(o.po)}-${k}"> ${t}</label>`).join('')}</div>
       <button class="btn w" type="button" data-inv="${esc(o.po)}" style="margin-top:8px">국내 송장 입력</button></div>`).join(''):`<div class="empty">한국도착(통관) 주문이 없습니다</div>`;
     $('main').innerHTML=h;
     $('main').querySelectorAll('[data-pk]').forEach(c=>{const k='pk_'+c.dataset.pk;c.checked=store.get(k)==='1';c.addEventListener('change',()=>store.set(k,c.checked?'1':null))});
@@ -1047,7 +1054,7 @@ const onStk=()=>TAB==='agg'&&AGG==='stk';   /* 재고·입고요청은 1688 탭 
 async function renderStk(){
   if(!STK){$('main').innerHTML=AGGHEAD+'<div class="spin">불러오는 중…</div>';try{STK=await call('adminStock',{})}catch(e){$('main').innerHTML=AGGHEAD+`<div class="empty">${esc(e.message)}</div>`;return}}
   if(!onStk())return;
-  $('main').innerHTML=AGGHEAD+wishHtml()+newItemsHtml()+`<div class="sec"><h3>상품 재고 (${STK.products.length}개)</h3><div class="sbox" style="margin:0 0 8px"><input id="stkQ" type="search" placeholder="상품 이름·코드 검색 (품절 → 품절만)" aria-label="재고 검색" value="${esc(STKQ)}"></div>${STK.products.map(p=>`<div data-sk="${esc((p.n+' '+p.c+(p.out?' 품절':'')).toLowerCase())}"><div class="stk"><span>${esc(nm(p.n).main)}<span class="ps">${esc(p.c)} · ${p.pack}개입</span></span><b class="${p.out?'out':''}">${p.left==null?'원활':`${p.left}개 (${p.packs}팩)`}${p.out?' · 품절':''}</b></div>
+  $('main').innerHTML=AGGHEAD+wishHtml()+newItemsHtml()+`<div class="sec"><h3>상품 재고 (${STK.products.length}개)</h3><div class="sbox" style="margin:0 0 8px"><input id="stkQ" type="search" placeholder="상품 이름·코드 검색 (품절 → 품절만)" aria-label="재고 검색" value="${esc(STKQ)}"></div>${STK.products.map(p=>`<div data-sk="${esc((p.n+' '+p.c+(p.out?' 품절':'')).toLowerCase())}"><div class="stk"><span>${esc(nm(p.n).main)}<span class="ps">${esc(p.c)} · ${p.pack}개입</span>${oddH(p.left,p.pack)}</span><b class="${p.out?'out':''}">${p.left==null?'원활':`${p.left}개 (${p.packs}팩)`}${p.out?' · 품절':''}</b></div>
       <div class="shipset" data-sc="${esc(p.c)}"><select data-st aria-label="발송구분"><option value="바로발송"${p.fast?' selected':''}>⚡ 바로발송</option><option value="예약발송"${p.fast?'':' selected'}>🗓️ 예약발송</option></select><input data-eta placeholder="입고예정 (예: 12/03 예정)" value="${esc(p.eta||'')}" ${p.fast?'hidden':''} aria-label="입고예정일"><button type="button" class="btn" data-ss>저장</button></div></div>`).join('')}
     <p class="ps" style="margin-top:8px">재고 숫자는 시트 '품목_단가_마스터' 재고 칸에서 고칩니다. 예약발송 상품의 재고 숫자는 '예약 받을 수 있는 한도'로 쓰이고, 비워 두거나 '원활'이면 무제한 예약입니다. 예약 물량이 창고에 도착하면 '⚡ 바로발송'으로 바꿔 저장하세요.</p></div>
     ${(()=>{const due=STK.requests.filter(r=>!r.done&&r.st==='판매중'),g={};due.forEach(r=>{(g[r.c]=g[r.c]||{n:r.n,list:[]}).list.push(r)});
@@ -1147,7 +1154,7 @@ function renderSta(){
   const P={today:['오늘',t0],'7d':['최근 7일',t0-6*864e5],month:['이번 달',new Date(now.getFullYear(),now.getMonth(),1).getTime()],all:['전체',0]};
   const all=S.orders.filter(o=>o.ts>=P[STP][1]),live=all.filter(o=>o.status!==CANCEL),wait=live.filter(o=>o.status===STAGES[0]),paid=live.filter(o=>o.status!==STAGES[0]);
   const sum=L=>L.reduce((a,o)=>a+(o.total||0),0),shops=new Set(live.map(o=>o.shop||o.who));
-  const prod={},cust={};live.forEach(o=>{o.items.forEach(t=>{const k=t.c,x=prod[k]||(prod[k]={n:nm(t.n).main,q:0,sum:0});x.q+=t.q;x.sum+=t.sum});const c=cust[o.shop||o.who]||(cust[o.shop||o.who]={n:o.shop||o.who,cnt:0,sum:0});c.cnt++;c.sum+=o.total||0});
+  const prod={},cust={};live.forEach(o=>{o.items.forEach(t=>{const k=t.c,x=prod[k]||(prod[k]={n:nm(t.n).main,q:0,sum:0});x.q+=t.q;x.sum+=t.sum});const c=cust[o.shop||o.who]||(cust[o.shop||o.who]={n:o.shop||o.who,cnt:0,sum:0});c.cnt++;c.sum+=o.total||0;if(!c.last||(o.ts||0)>(c.last.ts||0))c.last=o});
   const top=(m,k)=>Object.values(m).sort((a,b)=>b[k]-a[k]).slice(0,5);
   const days=[...Array(7)].map((_,i)=>{const t=t0-(6-i)*864e5,k=dayKey(t),L=S.orders.filter(o=>o.status!==CANCEL&&o.ts&&dayKey(o.ts)===k);return {lab:(new Date(t).getMonth()+1)+'/'+new Date(t).getDate(),n:L.length,sum:sum(L)}});
   const mx=Math.max(1,...days.map(d=>d.sum));
@@ -1156,7 +1163,7 @@ function renderSta(){
     <div class="kpis">${card('주문',live.length+'건',won(sum(live)))}${card('입금 확인',paid.length+'건',won(sum(paid)))}${card('입금 대기',wait.length+'건',won(sum(wait)))}${card('평균 주문',live.length?won(Math.round(sum(live)/live.length)):'-',`거래처 ${shops.size}곳 · 취소 ${all.length-live.length}건`)}</div>
     <div class="sec"><h3>최근 7일 주문금액 <span class="ps">(취소 제외)</span></h3><div class="bars">${days.map(d=>`<div class="bc"><i style="height:${Math.round(d.sum/mx*100)}%" title="${won(d.sum)}"></i><span>${d.lab}</span><small>${d.n}건</small></div>`).join('')}</div></div>
     <div class="sec"><h3>많이 나간 상품 TOP 5 <span class="ps">(${P[STP][0]})</span></h3>${Object.keys(prod).length?top(prod,'q').map((x,i)=>`<div class="stk"><span>${i+1}. ${esc(x.n)}</span><b>${x.q}팩</b></div>`).join(''):'<div class="ps">주문이 없습니다</div>'}</div>
-    <div class="sec"><h3>거래처별 주문 TOP 5 <span class="ps">(${P[STP][0]})</span></h3>${Object.keys(cust).length?top(cust,'sum').map((x,i)=>`<div class="stk"><span>${i+1}. ${esc(x.n)}<span class="ps">${x.cnt}건</span></span><b>${won(x.sum)}</b></div>`).join(''):'<div class="ps">주문이 없습니다</div>'}</div>
+    <div class="sec"><h3>거래처별 주문 TOP 5 <span class="ps">(${P[STP][0]})</span></h3>${Object.keys(cust).length?top(cust,'sum').map((x,i)=>`<div class="stk"><span>${i+1}. ${esc(x.n)}<span class="ps">${x.cnt}건 · 최근 주문 ${esc(String(x.last.date||'').split(' ')[0])} <span class="nb">${won(x.last.total||0)}</span></span></span><b>${won(x.sum)}</b></div>`).join(''):'<div class="ps">주문이 없습니다</div>'}</div>
     <p class="ps">금액은 입금액(VAT·배송비 포함) 기준, 취소 주문은 빼고 셉니다. 위 '새로고침'을 누르면 최신 주문으로 다시 계산합니다.</p>`;
 }
 
@@ -1557,13 +1564,15 @@ function needHtml(N){if(!N)return '';const P=N.paid,W=N.wait,tot=P.items.reduce(
     ${(N.waitOrders||[]).length?`<details class="sec" open><summary>⏳ 입금 대기 중 · 주문 ${N.waitOrders.length}건 (입금 전에 미리 1688 주문하려면 '선발주')</summary>
       ${N.waitOrders.map(o=>`<div class="kv"><span>${esc(o.shop)} <small class="ps" style="display:inline">${esc(o.po.slice(-5))}</small></span><span><button type="button" class="btn ghost" style="min-height:34px;padding:4px 10px" data-pre="${esc(o.po)}" data-pm="on">+ 선발주</button></span></div>`).join('')}
       ${W.items.map(needRow).join('')}</details>`:''}`}
+/* 재고 개수가 팩으로 안 떨어지면 경고 (12/30). 표시만 — 숫자는 시트에서 사람이 고침 */
+const oddH=(n,pk)=>n!=null&&pk>1&&n%pk?`<span class="odd">⚠ ${pk}개씩 안 나눠져요: 재고 ${nq(n)}개 = ${Math.floor(n/pk)}팩 + 낱개 ${n%pk}개</span>`:'';
 /* 🇰🇷 한국 창고 재고 파악용: 창고 실물 = 판매 가능(시트 재고) + 아직 안 나간 주문 */
 const pkN=(n,pk)=>n==null?'':`${n}팩${pk>1?` <small>(${(n*pk).toLocaleString()}개)</small>`:''}`;
 function krHtml(D){D=D||[];const F=D.filter(x=>x.fast);
   return `<div class="sec kr88"><h3>🇰🇷 한국 창고 재고 <span class="ps" style="display:inline">(바로발송 상품 ${F.length}개)</span></h3>
     <p class="ps" style="margin:0 0 6px">창고 실물 = 판매 가능 + 아직 안 나간 주문. 실사 숫자와 다르면 시트 재고 칸(판매 가능)을 고치세요.</p>
     ${F.length?F.map(x=>`<div class="b88r">${b88Pic(x.pic,'pic')}<div><b>${esc(nm(x.n).main)}${x.hidden?' <i class="tag88">숨김</i>':''}</b>
-      <div class="kg"><span>창고 실물<b>${x.real!=null?pkN(x.real,x.pack):'원활'}</b></span><span>출고 대기<b class="${x.out?'o':''}">${pkN(x.out,x.pack)||'0팩'}</b></span><span>판매 가능<b class="${x.sell!=null&&x.sell<=3?'lowp':''}">${x.sell!=null?pkN(x.sell,x.pack):esc(x.raw)}</b></span></div>
+      <div class="kg"><span>창고 실물<b>${x.real!=null?pkN(x.real,x.pack):'원활'}</b></span><span>출고 대기<b class="${x.out?'o':''}">${pkN(x.out,x.pack)||'0팩'}</b></span><span>판매 가능<b class="${x.sell!=null&&x.sell<=3?'lowp':''}">${x.sell!=null?pkN(x.sell,x.pack):esc(x.raw)}</b></span></div>${oddH(x.left,x.pack)}
       ${x.outOrders.length?`<span class="ps">${x.outOrders.map(o=>`${esc(o.shop)} ${nq(o.q)}팩(${esc(o.st)})`).join(' · ')}</span>`:''}
       <span class="ps">${esc(x.c)} · ${x.pack}개입</span></div></div>`).join(''):'<div class="ps">바로발송 상품이 없습니다</div>'}
     <button type="button" class="btn w ghost" id="krCp" style="margin-top:10px">📋 한국 창고 재고 복사 (실사용)</button></div>`}
@@ -1678,7 +1687,7 @@ function bindSel(m){m.querySelectorAll('[data-sel]').forEach(d=>{const id=d.data
   d.ontoggle=()=>{s.open=d.open};d.querySelectorAll('[data-s]').forEach(c=>c.onchange=()=>{s[c.dataset.s]=c.checked;up()});
   d.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{s.place=b.dataset.sp;up()});ta.oninput=()=>{s.txt=ta.value;up()};
   q('[data-sc]').onclick=()=>{const t=selText(x,s);t?copy(t,'복사했습니다. 1688 채팅창에 붙여넣으세요'):toast('새로고침한 뒤 다시 눌러 주세요')};up()})}
-function optPane(id){const x=BUY&&BUY.list.find(y=>y.id===id);if(!x)return;openPo='';let next=x.nextNo||1;
+function optPane(id,only){const x=BUY&&BUY.list.find(y=>y.id===id);if(!x)return;openPo='';let next=x.nextNo||1;
   const mk=o=>Object.assign({id:`${x.id}#${next++}`,op:'',need:0,ord:null,no:'',paid:'',got:null,gotK:'',track:'',form:'',place:'',addr:false,refund:'',auto:'',claim:'',proof:''},o||{});
   let L=x.opts&&x.opts.length?x.opts.map(o=>({...o})):(x.seed||[]).map(mk);
   const C=[['no','1688 주문번호 (숫자 19자리)','text" inputmode="numeric" maxlength="24'],['paid','1688 결제일','date'],['track','중국 운송장번호','text'],['form','배대지 신청서번호','text'],['refund','환불 마감일','date'],['auto','자동 수령확인일','date'],['proof','증빙사진 주소 (https://)','url']],CL=['','문의중','환불신청','완료'],v=z=>z==null?'':esc(String(z));
@@ -1687,6 +1696,13 @@ function optPane(id){const x=BUY&&BUY.list.find(y=>y.id===id);if(!x)return;openP
     <details><summary>이 옵션만 주문번호·운송장이 다를 때</summary>${plc('data-k="place"',o.place)}${C.map(([k,t,ty])=>`<label>${t}<input data-k="${k}" type="${ty}" value="${v(o[k])}"></label>`).join('')}</details>
     ${o.got!=null&&o.got!==''?`<label class="kmchk"><input type="checkbox" data-gk${o.gotK==='임시'?'':' checked'}> 입고 수량은 실제로 센 값 (실측)</label>`:''}
     ${L.length>1?`<button type="button" class="lnk" data-del="${i}">이 줄 빼기</button>`:''}</div>`;
+  const save=async b=>{b.disabled=true;try{await call('save1688Opts',{id:x.id,rows:L});toast('저장했습니다');closePane();if(TAB==='ops')await opsLoad();else await renderBuy(true)}catch(z){toast(z.message);b.disabled=false}};
+  /* 신청서번호가 빈 줄만 (배대지 상태판에서 열 때). 이미 번호가 있는 줄은 그대로 저장 */
+  if(only){const E=L.filter(fwBlank),u=uniqOf(E,'place');$('pT').innerHTML='🚢 신청서번호 적기';
+    $('pB').innerHTML=`<div class="sec"><h3>${esc(nm(x.name).main)}</h3><div class="ps">${esc(poTag(x))}</div></div><div class="sec cpform"><h3>빈 줄 ${E.length}개에 같은 번호 넣기</h3>${plc('id="obP"',u.length===1?u[0]:'',u.length>1)}<label>배대지 신청서번호<input id="obA" type="text"></label></div>
+      <div class="sec cpform"><h3>줄마다 확인</h3>${E.map((o,i)=>`<label>${esc(o.op)} <span class="ps" style="display:inline">${goalOf(o)}개${o.no?' · 주문 '+esc(o.no):''}</span><input data-ob1="${i}" type="text" aria-label="${esc(o.op)} 신청서번호"></label>`).join('')}<button type="button" class="btn w pk" id="obS" style="margin-top:10px">저장</button><button type="button" class="btn w ghost" id="obF" style="margin-top:8px">다른 칸도 고치기</button></div>`;
+    const I=[...$('pB').querySelectorAll('[data-ob1]')];I.forEach((e,i)=>e.oninput=()=>{E[i].form=e.value});$('obA').oninput=e=>I.forEach((z,i)=>{z.value=E[i].form=e.target.value});$('obP').onchange=e=>{if(e.target.value)E.forEach(o=>o.place=e.target.value)};
+    $('obS').onclick=e=>{if(!E.some(o=>o.form.trim()||o.place==='NC')){toast('신청서번호를 적어 주세요');return}save(e.target)};$('obF').onclick=()=>optPane(id);openPane();$('pB').scrollTop=0;return}
   const draw=()=>{$('pB').innerHTML=`<div class="sec"><h3>${esc(nm(x.name).main)}</h3><div class="ps">${esc(poTag(x))} · ${x.qty}팩${x.pack?` (${x.qty*x.pack}개)`:''} · ${esc(x.code)}</div>${dupHtml(x)}</div>
     <div class="sec cpform"><h3>모든 옵션에 같이 넣기</h3>${(u=>plc('data-all="place"',u.length===1?u[0]:'',u.length>1))([...new Set(L.map(o=>o.place||''))])}${C.map(([k,t,ty])=>{const u=[...new Set(L.map(o=>o[k]||''))];return `<label>${t}<input data-all="${k}" type="${ty}" value="${u.length===1?v(u[0]):''}"${u.length>1?' placeholder="옵션마다 다름"':''}></label>`}).join('')}<label>클레임 상태<select id="opCl">${CL.map(t=>`<option value="${t}"${L.every(o=>(o.claim||'')===t)?' selected':''}>${t||'없음'}</option>`).join('')}</select></label>
       <label class="kmchk"><input type="checkbox" id="opAd"${L.every(o=>o.addr)?' checked':''}> 1688 주문의 받는 곳 주소를 확인했어요</label></div>
@@ -1698,7 +1714,7 @@ function optPane(id){const x=BUY&&BUY.list.find(y=>y.id===id);if(!x)return;openP
     B.querySelectorAll('[data-all]').forEach(e=>e.oninput=()=>{const k=e.dataset.all;L.forEach(o=>o[k]=e.value);B.querySelectorAll(`[data-k="${k}"]`).forEach(z=>z.value=e.value);sel()});
     B.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.del,1);draw()});
     $('opAdd').onclick=()=>{const a=L[0]||{};L.push(mk({no:a.no,paid:a.paid,track:a.track,form:a.form,place:a.place,addr:a.addr,refund:a.refund,auto:a.auto,claim:a.claim,proof:a.proof}));draw()};
-    $('opSave').onclick=async e=>{const b=e.target;b.disabled=true;try{await call('save1688Opts',{id:x.id,rows:L});toast('저장했습니다');closePane();if(TAB==='ops')await opsLoad();else await renderBuy(true)}catch(z){toast(z.message);b.disabled=false}}};
+    $('opSave').onclick=e=>save(e.target)};
   $('pT').innerHTML='🔗 1688 주문 연결';draw();openPane();$('pB').scrollTop=0}
 /* 상품코드별로 묶고 그 안에서 옵션별로 합침. 검색어에 맞는 줄만 더하므로 1688 주문번호·신청서번호로 찾으면 그 주문만의 부족이 나옴 */
 function renderRcv(){const m=$('main'),ALL=(BUY.list||[]).filter(x=>x.status!=='취소'),none=ALL.filter(x=>x.status!=='창고입고완료'&&!(x.opts||[]).length).length;
@@ -1748,7 +1764,7 @@ function renderOps(){const m=$('main');if(!OPS){m.innerHTML='<div class="spin">�
     <div class="sec oS"><h3>🗓 ${OPW?'이번 주':`오늘 (${N.dow})`} 할 일 <button type="button" class="lnk" id="opW">${OPW?'오늘만 보기':'이번 주 전체'}</button></h3><div class="ps" id="opSt" role="status"${OPSW?'':' hidden'}>${opsWt()}</div>${pc&&!OPW?`<div class="pgr"><i style="width:${B.length?Math.round(B.filter(b=>b.done).length/B.length*100):0}%"></i></div><div class="ps">${B.length}개 중 ${B.filter(b=>b.done).length}개 완료</div>`:''}
       ${B.map(b=>`<div class="blk${live(b)?' now':''}${b.done?' done':''}${b.id===OPB?' sel':''}"><input type="checkbox" data-bd="${b.id}"${b.done?' checked':''} aria-label="${esc(b.name)} 완료"><button type="button" data-bs="${b.id}" aria-pressed="${b.id===OPB}"><b>${(x=>x.length?lamp(Math.min(...x))+' ':'')(D.exc.filter(e=>b.f.includes(e.k)).map(lampOf))}${esc(b.name)}</b> <span class="nb ps" style="display:inline-block">${OPW?esc(b.day)+' ':''}${esc(b.time)}${live(b)?' · 지금':''}</span><span class="ps">${nbp(b.todo)}</span></button><span class="bn${blkN(b)?' on':''}">${blkN(b)}건</span></div>`).join('')||'<div class="ps">오늘 블록이 없습니다</div>'}
       <div class="ps">빨간 숫자 = 그 시간에 확인할 남은 건수. 누르면 ${pc?'오른쪽':'아래'}에 그 일만 보여요</div>
-      <div class="ps">남은 일 모두 <b>${opsAll()}건</b> = ${[['예외',D.exc.length],['수집',colN()],['답장',repN()],['메모',memoN()]].map(x=>x.join(' ')).join(' · ')}. 같은 일이 위 여러 칸에 겹쳐 세어질 수 있어요</div></div>
+      <div class="ps">남은 일 <b>${opsAll()}건</b> (한 가지를 한 번만 셈) = ${[['예외',D.exc.length],['수집',colN()],['답장',repN()],['메모',memoN()]].map(x=>x.join(' ')).join(' · ')}. 시간대 칸은 같은 일이 여러 칸에 나올 수 있어 더하면 더 많아요</div></div>
     ${sel&&!pc?`<div class="chips oX" style="margin-bottom:10px"><button type="button" class="chip on" id="opX">${esc(sel.name)}만 보는 중 ×</button></div>`:''}
     ${pc?`<div class="oT" role="tablist">${TB.map(([k,t,n])=>`<button type="button" role="tab" aria-selected="${V===k}" class="${V===k?'on':''}" data-ov="${k}">${t} <b>${n}</b></button>`).join('')}${sel?`<button type="button" class="chip on" id="opX">${esc(sel.name)}만 보는 중 ×</button>`:''}</div>`+(V==='c'?colPc():''):inF('수집 대기')?`<button type="button" class="btn w${D.collect.length?' pk':' ghost'}" id="opC" style="margin-bottom:12px"${D.collect.length?'':' disabled'}>${colN()?`📥 수집 대기 ${colN()}건 확인·반영`:D.collect.length?`시트에 없는 1688 주문 ${D.collect.length}건 보기`:'📥 반영할 수집 없음'}</button>`:''}
     ${(pc?V!=='e':sel&&!sel.f.some(k=>D.kinds.includes(k)))?'':`<div class="sec oE"><h3>⚠ 확인할 예외 ${E.length}건</h3>${sel?'':`<div class="chips" style="margin-bottom:8px">${['전체'].concat(LAMP.filter((l,i)=>D.exc.some(e=>lampOf(e)===i)),kinds).map(k=>`<button type="button" class="chip${OPK===k?' on':''}" data-ok="${k}">${k}${LAMP.includes(k)?' '+LAMPT[LAMP.indexOf(k)]:''} <b>${k==='전체'?D.exc.length:LAMP.includes(k)?D.exc.filter(e=>LAMP[lampOf(e)]===k).length:D.counts[k]}</b></button>`).join('')}</div>`}
@@ -1776,10 +1792,12 @@ function colBind(box,after){const {none,sf}=colOf(),off=()=>box.querySelectorAll
   if(q('[data-all]'))q('[data-all]').onclick=e=>many(e.target,'반영',sf);if(q('[data-none]'))q('[data-none]').onclick=e=>many(e.target,'무시',none);
   const go=(b,act,msg)=>{const c=OPS.collect.find(x=>x.id===(b.dataset.ca||b.dataset.cx));off();opsDo(b,()=>call('collectApply',{id:c.id,act,sig:c.sig}),msg).then(after)};
   box.querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>go(b,'반영','시트에 반영했습니다'));box.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>go(b,'무시','무시했습니다'))}
+/* 한 번에 반영하기 전에 무엇이 바뀌는지 (12/30) */
+const sfSum=sf=>`<div class="ps" style="margin:0 0 8px"><b>한 번에 반영할 ${sf.length}건:</b> ${sf.slice(0,5).map(c=>`${esc(nm(c.t).main)} <span class="nb">(${[...new Set(c.ch.map(x=>x.lab))].map(esc).join('·')})</span>`).join(', ')}${sf.length>5?` 외 ${sf.length-5}건`:''}</div>`;
 const colSrc=c=>COLF==='전체'||(COLF==='1688')===(c.src==='1688');
 function colPc(){const {Z,L,none,sf}=colOf(),W=L.filter(colSrc);
   return `<div class="sec oC"><div class="oCh"><div class="chips">${['전체','1688','배대지'].map(k=>`<button type="button" class="chip${COLF===k?' on':''}" data-cf="${k}">${k} <b>${k==='전체'?L.length:L.filter(c=>(k==='1688')===(c.src==='1688')).length}</b></button>`).join('')}</div>
-      ${sf.length>1?`<button type="button" class="btn pk" data-all title="이미 적힌 값을 바꾸는 ${L.length-sf.length}건은 빠져요">빈칸·결제완료 ${sf.length}건 한 번에 반영</button>`:''}</div>
+      ${sf.length>1?`<button type="button" class="btn pk" data-all title="이미 적힌 값을 바꾸는 ${L.length-sf.length}건은 빠져요">빈칸·결제완료 ${sf.length}건 한 번에 반영</button>`:''}</div>${sf.length>1?sfSum(sf):''}
     ${W.length?`<div class="pct"><table><colgroup><col style="width:98px"><col><col class="cn" style="width:182px"><col style="width:13%"><col style="width:27%"><col style="width:130px"></colgroup><thead><tr><th>출처</th><th>상품</th><th class="nw">1688 주문번호</th><th>가게</th><th>바뀌는 내용</th><th></th></tr></thead><tbody>${W.map(c=>`<tr class="${c.safe?'':'late'}"><td><b>${esc(c.src)}</b><span class="ps">${esc(c.at.slice(5))}</span></td><td><div class="opi">${b88Pic(c.pic,'pic88')}<span><b>${esc(nm(c.t).main)}</b><span class="ps">${[...new Set(c.ops)].map(esc).join(', ')}<span class="no2">${esc(c.no)}</span></span></span></div></td><td class="nw">${esc(c.no||'-')}</td><td>${esc(c.who)}</td><td>${c.ch.map(x=>`<div class="pcd">${esc(x.lab)} <s>${esc(x.from)}</s> → <b>${esc(x.to)}</b></div>`).join('')}${c.warn.map(w=>`<div class="pcl">${esc(w)}</div>`).join('')}</td><td class="pcb">${c.ch.length?`<button type="button" class="btn pk" data-ca="${esc(c.id)}">반영</button>`:''}<button type="button" class="btn ghost" data-cx="${esc(c.id)}">무시</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="ps">반영할 수집이 없어요</div>'}
     ${none.length?`<details><summary>시트에 없는 1688 주문 ${none.length}건 — [1688 주문 연결]에 번호가 없어서 넣을 곳이 없어요</summary><div class="pcg">${none.map(c=>`<div>${esc(c.no||c.t)}<span class="ps">${esc(c.src)}${c.track?' · 운송장 '+esc(c.track):''}</span></div>`).join('')}</div><button type="button" class="btn ghost" data-none>이 ${none.length}건 모두 무시</button></details>`:''}
     <details><summary>+ 직접 추가 (수집이 놓친 값)</summary><form class="cadd"><select name="src" aria-label="출처"><option>1688</option><option>타플</option><option>토스토스</option></select><input name="no" inputmode="numeric" placeholder="1688 주문번호 19자리" aria-label="1688 주문번호" required pattern="\\d{19}" title="숫자 19자리"><select name="k" aria-label="넣을 값"><option value="track">중국 운송장</option><option value="form">배대지 신청서번호</option><option value="pay">결제완료로</option></select><input name="v" placeholder="값" aria-label="값"><button class="btn">대기 목록에 추가</button></form></details></div>`}
@@ -1799,7 +1817,7 @@ function excPc(e){const n=lampOf(e);
     <div>${e.bid?`<b>${esc(e.d)}${e.place?' · '+esc(e.place):''}</b>`:esc(e.d)}<span class="ps">${OPW2[e.lab||e.k]||''}</span></div>
     <div class="pcb">${e.memo?`<button type="button" class="btn ghost" data-md="${esc(e.memo)}">처리했어요</button>`:`${e.k==='주소 미확인'&&!e.lab?`<button type="button" class="btn pk" data-ad="${esc(e.bid)}">주소 확인</button>`:''}<button type="button" class="btn ghost" data-oo="${esc(e.bid)}">자세히</button>`}</div></div>`}
 function opsDiff(){openPo='';const draw=()=>{const {Z,none,L,sf}=colOf();$('pT').innerHTML=`📥 수집 대기 ${Z.length}건`;
-    $('pB').innerHTML=(sf.length>1?`<div class="sec"><button type="button" class="btn w pk" data-all>빈칸·결제완료만 채우는 ${sf.length}건 한 번에 반영</button><p class="ps" style="margin-top:8px">이미 적힌 값을 바꾸는 ${L.length-sf.length}건은 빠져요. 아래에서 하나씩 확인하세요</p></div>`:'')+(L.map(c=>`<div class="sec"><div class="opi">${b88Pic(c.pic,'pic88')}<strong>${esc(nm(c.t).main)}</strong></div><div class="ps">${c.who?esc(c.who)+' · ':''}${esc(c.src)}에서 ${esc(c.at.slice(5))} 확인${c.no?' · '+esc(c.no):''}</div>${c.ops.length?`<div class="ps">옵션 ${c.ops.length}줄: ${[...new Set(c.ops)].map(esc).join(', ')}</div>`:''}
+    $('pB').innerHTML=(sf.length>1?`<div class="sec">${sfSum(sf)}<button type="button" class="btn w pk" data-all>빈칸·결제완료만 채우는 ${sf.length}건 한 번에 반영</button><p class="ps" style="margin-top:8px">이미 적힌 값을 바꾸는 ${L.length-sf.length}건은 빠져요. 아래에서 하나씩 확인하세요</p></div>`:'')+(L.map(c=>`<div class="sec"><div class="opi">${b88Pic(c.pic,'pic88')}<strong>${esc(nm(c.t).main)}</strong></div><div class="ps">${c.who?esc(c.who)+' · ':''}${esc(c.src)}에서 ${esc(c.at.slice(5))} 확인${c.no?' · '+esc(c.no):''}</div>${c.ops.length?`<div class="ps">옵션 ${c.ops.length}줄: ${[...new Set(c.ops)].map(esc).join(', ')}</div>`:''}
       ${c.ch.map(x=>`<div class="dfr">${esc(x.lab)}<br><s>${esc(x.from)}</s> → <b>${esc(x.to)}</b></div>`).join('')}${c.warn.map(w=>`<div class="dup88" style="margin-top:8px">${esc(w)}</div>`).join('')}
       <div class="b88c" style="border:0;padding:0;margin:0"><div class="bt">${c.ch.length?`<button type="button" class="btn pk" data-ca="${esc(c.id)}">반영</button>`:''}<button type="button" class="btn ghost" data-cx="${esc(c.id)}">무시</button></div></div></div>`).join('')||(none.length?'':'<div class="empty">모두 처리했습니다</div>'))+(none.length?`<div class="sec"><h3>시트에 없는 1688 주문 ${none.length}건</h3><div class="ps">[1688 주문 연결]에 번호가 없어서 넣을 곳이 없어요</div>${none.map(c=>`<div class="dfr">${esc(c.no||c.t)}<span class="ps">${esc(c.src)}${c.track?' · 운송장 '+esc(c.track):''}</span></div>`).join('')}<button type="button" class="btn w ghost" data-none style="margin-top:8px">이 ${none.length}건 모두 무시</button></div>`:'');
     colBind($('pB'),()=>{if(!$('pane').hidden)draw()})};
@@ -1809,8 +1827,10 @@ function opsDiff(){openPo='';const draw=()=>{const {Z,none,L,sf}=colOf();$('pT')
 let FWDF='진행';
 const trk=t=>[...new Set(String(t||'').toUpperCase().split(/[^0-9A-Z-]+/).filter(v=>v.length>=6&&/\d/.test(v)))];
 const goalOf=o=>o.ord==null?o.need:o.ord,inDone=o=>gotR(o)!=null&&o.got>=goalOf(o);
-function fwdData(list){const R=[],plc={};let blank=0;
-  list.forEach(x=>{if(x.status!=='취소')(x.opts||[]).forEach(o=>{const f=String(o.form||'').trim().toUpperCase();if(o.place==='NC')return;if(!f){if(o.paid&&x.status!=='창고입고완료')blank++;return}if(o.place)(plc[f]=plc[f]||new Set()).add(o.place);R.push({x,o,f})})});
+/* 결제했는데 신청서번호가 빈 옵션 줄 (NC는 신청서가 없어 뺌) */
+const fwBlank=o=>o.place!=='NC'&&!!o.paid&&!String(o.form||'').trim(),blankOf=x=>x.status==='취소'||x.status==='창고입고완료'?[]:(x.opts||[]).filter(fwBlank);
+function fwdData(list){const R=[],plc={},blank=list.reduce((a,x)=>a+blankOf(x).length,0);
+  list.forEach(x=>{if(x.status!=='취소')(x.opts||[]).forEach(o=>{const f=String(o.form||'').trim().toUpperCase();if(o.place==='NC')return;if(!f)return;if(o.place)(plc[f]=plc[f]||new Set()).add(o.place);R.push({x,o,f})})});
   const g={},T={};
   R.forEach(r=>{const p=r.o.place||(plc[r.f]&&plc[r.f].size===1?[...plc[r.f]][0]:''),k=p+'|'+r.f,a=g[k]||(g[k]={k,place:p,form:r.f,L:[],dup:[]});a.L.push(r);trk(r.o.track).forEach(t=>(T[t]=T[t]||new Set()).add(k))});
   const G=Object.values(g),dup=Object.keys(T).filter(t=>T[t].size>1).map(t=>({t,k:[...T[t]]}));
@@ -1818,24 +1838,25 @@ function fwdData(list){const R=[],plc={};let blank=0;
   return{G:G.sort((a,b)=>(b.dup.length>0)-(a.dup.length>0)||b.split-a.split||(a.form<b.form?1:-1)),dup,blank}}
 function renderFwd(){const m=$('main'),D=fwdData(BUY.list||[]),nmF=k=>{const [p,f]=k.split('|');return (p||'받는 곳 안 적음')+' '+f},G=D.G.filter(a=>FWDF==='전체'||(FWDF==='나눔배송 가능'?a.split&&!a.closed:!a.closed||a.dup.length));
   m.innerHTML=`${AGGHEAD}${D.dup.length?`<div class="dupT" role="alert"><b>🚨 중국 운송장 중복 신고 ${D.dup.length}건</b>${D.dup.map(d=>`<div>${esc(d.t)}<br>→ ${d.k.map(nmF).map(esc).join(' / ')}</div>`).join('')}</div>`:''}
-    <div class="chips" style="margin-bottom:8px">${['진행','나눔배송 가능','전체'].map(t=>`<button type="button" class="chip${FWDF===t?' on':''}" data-ff="${t}">${t==='진행'?'진행 중':t}</button>`).join('')}</div>
-    ${D.blank?`<div class="ps" style="margin-bottom:8px">결제했는데 신청서번호가 없는 옵션 ${D.blank}줄은 여기 안 보여요. '오늘 1688 발주'의 [주문 연결]에서 적어 주세요 (NC는 신청서가 없어 빠져요).</div>`:''}
-    ${G.length?G.map(a=>{const by={};a.L.forEach(r=>(by[r.x.id]=by[r.x.id]||{x:r.x,L:[]}).L.push(r.o));
+    <div class="chips" style="margin-bottom:8px">${['진행','나눔배송 가능','번호 없음','전체'].map(t=>`<button type="button" class="chip${FWDF===t?' on':''}" data-ff="${t}">${t==='진행'?'진행 중':t==='번호 없음'?`신청서번호 없음 <b>${D.blank}</b>`:t}</button>`).join('')}</div>
+    ${FWDF!=='번호 없음'&&D.blank?`<div class="ps" style="margin-bottom:8px">결제했는데 신청서번호가 빈 옵션이 ${D.blank}줄 있어요. <button type="button" class="lnk" data-ff="번호 없음">빈 줄만 보고 적기 ›</button></div>`:''}
+    ${FWDF==='번호 없음'?(BUY.list||[]).filter(x=>blankOf(x).length).map(x=>{const L=blankOf(x);return `<div class="b88c"><div class="t"><span class="tl">${b88Pic(x.pic,'pic88')}<b>${esc(nm(x.name).main)}</b></span></div><span class="ps">${esc(poTag(x))}${uniqOf(L,'place').length?' · '+uniqOf(L,'place').map(esc).join(', '):''}</span><div class="ps">빈 줄 ${L.length}개: ${L.map(o=>esc(o.op)).join(', ')}</div><button type="button" class="btn w pk" data-optb="${esc(x.id)}" style="margin-top:8px">신청서번호 적기</button></div>`}).join('')||'<div class="empty">신청서번호가 빈 줄이 없습니다</div>':G.length?G.map(a=>{const by={};a.L.forEach(r=>(by[r.x.id]=by[r.x.id]||{x:r.x,L:[]}).L.push(r.o));
       return `<div class="b88c${a.dup.length?' dupc':''}"><div class="t"><span class="tl"><b>${esc(nmF(a.k))}</b></span>${a.split?'<i class="tag88 ok">나눔배송 가능</i>':a.all?'<i class="tag88 ok">전부 입고</i>':''}</div>
         <span class="ps">옵션 ${a.L.length}줄 중 ${a.done}줄 입고완료</span>${a.dup.length?`<div class="lowp" style="font-weight:900">🚨 다른 신청서에도 있는 운송장: ${a.dup.map(esc).join(', ')}</div>`:''}
         ${Object.values(by).map(b=>`<div class="fwi"><div class="fwh">${b88Pic(b.x.pic,'pic88')}<span><b>${esc(nm(b.x.name).main)}</b><span class="ps">${esc(poTag(b.x))}${uniqOf(b.L,'track').length?' · 운송장 '+uniqOf(b.L,'track').map(esc).join(', '):''}</span></span><button type="button" class="lnk" data-opt="${esc(b.x.id)}">고치기</button></div>
           ${b.L.map(o=>`<div class="kv"><span>${esc(o.op)}</span><span>${gotR(o)==null?0:o.got} / ${goalOf(o)}개${o.got!=null&&gotR(o)==null?` <small>(임시 ${o.got})</small>`:''} <i class="tag88${inDone(o)?' ok':''}">${inDone(o)?'입고완료':'입고대기'}</i></span></div>`).join('')}</div>`).join('')}</div>`}).join(''):`<div class="empty">${D.G.length?'맞는 신청서가 없습니다':'아직 신청서번호를 적은 발주가 없습니다'}</div>`}`;
-  m.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{FWDF=b.dataset.ff;renderFwd()});bindOpt(m)}
+  m.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{FWDF=b.dataset.ff;renderFwd()});m.querySelectorAll('[data-optb]').forEach(b=>b.onclick=()=>optPane(b.dataset.optb,true));bindOpt(m)}
 
 /* ---------- 🧾 세금계산서 월말 정산 (2026-11-24): 월별 대상·거래처별 월합계/건별·누락 정보 보완·홈택스 일괄발급 엑셀·발행완료 ---------- */
 let TAXD=null,TAXYM='',TAXF='발행대기',TAXV='grp',TAXDAY='';const TAXSEL=new Set();
 const TXK={bizNo:'사업자번호',name:'상호(법인명)',ceo:'대표자명',type:'업태',item:'종목',addr:'사업장주소',email:'계산서 이메일'};
+const TXM={bizNo:'사업자번호',name:'상호',ceo:'대표자',type:'업태',item:'종목',addr:'사업장주소',email:'이메일'};   /* 서버 TAX_NEED와 같은 이름 */
 function kstNow(){return new Date(Date.now()+9*3600e3).toISOString()}
 function lastDay(ym){const [y,m]=ym.split('-').map(Number);return ym+'-'+String(new Date(Date.UTC(y,m,0)).getUTCDate()).padStart(2,'0')}
 function txGroups(L){const g={};L.forEach(x=>{const k=(x.info.bizNo||'').replace(/\D/g,'')||('s:'+x.shop);const a=g[k]||(g[k]={k,info:x.info,clientRow:x.clientRow,shop:x.shop,tel:x.tel,orders:[],supply:0,vat:0,total:0,missing:new Set()});a.orders.push(x);a.supply+=x.supply;a.vat+=x.vat;a.total+=x.total;x.missing.forEach(m=>a.missing.add(m))});return Object.values(g)}
 function txItems(O){const all=[];O.forEach(x=>x.items.forEach(i=>all.push(nm(i.n).main)));return all.length?all[0]+(all.length>1?` 외 ${all.length-1}건`:''):'상품'}
 function txForm(k,info,miss){return `<details class="txfd"${miss.size?' open':''}><summary class="lnk" style="text-decoration:none">✏️ 사업자정보 ${miss.size?'보완 (누락 '+[...miss].join('·')+')':'고치기'}</summary><div class="txf" data-tf="${esc(k)}">
-  ${Object.keys(TXK).map(f=>`<input data-f="${f}" class="${f==='addr'||f==='email'||f==='name'?'w2':''}" placeholder="${TXK[f]}" value="${esc(info[f]||'')}" ${f==='bizNo'?'inputmode="numeric"':f==='email'?'inputmode="email"':''} aria-label="${TXK[f]}">`).join('')}
+  ${Object.keys(TXK).map(f=>`<input data-f="${f}" class="${f==='addr'||f==='email'||f==='name'?'w2':''}${miss.has(TXM[f])?' miss':''}" placeholder="${TXK[f]}" value="${esc(info[f]||'')}" ${f==='bizNo'?'inputmode="numeric"':f==='email'?'inputmode="email"':''} aria-label="${TXK[f]}">`).join('')}
   <button type="button" class="btn w2" data-tsave="${esc(k)}">저장 (거래처_마스터·주문서에 함께)</button></div></details>`}
 function txRow(x){const sup=TAXD.supplier,b=x.info;return ['01',(x._day||'').replace(/-/g,''),(sup.bizNo||'').replace(/\D/g,''),'',sup.name,sup.ceo,sup.addr,sup.type,sup.item,sup.email,
   (b.bizNo||'').replace(/\D/g,''),'',b.name,b.ceo,b.addr,b.type,b.item,b.email,'',x.supply,x.vat,x._memo||'',(x._day||'').slice(8,10),x._item,'','','',x.supply,x.vat,'',
