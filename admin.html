@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(window.pbVer=function(){var B='df7118eb5e';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(window.pbVer=function(){var B='a693aa8a95';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1513,8 +1513,8 @@ function xlPane(){
 }
 
 /* ---------- 🧾 로지아이 송장 넣기 (2026-12-31): 붙여넣기·엑셀 → 취소·수거 전 빼기 → 주문 후보 → 사람이 체크한 것만 [반영]. 단계는 안 바꿈 ---------- */
-const LX_ST=/^(포스접수완료|포스접수|접수완료|접수대기|접수취소|취소접수|취소완료|예약취소|예약완료|예약접수|예약대기|미수거|수거완료|수거대기|수거예정|수거실패|집화완료|집화처리|집화예정|미집화|배송준비중|배송중|배송완료|배달완료|배달중|반송\S*|반품\S*)$/,
-  LX_NO=/취소|미수거|미집화|실패|반송|반품/,LX_WAIT=/대기|예정|예약|준비/,LX_OK=/포스접수|수거완료|집화완료|집화처리|배송|배달/;
+const LX_ST=/^(포스접수완료|포스접수|접수완료|접수대기|접수취소|취소접수|취소완료|예약취소|예약완료|예약접수|예약대기|미수거|수거완료|수거대기|수거예정|수거실패|집[하화]완료|집[하화]처리|집[하화]예정|미집[하화]|배송준비중|배송중|배송완료|배달완료|배달중|반송\S*|반품\S*)$/,
+  LX_NO=/취소|미수거|미집[하화]|실패|반송|반품/,LX_WAIT=/대기|예정|예약|준비/,LX_OK=/포스접수|수거완료|집[하화]완료|집[하화]처리|배송|배달/;
 const LX_H={inv:/^(운송장|송장)/,res:/예약번호|접수번호/,po:/주문번호|발주번호/,name:/^(받는(분|사람)|수하인|수령인|수취인)(성명|이름|명)?$|^(고객명|성명|이름)$/,tel:/^(받는|수하|수령|수취).*(전화|연락|휴대|핸드)|^(전화|연락처|휴대폰|핸드폰)/,addr:/^(받는|수하|수령|수취|배송).*주소|^주소$|^배송지/,item:/품목|상품|물품|품명/,qty:/수량|개수/,st:/상태|진행/,cour:/택배사|운송사/};
 const lxS=v=>String(v==null?'':v).replace(/\s+/g,' ').trim(),lxD=v=>String(v||'').replace(/\D/g,''),lxN=v=>String(v||'').replace(/[^가-힣A-Za-z0-9]/g,'').toLowerCase();
 const lxCo=c=>/CJ|대한통운|GS/i.test(c)?'CJ대한통운':(['로젠','한진','우체국','롯데'].find(x=>String(c).includes(x))||'');
