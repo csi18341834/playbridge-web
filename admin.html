@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(window.pbVer=function(){var B='57f998e539';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(window.pbVer=function(){var B='06ca4e1510';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -474,7 +474,7 @@ const invB=o=>{if(o.status===CANCEL)return '';const a=!!o.invoice,b=!!o.fastInvo
   return (o.partial?'<span class="fl red">부분발송</span>':'')+(m?`<span class="fl red">보완 필요 · ${m}</span>`:'')+((a&&o.status!==STAGES[5])||(b&&!o.fastSt)?'<span class="fl warn">송장 있음 · 발송완료 전</span>':'')};
 const shipB=o=>{const t=o.shipNow||o.shipType||'';return /혼합/.test(t)?`<span class="fl mix">🔀 ${o.shipMode==='분할발송'?'분할발송'+(o.fastSt?' (바로분 발송완료)':' (바로분 먼저!)'):o.shipMode==='묶음발송'?'묶음발송':'혼합'}</span>`:/예약/.test(t)?'<span class="fl pre">🗓️ 예약대기</span>':t?'<span class="fl now">⚡ 바로발송</span>':''};
 const allFast=o=>!!(o.items||[]).length&&o.items.every(t=>t.fast===true);   /* 전부 바로발송(현물) 주문 → 1688 단계 없음 (12/22 요청자) */
-const itemTag=(t,o)=>t.fast==null?'':`<span class="stg ${t.fast?'now':'pre'}">${t.fast?'바로발송'+(o&&/혼합/.test(o.shipNow||o.shipType||'')?(o.shipMode==='분할발송'?'':' · 예약분과 같이 발송'):''):'예약'+(t.eta?'·'+esc(String(t.eta).replace(/\s+/g,'')):'')}</span>`;
+const itemTag=(t,o)=>t.fast==null?'':`<span class="stg ${t.fast?'now':'pre'}">${t.fast?'바로발송'+(o&&/혼합/.test(o.shipNow||o.shipType||'')?(o.shipMode==='분할발송'?' · 따로 발송':' · 예약분과 같이 발송'):''):'예약'+(t.eta?'·'+esc(String(t.eta).replace(/\s+/g,'')):'')}</span>`;
 const TASK_WS='안내 미완료',needWs=o=>o.status!==CANCEL&&(o.workStep||0)<3,TASK_CHAT='방개설 미완료',TASK_PO='발주서 미전송',needChat=o=>o.status!==CANCEL&&!o.chatOpened,needPo=o=>o.status!==CANCEL&&!o.poSent;   /* 아직 안 한 일만 (2026-11-25) */
 let CHX=false;const TASKS=[TASK_WS,TASK_CHAT,TASK_PO];   /* 할 일 칩 3개는 기본 접힘 (12/30) */
 function chips(){const xo=CHX||TASKS.includes(F),L=['전체',TASK_LATE,CANCEL].concat(STAGES,xo?TASKS:[]);const nNow=S.orders.filter(o=>o.status!==CANCEL&&o.status!==STAGES[5]&&/^바로/.test(o.shipNow||'')).length;
