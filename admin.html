@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(window.pbVer=function(){var B='031904292a';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(window.pbVer=function(){var B='9f68018e8d';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1734,11 +1734,11 @@ function renderRcv(){const m=$('main'),ALL=(BUY.list||[]).filter(x=>x.status!=='
 
 /* ---------- 📋 오늘 확인할 것 (2026-12-29 요청자): 스케줄보드 · 수집 대기 반영 · 예외 · 답장 초안 · 한 줄 메모.
    표시·복사·1클릭 반영·답장 보내기 승인까지만 — 결제·취소·수령확인·접수는 사람이 그 사이트에서 ---------- */
-const OPW2={'주소 불일치':'둘 중 하나가 잘못 적혔어요 → 어느 배대지로 갔는지 보고 고치기','부족':'실제로 센 수량이 모자라요 → 판매자에게 확인','중복 SKU':'얼마 전에 이미 산 상품이에요 → 또 사기 전에 확인','운송장 중복':'같은 운송장이 신청서 2개에 있어요 → 한쪽에서 빼기','신청서번호 누락':'결제했는데 배대지 신청서번호가 안 적혀 있어요 → 번호 적기','주소 미확인':'판매자가 보내기 전에 1688 주문의 받는 주소가 맞는지 보기','24시간 미발송':'판매자가 아직 안 보냈어요 → 재촉하기'};   /* 예외마다 상황 → 할 일 한 줄 */
+const OPW2={'주소 불일치':'둘 중 하나가 잘못 적혔어요 → 어느 배대지로 갔는지 보고 고치기','부족':'실제로 센 수량이 모자라요 → 판매자에게 확인','최근에 산 상품':'얼마 전에 이미 산 상품이에요 → 또 사기 전에 확인','운송장 중복':'같은 운송장이 신청서 2개에 있어요 → 한쪽에서 빼기','신청서번호 누락':'결제했는데 배대지 신청서번호가 안 적혀 있어요 → 번호 적기','주소 미확인':'판매자가 보내기 전에 1688 주문의 받는 주소가 맞는지 보기','24시간 미발송':'판매자가 아직 안 보냈어요 → 재촉하기'};   /* 예외마다 상황 → 할 일 한 줄 */
 const opsItems=L=>(L||[]).map(p=>`<div class="opi">${b88Pic(p.pic,'pic88')}<span>${esc(nm(p.n).main)}</span></div>`).join('');   /* 사진을 누르면 크게 */
 /* 🚦 신호등 (12/29 요청자): 빨강 = 틀리면 돈·물건이 잘못됨·마감 하루 전, 노랑 = 오늘 안에, 초록 = 알아만 두기 */
 const LAMP=['🔴','🟡','🟢'],LAMPT=['지금 바로','오늘 안에','여유 있음'];
-const lampOf=e=>e.k==='D-day'?(e.dd<=1?0:e.dd<=3?1:2):e.lab||e.k==='부족'||e.k==='운송장 중복'?0:e.k==='중복 SKU'?2:1;
+const lampOf=e=>e.k==='D-day'?(e.dd<=1?0:e.dd<=3?1:2):e.lab||e.k==='부족'||e.k==='운송장 중복'?0:e.k==='최근에 산 상품'?2:1;
 const lamp=(n,t)=>`<span class="lmp" role="img" aria-label="${t||LAMPT[n]}" title="${t||LAMPT[n]}">${LAMP[n]}</span>`;
 let OPV='e',COLF='전체',OPS=null,OPB='',OPK='전체',OPW=false;
 const colN=()=>OPS.collect.filter(c=>c.ops.length).length,rpWait=r=>!r.st||r.st==='대기',repN=()=>OPS.replies.filter(rpWait).length;   /* 빨간 숫자 = 화면 표에 보이는 줄 수 */
