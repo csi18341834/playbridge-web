@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>(window.pbVer=function(){var B='c015f103f2';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<script>(window.pbVer=function(){var B='c4b9dc8f14';try{fetch('admin-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -149,7 +149,7 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 .btn.pk{background:var(--pk)}
 .btn:disabled{opacity:.5}
-.cour{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.cour{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
 .cour button{min-height:46px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:900;padding:0 2px}
 .cour button.on{border-color:var(--ink);background:var(--ink);color:#fff}
 .f{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:12px;padding:0 12px;background:#fff;font-size:18px;font-weight:700;letter-spacing:.02em}
@@ -181,6 +181,9 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 .agg .t b{flex:none;font-size:20px;font-weight:900;color:var(--pk);white-space:nowrap}
 .agg .m{font-size:13px;color:var(--sub)}
 .tot{display:flex;justify-content:space-between;font-weight:900;font-size:17px;padding:4px 2px 10px}
+.bxb{display:inline-block;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:900;white-space:nowrap;background:#e6f0ff;color:#1b4f9c}.bxb.no{background:#eee;color:#555}
+.bxr{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px;padding:8px 10px;border-radius:10px;background:#f6f7fb;font-size:14px;font-weight:800}.bxr select{flex:1 1 170px;min-width:0;min-height:44px;font-size:16px;font-weight:800;border:2px solid var(--line);border-radius:10px;background:#fff;padding:0 8px}.bxr .ps{margin:0}
+.szc{border-top:2px solid var(--line);padding:8px 0}.szc .opi>span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}.szc .opi .ps{display:block}
 .pick li{align-items:center}
 .pick label{display:flex;gap:10px;align-items:center;flex:1}
 .pick input{width:24px;height:24px;flex:none}
@@ -373,7 +376,7 @@ const STAGES=['입금대기','입금확인(발주전)','1688발주완료','중�
 // 카드 결제 주문은 1·2단계 이름을 카드로 보여 줌 (12/02 요청자) — 저장 값은 그대로
 const stLab=(o,s)=>o&&o.card&&s===STAGES[0]?'카드결제대기':o&&o.card&&s===STAGES[1]?'카드결제완료(발주전)':s;
 const NEXT_LABEL=['입금 확인 완료','1688 발주 체크','중국배송 출발 체크','한국 도착 체크','국내 송장 입력'];
-const COURIERS=['로젠','한진','CJ대한통운','우체국'];
+const COURIERS=['로젠','한진','CJ대한통운','우체국','GS편의점'],courV=c=>c==='GS편의점'?'CJ대한통운':c;   /* GS편의점 택배 = CJ 송장이라 저장·안내는 CJ대한통운 (12/28 요청자) */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const nbp=t=>esc(t).replace(/\([^()\n]{1,20}\)/g,m=>`<span class="nb">${m}</span>`);
@@ -964,7 +967,7 @@ function detail(po,focusInv){
   B.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.st;if(k===i)return;
     if(k===5&&!$('inv').value.trim()){toast('송장번호를 먼저 적어 주세요');$('inv').focus();return}
     if(k===5&&!cour){toast('택배사를 골라 주세요');return}
-    setStage(po,STAGES[k],k===5?{courier:cour,invoice:$('inv').value.trim()}:{},b)}));
+    setStage(po,STAGES[k],k===5?{courier:courV(cour),invoice:$('inv').value.trim()}:{},b)}));
   B.querySelectorAll('[data-cart]').forEach(b=>b.addEventListener('click',()=>cartGo(o,o.items[+b.dataset.cart],i)));
   const cx=$('cx')||$('unCx');cx.addEventListener('click',()=>{$('cxBox').hidden=!$('cxBox').hidden});
   $('cxGo').addEventListener('click',e=>setStage(po,o.status===CANCEL?STAGES[0]:CANCEL,{restoreStock:$('rst').checked},e.target));
@@ -974,10 +977,10 @@ function detail(po,focusInv){
   $('amGo').addEventListener('click',async e=>{const b=e.target;b.disabled=true;b.textContent='저장 중…';
     try{const r=await call('adminUpdateStatus',{po,adminMemo:$('am').value});putOrder(r.order);render();toast('메모를 저장했습니다');detail(po)}catch(x){toast(x.message);b.disabled=false;b.textContent='메모 저장'}});
   B.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{cour=b.dataset.c;B.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))}));
-  $('invGo').addEventListener('click',e=>{const v=$('inv').value.trim();if(!cour){toast('택배사를 골라 주세요');return}if(!v){toast('송장번호를 적어 주세요');$('inv').focus();return}setStage(po,STAGES[5],{courier:cour,invoice:v},e.target)});
+  $('invGo').addEventListener('click',e=>{const v=$('inv').value.trim();if(!cour){toast('택배사를 골라 주세요');return}if(!v){toast('송장번호를 적어 주세요');$('inv').focus();return}setStage(po,STAGES[5],{courier:courV(cour),invoice:v},e.target)});
   if($('finvGo')){let fc=o.fastCourier||cour;B.querySelectorAll('[data-fc]').forEach(b=>b.addEventListener('click',()=>{fc=b.dataset.fc;B.querySelectorAll('[data-fc]').forEach(x=>x.classList.toggle('on',x===b))}));
     const fGo=async(p,b)=>{b.disabled=true;try{const r=await call('adminUpdateStatus',Object.assign({po},p));putOrder(r.order);render();toast(p.fastUndo?'바로발송분 발송을 되돌렸습니다':'바로발송분 발송완료로 저장했습니다');detail(po)}catch(x){toast(x.message);b.disabled=false}};
-    $('finvGo').addEventListener('click',e=>{const v=$('finv').value.trim();if(!fc){toast('택배사를 골라 주세요');return}if(!v){toast('송장번호를 적어 주세요');$('finv').focus();return}fGo({fastCourier:fc,fastInvoice:v},e.target)});
+    $('finvGo').addEventListener('click',e=>{const v=$('finv').value.trim();if(!fc){toast('택배사를 골라 주세요');return}if(!v){toast('송장번호를 적어 주세요');$('finv').focus();return}fGo({fastCourier:courV(fc),fastInvoice:v},e.target)});
     if($('finvUndo'))$('finvUndo').addEventListener('click',e=>{if(confirm('바로발송분 발송완료를 되돌릴까요?'))fGo({fastUndo:true},e.target)})}
   $('part').addEventListener('change',async e=>{const c=e.target,v=c.checked;c.disabled=true;
     try{const r=await call('adminUpdateStatus',{po,partial:v});putOrder(r.order);render();toast(v?'부분발송으로 표시했습니다':'부분발송 표시를 껐습니다')}catch(x){c.checked=!v;toast(x.message)}finally{c.disabled=false}});
@@ -1033,7 +1036,8 @@ function renderAgg(){
     if($('aggCp'))$('aggCp').addEventListener('click',()=>copy(['[1688 발주 합계]',...L.map(a=>`${a.c} ${a.name}${a.op?' ['+a.op+']':''} : ${nq(a.q)}팩 (${a.q*a.pack}개)`),`합계 ${nq(tq)}팩 / ${tp}개`].join('\n'),'합계 목록을 복사했습니다'));
   }else{
     h+=pick.length?pick.map(o=>`<div class="sec"><h3>${esc(o.shop)} <small style="color:var(--sub)">(${esc(o.who)}) · ${esc(o.po)}</small> ${shipB(o)}</h3><div class="addr" style="margin-bottom:6px">${esc(o.addr)}</div>
-      <ul class="items pick">${o.items.map((t,k)=>{const x=nm(t.n);return `<li>${picH(t)}<label style="flex:1;min-width:0"><input type="checkbox" data-pk="${esc(o.po)}-${k}"><span>${esc(x.main)}${itemTag(t)}${x.op?`<span class="op">${esc(x.op)}</span>`:''}</span></label><b>${qL(t)}</b></li>`}).join('')}</ul>
+      <ul class="items pick">${o.items.map((t,k)=>{const x=nm(t.n);return `<li>${picH(t)}<label style="flex:1;min-width:0"><input type="checkbox" data-pk="${esc(o.po)}-${k}"><span>${esc(x.main)}${itemTag(t)}${x.op?`<span class="op">${esc(x.op)}</span>`:''}<span class="ps">${Math.round(t.q*packOf(t.unit))}개 ${boxB(boxFit([{c:t.c,n:t.q*packOf(t.unit)}]))}</span></span></label><b>${qL(t)}</b></li>`}).join('')}</ul>
+      ${(sp=>boxRow(o.po,o.items.filter(t=>!(sp&&t.fast)).map(t=>({c:t.c,n:t.q*packOf(t.unit)})),sp?'분할발송: 남은 것만':''))(o.shipMode==='분할발송'&&!!o.fastSt)}
       <div class="pkc" role="group" aria-label="발송 전 확인"><span>발송 전 확인</span>${[...(o.items.length>1?[['box','한 박스에 같이 포장']]:[]),['opp','OPP 봉투 개수'],['made','원산지 스티커']].map(([k,t])=>`<label><input type="checkbox" data-pk="${esc(o.po)}-${k}"> ${t}</label>`).join('')}</div>
       <button class="btn w" type="button" data-inv="${esc(o.po)}" style="margin-top:8px">국내 송장 입력</button></div>`).join(''):`<div class="empty">한국도착(통관) 주문이 없습니다</div>`;
     $('main').innerHTML=h;
@@ -1768,20 +1772,28 @@ function shpBox(){if(!OPS.ship)return '<div class="sec oP"><h3>📦 오늘 보�
   return `<div class="sec oP">${S.length?'<button type="button" class="shmini" id="shAll" aria-label="표 전체 크게 보기" title="전체 크게 보기"></button>':''}${H}${D.length?`<div class="ps"><b style="color:#157a43">✓ 오늘 송장 넣은 곳 ${D.length}곳</b>${W.length?` <button type="button" class="lnk" id="shD">${SHD?'숨기기':'같이 보기'}</button>`:' · 남은 곳이 없어 아래에 보여 드려요'}</div>`:''}${S.length?`<div class="ps">사진 보고 상품 찾기 → 숫자만큼 가게 상자에 넣기 → □ 체크${S.length>2?' <span class="no2"><span class="nb">(옆으로 밀어 보기)</span></span>':''}</div>
     <div class="shw"><table class="sht"><thead><tr><th scope="col">상품</th>${S.map(s=>`<th scope="col">${s.shops.map(esc).join('<br>+ ')}${s.pos.map(p=>`<button type="button" class="lnk" data-sp="${esc(p)}">${esc(p.slice(7))}</button>`).join('')}${s.wait?'<em>입금 전</em>':''}${s.done?'<em style="color:#157a43">✓ 송장 넣음</em>':''}</th>`).join('')}</tr></thead>
     <tbody>${B.items.filter(i=>S.some(s=>i.by[s.k])).map(i=>`<tr><th scope="row"><div class="opi">${b88Pic(i.pic,'pic88')}<span>${esc(i.n)}${i.left==null?'':`<span class="ps">보내고 남는 재고 ${i.left}개</span>`}</span></div></th>${S.map(s=>{const c=i.by[s.k],k=s.pos.join()+'|'+i.n;return c?`<td><label><b>${c.n}</b><input type="checkbox" data-sk="${esc(k)}"${C[k]?' checked':''} aria-label="${esc(s.shops[0])} ${esc(i.n)} 넣음"><span class="ps">${esc(c.l.join('+'))}</span></label></td>`:'<td class="no">-</td>'}).join('')}</tr>`).join('')}</tbody>
-    <tfoot><tr><th scope="row">가게별 합계 (개)</th>${S.map(s=>`<td><b>${s.q}</b></td>`).join('')}</tr></tfoot></table></div>
-    <button type="button" class="btn w" id="szGo" style="width:100%;margin:4px 0 8px">📏 크기판별 (받는 곳·상품 글로 정리)</button><div class="ps">주문번호를 눌러 송장번호를 넣으면 '송장 넣은 곳'으로 옮겨져요</div>`:'<div class="ps">사무실 재고로 보낼 택배가 없어요 👍</div>'}
+    <tfoot><tr><th scope="row">가게별 합계 (개)</th>${S.map(s=>`<td><b>${s.q}</b></td>`).join('')}</tr><tr><th scope="row">택배상자</th>${S.map(s=>`<td>${boxB(boxOf(shpK(s),shpL(s))).replace(' · ','<br>')}</td>`).join('')}</tr></tfoot></table></div>
+    <button type="button" class="btn w" id="szGo" style="width:100%;margin:4px 0 8px">📏 크기판별 (사진·상자 고르기·글 복사)</button><div class="ps">주문번호를 눌러 송장번호를 넣으면 '송장 넣은 곳'으로 옮겨져요</div>`:'<div class="ps">사무실 재고로 보낼 택배가 없어요 👍</div>'}
     ${B.hold.length?`<div class="ps"><b>묶음발송이라 기다리는 것</b> ${pl(B.hold)}</div>`:''}${B.arrived.length?`<details><summary>한국도착인데 송장번호가 없는 주문 ${B.arrived.length}건</summary><div class="ps">${pl(B.arrived)}</div></details>`:''}</div>`}
+/* 📦 택배상자 (12/31 요청자): 번호 · 세 변 합. 추천 = 시트 '택배상자' 칸의 상자별 들어가는 개수로 계산, 고른 값은 이 기기에만 저장 */
+const BOX={235:['50×30×20cm',100],237:['54×40×26cm',120],126:['60×50×30cm',140],142:['',154.5]},BOXO=['235','237','126','142'],boxT=k=>`${k}번 · ${BOX[k][1]}cm`,BXL={};
+const boxFit=L=>BOXO.find(k=>{let u=0;return L.length&&L.every(x=>{const b=((S.boxes||{})[x.c]||[]).find(v=>v[0]===k);if(!b)return false;u+=b[1]?x.n/b[1]:L.length>1?2:0;return true})&&u<=1})||'';   /* 여러 상품이면 차지하는 비율을 더함. 개수를 모르는 상품이 섞이면 추천 안 함 */
+const boxOf=(k,L)=>keep.get('bx_'+k)||boxFit(L),boxB=k=>`<span class="bxb${k?'':' no'}">${k?boxT(k):'미지정'}</span>`;
+function boxRow(k,L,tag){BXL[k]=[L,tag];const own=keep.get('bx_'+k)||'',r=boxFit(L),v=own||r;
+  return `<div class="bxr"><span class="nb">📦 택배상자</span>${boxB(v)}${v&&BOX[v][0]?`<span class="ps nb">${BOX[v][0]}</span>`:''}${tag?`<span class="ps nb">${tag}</span>`:''}<select data-bx="${esc(k)}" aria-label="택배상자 고르기"><option value="">${r?'추천 '+boxT(r):'상자 고르기'}</option>${BOXO.map(b=>`<option value="${b}"${b===own?' selected':''}>${boxT(b)}</option>`).join('')}</select></div>`}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.bx;if(!k)return;keep.set('bx_'+k,e.target.value||null);const r=e.target.closest('.bxr');r.insertAdjacentHTML('afterend',boxRow(k,...BXL[k]));const n=r.nextElementSibling;r.remove();n.querySelector('select').focus({preventScroll:true});if($('szT'))$('szT').put();if(TAB==='ops')render()});
+const shpL=s=>shpB().items.filter(i=>i.by[s.k]).map(i=>({c:i.c,n:i.by[s.k].n})),shpK=s=>s.pos.join()+'|f';
 /* 크기판별 (12/31 요청자): 오늘 보낼 택배를 가게마다 연락처·주소·상품·개수 글로 — 택배 상자 크기 가늠용. '1팩=체크1+도트1' 요청사항이 있으면 종류별 개수도 */
-function szText(off){const B=shpB(),kind=(o,n)=>{const m=o&&o.items.length===1&&(o.memo||'').match(/1팩\s*=\s*([가-힣A-Za-z]+\d+(?:\+[가-힣A-Za-z]+\d+)*)/);return m?` (${m[1].split('+').map(x=>x.replace(/\d+$/,d=>d*n)).join('·')})`:''};
+function szText(off,bx){const B=shpB(),kind=(o,n)=>{const m=o&&o.items.length===1&&(o.memo||'').match(/1팩\s*=\s*([가-힣A-Za-z]+\d+(?:\+[가-힣A-Za-z]+\d+)*)/);return m?` (${m[1].split('+').map(x=>x.replace(/\d+$/,d=>d*n)).join('·')})`:''};
   return B.shops.filter(s=>!off.has(s.k)).map((s,i)=>{const o=S.orders.find(x=>s.pos.includes(x.po));
-    return [`${i+1}) ${s.shops.join(' + ')}`,o&&o.tel.replace(/^(01\d)(\d{3,4})(\d{4})$/,'$1-$2-$3')||'연락처 없음',o&&o.addr||'주소 없음',...B.items.filter(x=>x.by[s.k]).flatMap(x=>{const c=x.by[s.k];return [x.n,`${c.l.join(' + ')} = ${c.n}개${s.pos.length===1&&c.l.length===1?kind(o,parseInt(c.l[0])||0):''}`]})].join('\n')}).join('\n\n')}
+    return [`${i+1}) ${s.shops.join(' + ')}`,o&&o.tel.replace(/^(01\d)(\d{3,4})(\d{4})$/,'$1-$2-$3')||'연락처 없음',o&&o.addr||'주소 없음',...B.items.filter(x=>x.by[s.k]).flatMap(x=>{const c=x.by[s.k];return [x.n,`${c.l.join(' + ')} = ${c.n}개${s.pos.length===1&&c.l.length===1?kind(o,parseInt(c.l[0])||0):''}`]}),...(b=>bx&&b?[`상자: ${b}번 (세 변 합 ${BOX[b][1]}cm)`]:[])(boxOf(shpK(s),shpL(s)))].join('\n')}).join('\n\n')}
 /* 표 전체를 한 화면에 (12/31 요청자): 오른쪽 위 작은 그림 = 표를 줄인 것, 누르면 폭에 맞춰 전체 */
 function shFit(box,w,max){const T=$('main').querySelector('.sht').cloneNode(true);T.classList.add('shf');T.querySelectorAll('input').forEach(c=>c.disabled=true);T.querySelectorAll('a,button').forEach(e=>e.tabIndex=-1);box.replaceChildren(T);T.style.zoom=Math.min(max,w/T.offsetWidth);return T}
 function shPop(){$('pT').innerHTML='📦 오늘 보낼 택배 <small style="font-size:15px;color:var(--sub)">전체 · 누르면 확대</small>';$('pB').innerHTML='<div id="shBig"></div>';openPane();const b=$('shBig');const T=shFit(b,b.clientWidth-2,1.5),z=T.style.zoom;b.onclick=()=>T.style.zoom=T.style.zoom===z?Math.max(1.2,z*1.6):z;$('pB').scrollTop=0}
 function szPop(){const A=shpB().shops,off=new Set(shpLeft().length?A.filter(s=>s.done).map(s=>s.k):[]);$('pT').innerHTML='📏 크기판별 <small style="font-size:15px;color:var(--sub)">오늘 보낼 택배</small>';
-  $('pB').innerHTML=`<div class="sec"><div class="ps">뺄 가게는 체크를 풀어 주세요</div>${A.map(s=>`<label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:800"><input type="checkbox"${off.has(s.k)?'':' checked'} data-sz="${esc(s.k)}" style="width:24px;height:24px;flex:none"><span>${s.shops.map(esc).join(' + ')} <span class="nb">${s.q}개${s.done?' <span style="color:#157a43">✓ 송장 넣음</span>':''}</span></span></label>`).join('')}</div>
-  <div class="sec km"><textarea class="rep" id="szT" aria-label="크기판별 글" style="font-size:16px;min-height:340px"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn w pk" id="szC" style="flex:1">복사하기</button><button type="button" class="btn w" id="szF" style="flex:1">파일 저장</button></div></div>`;
-  const put=()=>$('szT').value=szText(off);put();$('pB').querySelectorAll('[data-sz]').forEach(c=>c.onchange=()=>{off[c.checked?'delete':'add'](c.dataset.sz);put()});
+  $('pB').innerHTML=`<div class="sec"><div class="ps">뺄 가게는 체크를 풀어 주세요</div>${A.map(s=>`<div class="szc"><label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:800"><input type="checkbox"${off.has(s.k)?'':' checked'} data-sz="${esc(s.k)}" style="width:24px;height:24px;flex:none"><span>${s.shops.map(esc).join(' + ')} <span class="nb">${s.q}개${s.done?' <span style="color:#157a43">✓ 송장 넣음</span>':''}</span></span></label>${shpB().items.filter(i=>i.by[s.k]).map(i=>{const c=i.by[s.k];return `<div class="opi">${b88Pic(i.pic,'pic88')}<span>${esc(i.n)}<span class="ps">${i.c?esc(i.c)+' · ':''}<b>${esc(c.l.join('+'))} · ${c.n}개</b> ${boxB(boxFit([{c:i.c,n:c.n}]))}</span></span></div>`}).join('')}${boxRow(shpK(s),shpL(s),S.orders.some(o=>s.pos.includes(o.po)&&o.shipMode==='분할발송')?'분할발송: 먼저 보낼 것만':s.pos.length>1?'합포장':'')}</div>`).join('')}</div>
+  <div class="sec km"><label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:800"><input type="checkbox" id="szB" style="width:24px;height:24px;flex:none"><span>상자 번호·합계도 같이 적기</span></label><textarea class="rep" id="szT" aria-label="크기판별 글" style="font-size:16px;min-height:340px"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn w pk" id="szC" style="flex:1">복사하기</button><button type="button" class="btn w" id="szF" style="flex:1">파일 저장</button></div></div>`;
+  const put=()=>$('szT').value=szText(off,$('szB').checked);$('szB').checked=keep.get('pb_szbx')===1;$('szB').onchange=()=>{keep.set('pb_szbx',$('szB').checked?1:null);put()};$('szT').put=put;put();$('pB').querySelectorAll('[data-sz]').forEach(c=>c.onchange=()=>{off[c.checked?'delete':'add'](c.dataset.sz);put()});
   $('szC').onclick=()=>copy($('szT').value);$('szF').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+$('szT').value.replace(/\n/g,'\r\n')],{type:'text/plain;charset=utf-8'}));a.download=`크기판별_${OPS.today.replace(/-/g,'')}_v1.0.txt`;a.click();toast('파일로 저장했습니다')};
   openPane();$('pB').scrollTop=0}
 async function opsDo(b,f,msg){b.disabled=true;try{await f();if(msg)toast(msg);await opsLoad()}catch(e){toast(e.message);b.disabled=false;if(/새로고침/.test(e.message))opsLoad()}}
